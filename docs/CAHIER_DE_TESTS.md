@@ -532,7 +532,7 @@ Pour faire apparaître une alarme sans toucher aux capteurs : Outils de dévelop
 | Y15 | Guition 4,3" : page À propos, page Alarmes avec deux alarmes | À propos : bouton « Alarmes » à droite, sous la mémoire ; Alarmes : lignes lisibles, **Acquitter** au-dessus de la maison | — (à la mise à jour de la 4,3") | |
 | Y16 | Page À propos du module de test, après quelques minutes | Mémoire libre et plus grand bloc relevés (G6) | `feature/t22-alarmes` (fusionnée) | Reporté aux modules mis à jour en 0.14.0 (accord du propriétaire, 22 nov.) |
 
-## Z — Chauffage piloté par agenda (D058, TODO T23 ; présence : T24, Z17 à Z25 ; clim : T25, D059, Z26 à Z35)
+## Z — Chauffage piloté par agenda (D058, TODO T23 ; présence : T24, Z17 à Z25 ; clim : T27, D061, Z26 à Z35)
 
 Dans Home Assistant, sur **une** pièce d'abord, selon `docs/CHAUFFAGE.md` : thermostat
 générique créé (§ 2), calendrier de la pièce (§ 3), blueprint importé depuis la branche

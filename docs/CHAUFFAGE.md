@@ -6,7 +6,7 @@ guide propose une régulation simple, sans intégration complémentaire : un
 du radiateur (fil pilote), et le blueprint `chauffage/agenda_piece.yaml`, qui lui
 applique le préréglage du calendrier de la pièce (D058). Le même blueprint pilote une
 clim : mode chaud ou froid et consigne donnés par le titre de l'événement (§ 3 et § 4,
-D059). Les §1 et §5 décrivent le passage depuis Versatile Thermostat ; sans lui,
+D061). Les §1 et §5 décrivent le passage depuis Versatile Thermostat ; sans lui,
 passer directement au §2.
 
 Ordre conseillé : **construire le nouveau d'abord, désinstaller ensuite**. Les

@@ -1646,9 +1646,12 @@ qui cite la précédente.
   par un capteur binaire Modèle.
 
 
-## D059 — Clim pilotée par agenda : mode et consigne dans le titre (TODO T25)
+## D061 — Clim pilotée par agenda : mode et consigne dans le titre (TODO T27)
 
-- Date : 25 novembre 2026.
+- Date : 25 novembre 2026. Numéros d'abord donnés T25 et D059 sur la branche
+  `feature/chauffage-agenda` (commits du 25 novembre) ; T25 et D059 étaient déjà pris
+  sur `main` (touchers fantômes, 24 novembre) : renumérotés T27 et D061 le 30 novembre
+  2026 (T26 et D060 également pris sur `main`).
 - Contexte : le blueprint `chauffage/agenda_piece.yaml` (D058) ne gérait pas les clims :
   il n'agissait qu'en mode `heat`, ne changeait jamais le mode et ne passait que par les
   préréglages, que beaucoup de clims n'ont pas (ou sous d'autres noms). Recherche faite

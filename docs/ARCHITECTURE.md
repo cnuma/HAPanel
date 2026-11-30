@@ -225,7 +225,7 @@ toutes les 2 s.
 
 Le second blueprint, `envoyer_valeur.yaml`, reste un outil générique : `module.yaml` ne s'en sert pas.
 Le troisième, `chauffage/agenda_piece.yaml` (D058), ne parle pas au module : il règle le
-préréglage, la consigne ou le mode (chaud, froid, arrêt : clims, D059) du thermostat
+préréglage, la consigne ou le mode (chaud, froid, arrêt : clims, D061) du thermostat
 d'une pièce selon son calendrier et, hors événement, selon ses capteurs de mouvement
 (facultatif, T24), et `module.yaml` commande ce même thermostat ([`CHAUFFAGE.md`](CHAUFFAGE.md)).
 

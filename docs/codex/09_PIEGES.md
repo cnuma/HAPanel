@@ -159,6 +159,25 @@ recopie aucun. Un piège qui ne vaut plus est barré, avec sa date.
   qui garde l'ancien identifiant, reste en sécurité. Remettre l'ancien identifiant à la
   nouvelle entité (Paramètres › Entités, ID d'entité), plutôt que de rechoisir
   l'entité dans chaque automatisation (capteur extérieur, 22 novembre 2026).
+- Thermostat générique : préréglages limités à `away`, `comfort`, `eco`, `home`,
+  `sleep`, `activity` (ni `frost` ni `boost`), et un préréglage n'existe que si sa
+  température est saisie ; créé sans **Mode**, il démarre éteint et le reste à chaque
+  redémarrage (D058, 23 novembre 2026).
+- Calendrier : l'attribut `message` donne le titre de l'événement en cours, ou celui du
+  prochain quand aucun n'est en cours ; il change aussi à l'ajout d'un événement qui
+  devient le prochain (déclenchement « instantané » d'une automatisation).
+- Modèles en types natifs : un résultat qui ressemble à un nombre devient un nombre
+  (titre « 19,5 » ramené à « 19.5 » → `float`, plus de `.split()`) : forcer
+  `| string` avant tout traitement de texte (25 novembre 2026).
+- Jinja : un `{% set %}` dans une boucle `for` est perdu au tour suivant ; passer par
+  `namespace()`. Le filtre `dict2items` n'existe pas dans HA : écrire les tables en
+  YAML.
+- Blueprint : aucune saisie ne peut être masquée ou grisée selon une autre ; le dire
+  dans la description de la section ignorée.
+- Numéros T et D donnés sur une branche longue : un autre chat peut les prendre sur
+  `main` entre-temps (T25 et D059 en double, renumérotés le 30 novembre 2026). Avant de
+  numéroter, lire « prochain » dans le `docs/TODO.md` et la dernière décision de
+  `origin/main`.
 
 ## Binaire public et mises à jour (D039)
 

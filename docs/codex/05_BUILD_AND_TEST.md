@@ -72,6 +72,19 @@ git -c core.whitespace=cr-at-eol diff --check
   binaire validé au banc couvre le banc ; seule la production reste à
   compiler.
 
+## Blueprint de chauffage (hors firmware)
+
+`tools/tester_blueprint_chauffage.py` simule `blueprints/automation/chauffage/agenda_piece.yaml`
+(D058, T24, T27) sur un thermostat fictif : 36 cas (radiateurs, clims, mode et consigne
+dans le titre, présence). À lancer après toute modification du blueprint, avant l'essai
+dans HA (cahier Z) ; `jinja2` et `pyyaml` viennent avec ESPHome :
+
+```powershell
+.venv\Scripts\python -I tools	ester_blueprint_chauffage.py blueprintsutomation\chauffagegenda_piece.yaml
+```
+
+Un cas ajouté au blueprint s'ajoute au simulateur dans le même commit (G13).
+
 ## Vérification du binaire exécuté
 
 Les journaux de démarrage, l'entité de diagnostic dans Home Assistant et la
