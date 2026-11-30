@@ -80,7 +80,7 @@ dans le titre, présence). À lancer après toute modification du blueprint, ava
 dans HA (cahier Z) ; `jinja2` et `pyyaml` viennent avec ESPHome :
 
 ```powershell
-.venv\Scripts\python -I tools	ester_blueprint_chauffage.py blueprintsutomation\chauffagegenda_piece.yaml
+.venv\Scripts\python -I tools\tester_blueprint_chauffage.py blueprints\automation\chauffage\agenda_piece.yaml
 ```
 
 Un cas ajouté au blueprint s'ajoute au simulateur dans le même commit (G13).
