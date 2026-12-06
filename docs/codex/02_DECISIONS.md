@@ -1573,6 +1573,81 @@ qui cite la précédente.
   page de plus (RAM de la S024C : 34,2 % au lieu de 33,9 %, G6) ; maquettes du Menu,
   d'À propos et de la page Alarmes régénérées.
 
+## D058 — Chauffage piloté par agenda, sans Versatile Thermostat (TODO T23)
+
+- Date : 23 novembre 2026 — Statut : demandé par le propriétaire le 23 novembre 2026
+  (HAP-R001 à HAP-R003 : choix par questionnaire) ; implémenté sur
+  `feature/chauffage-agenda` (cahier Z), à essayer sur une pièce ; fusionné dans `main`
+  le 6 décembre 2026, essais Z14, Z15, Z17 à Z35 reportés (accord du propriétaire).
+- Contexte : Versatile Thermostat (intégration HACS) n'apporte pas de réel plus au
+  propriétaire, qui veut le désinstaller et piloter ses radiateurs selon ses agendas.
+  Radiateurs commandés par un interrupteur de fil pilote ; un calendrier par pièce ;
+  convention des événements à définir. Le module HAPanel (D014) attend un `climate.…`
+  avec `heat` / `off` et les préréglages `none`, `frost`, `eco`, `comfort`, `boost`.
+- Décision :
+  - **régulation** : un « Thermostat générique » de Home Assistant (intégration de base)
+    par pièce, sur l'interrupteur du fil pilote (ou un interrupteur modèle si le fil
+    pilote est un `select`) et le capteur de la pièce ; préréglages Confort, Éco,
+    Hors-gel porté par `away` et Boost porté par `activity`, le thermostat générique
+    n'ayant ni `frost` ni `boost` ;
+  - **blueprint** `blueprints/automation/chauffage/agenda_piece.yaml`, une automatisation
+    par pièce : le titre de l'événement en cours donne le préréglage (« Confort »,
+    « Éco », « Hors-gel », « Boost », majuscules et accents ignorés, tout autre titre
+    Confort) ; hors événement, un préréglage choisi (Éco par défaut) ; correspondance
+    titre → nom de préréglage réglable ;
+  - **déclencheurs** : changement d'état du calendrier, changement de titre (événements
+    contigus), démarrage de HA, thermostat rallumé ; rien si calendrier ou thermostat
+    indisponible, ni si le chauffage est éteint ; le mode n'est jamais changé ; préréglage
+    inconnu du thermostat : avertissement au journal, rien d'appliqué ; un réglage manuel
+    tient jusqu'au prochain changement du calendrier ;
+  - **place** : dans HAPanel, guide public `docs/CHAUFFAGE.md` (migration depuis
+    Versatile Thermostat comprise), comme base possible d'une configuration HA livrée
+    avec HAPanel (T23, point 5). Le propriétaire avait d'abord demandé de ne pas le
+    documenter dans HAPanel, puis s'est ravisé le jour même.
+- Options écartées : garder Versatile Thermostat ; planificateur HACS (`scheduler-component`)
+  ou entrée « Planning » de HA (pas d'agenda partagé ni lisible sur le module) ;
+  température dans le titre (moins lisible, préréglages déjà connus du module) ;
+  dépôt séparé (à reconsidérer si la configuration HA grossit).
+- Conséquences : aucun changement du firmware ni des entités du module (G10) ;
+  `module.yaml` traduit `frost` en `away` et `boost` en `activity`, et l'inverse
+  (T23, point 3, complément ci-dessous) ; l'alarme « Thermostat en sécurité » (D057,
+  `safety`) et le verrou (`is_locked`) ne se présenteront plus ; le thermostat générique
+  n'a pas de mise en sécurité sur capteur muet : l'alarme « température périmée » du
+  module reste le garde-fou visible (`08_RISKS_AND_DEBT.md`).
+- Complément du 23 novembre 2026 (cahier Z3 KO) : le Thermostat générique de HA ne
+  propose que `away`, `comfort`, `eco`, `home`, `sleep` et `activity` ; le guide
+  supposait un `boost`. Boost est porté par `activity` (valeur par défaut de la
+  correspondance du blueprint, température Boost saisie en Activité).
+- Complément du 23 novembre 2026 (question du propriétaire : états du module non
+  alignés ; « go » donné en HAP-R014) : `module.yaml` traduit les préréglages, à la
+  commande (`frost` → `away`, `boost` → `activity`) et à l'envoi au module (`away` →
+  `frost`, `activity` → `boost`), seulement si le thermostat ne connaît pas le nom du
+  module : un thermostat Versatile Thermostat (qui a `frost` et `boost`) n'est pas
+  touché. Sans traduction, le calendrier en Boost ou Hors-gel grisait les préréglages
+  du module (P4) et ses boutons Boost et Hors-gel étaient refusés. Firmware inchangé ;
+  blueprint à réimporter. Écarté : traduire dans le firmware (reflash de tous les
+  modules pour une question de noms propre à HA).
+- Complément du 24 novembre 2026 (demande du propriétaire, TODO T24) : présence par
+  capteurs de mouvement, dans le même blueprint (section repliée ; option à activer
+  pièce par pièce, désactivée par défaut, à la demande du propriétaire). Hors
+  événement seulement, un capteur à « on » dans la plage horaire applique le préréglage
+  de présence (Confort par défaut) ; il tient une durée réglable (30 min) après le
+  dernier mouvement ; un événement du calendrier reprend toujours le dessus. Sans état
+  stocké : la présence se déduit à chaque exécution de l'état des capteurs et de leur
+  dernier changement ; la fin est un déclencheur modèle réévalué chaque minute, qui
+  joue aussi après un redémarrage. Un mouvement ou une fin de présence ne remplace pas
+  un réglage manuel (préréglage actuel autre que hors événement ou présence). Écartés :
+  minuterie ou `input_datetime` par pièce (entrée de plus à créer, perdue ou figée au
+  redémarrage) ; automatisation séparée (deux automatisations qui se disputent le même
+  thermostat) ; allumer un thermostat éteint (le blueprint ne touche jamais au mode).
+- Complément du 25 novembre 2026 (demande du propriétaire : plusieurs déclencheurs) : la
+  présence accepte, en plus des `binary_sensor`, les `light`, `switch`, `input_boolean`
+  et `fan`, mélangés, tous lus sur l'état « on ». Écartés : `media_player`, `person`,
+  `device_tracker` (états autres que « on », sens différent selon l'entité) ; ils passent
+  par un capteur binaire Modèle.
+
+
+
 ## D059 — Commandes protégées des touchers fantômes (TODO T25)
 
 - Date : 24 novembre 2026 — Statut : demandé par le propriétaire le 24 novembre 2026,
@@ -1632,3 +1707,50 @@ qui cite la précédente.
 - Conséquences : verrouiller à heures fixes par une automatisation qui commande
   l'entité ne tient plus que 5 minutes ; il faudrait pour cela une entrée du
   blueprint (non demandée). Blueprint à réimporter (`CONFIGURATION.md`, section 7).
+
+## D061 — Clim pilotée par agenda : mode et consigne dans le titre (TODO T27)
+
+- Date : 25 novembre 2026. Numéros d'abord donnés T25 et D059 sur la branche
+  `feature/chauffage-agenda` (commits du 25 novembre) ; T25 et D059 étaient déjà pris
+  sur `main` (touchers fantômes, 24 novembre) : renumérotés T27 et D061 le 30 novembre
+  2026 (T26 et D060 également pris sur `main`). Fusionné dans `main` le 6 décembre
+  2026, essais Z26 à Z35 reportés (accord du propriétaire).
+- Contexte : le blueprint `chauffage/agenda_piece.yaml` (D058) ne gérait pas les clims :
+  il n'agissait qu'en mode `heat`, ne changeait jamais le mode et ne passait que par les
+  préréglages, que beaucoup de clims n'ont pas (ou sous d'autres noms). Recherche faite
+  sur les possibilités de HA (`climate.set_hvac_mode`, `set_temperature` à une consigne
+  ou à deux bornes, `set_preset_mode` selon l'intégration) et sur les blueprints de la
+  communauté : aucun ne pilote chaud et froid depuis un calendrier. Le propriétaire a
+  demandé que le calendrier gère le chaud et le froid, avec la consigne dans le titre ;
+  le côté module HAPanel (affichage du froid) est traité ailleurs, hors de ce sujet.
+- Décision : le même blueprint, rendu compatible :
+  - titre lu dans l'ordre mode (« Chaud », « Froid », « Arrêt », facultatif), mot-clé
+    (facultatif, Confort par défaut), consigne (premier nombre, facultatif ; second
+    nombre = borne haute en mode automatique à deux bornes) ;
+  - le mode n'est changé que par un mode dans le titre ou par « Arrêt » hors événement
+    (nouvelle valeur du champ) ; sans mode, un appareil éteint reste éteint ;
+  - méthode au choix par pièce : Préréglage (comportement de D058) ou Consigne (séries
+    chaud et froid de températures par mot-clé, choisies selon le mode) ; une consigne
+    du titre l'emporte toujours et remet d'abord le préréglage à `none` ;
+  - consignes bornées à `min_temp` et `max_temp` de l'appareil ;
+  - agit dans les modes `heat`, `cool`, `heat_cool`, `auto` ; réappliqué à chaque
+    changement de mode de l'appareil, sans jamais rechanger un mode modifié à la main
+    contre le titre en cours ; `dry` et `fan_only` laissés tels quels ;
+  - présence (T24) inchangée, comparée au préréglage ou à la consigne selon la méthode.
+- Options écartées : blueprint séparé pour les clims (deux automatisations par pièce
+  mixte, logique dupliquée) ; consignes seulement dans le titre (une clim sans
+  préréglage n'aurait rien hors événement) ; passage automatique chaud ou froid selon la
+  saison ou la température extérieure (non demandé ; le titre ou l'utilisateur
+  choisit) ; mode automatique dans le titre (`heat_cool` rarement utile, bornes à
+  deux nombres suffisantes).
+- Conséquences : les automatisations existantes gardent leur comportement (méthode
+  Préréglage par défaut ; seule différence : elles agissent aussi en froid et en
+  automatique, et sur un titre commençant par « Chaud », « Froid » ou « Arrêt ») ; le
+  blueprint s'appelle « Chauffage et clim — agenda d'une pièce », même fichier et même
+  adresse ; aucun changement de `module.yaml` ni du firmware ici.
+- Complément du 25 novembre 2026 (propriétaire : « Préréglage » et « Consigne » peu
+  compréhensibles) : libellés renommés « Préréglages de l'appareil (plutôt radiateur) »
+  et « Températures fixées ici (plutôt clim) », saisie « Comment appliquer Confort, Éco,
+  Hors-gel, Boost », sections « Préréglages de l'appareil (noms) » et « Températures
+  fixées ici ». Valeurs internes inchangées (`prereglage`, `consigne`) : les
+  automatisations existantes ne sont pas touchées.

@@ -29,7 +29,7 @@ par Git.
 | `hapanel_public.yaml` | binaire public de la S024C, sans secret (D039) |
 | `hapanel_2432s028_public.yaml` | binaire public de la S028 (D041) |
 | `hapanel_jc4827w543_public.yaml` | binaire public de la Guition JC4827W543, 4,3", ESP32-S3 (D049) ; première installation par USB : `esphome upload … --device <PORT_COM>` |
-| `hapanel_2432s028_banc.yaml` | banc sur carte ESP32-2432S028 : `.	oolsuild.ps1 run -Config hapanel_2432s028_banc.yaml -Device <PORT_COM>` |
+| `hapanel_2432s028_banc.yaml` | banc sur carte ESP32-2432S028 : `.\tools\build.ps1 run -Config hapanel_2432s028_banc.yaml -Device <PORT_COM>` |
 
 ## Port série et adresse
 
@@ -71,6 +71,19 @@ git -c core.whitespace=cr-at-eol diff --check
   `git diff <commit du binaire validé> main -- "*.yaml"` est vide, le
   binaire validé au banc couvre le banc ; seule la production reste à
   compiler.
+
+## Blueprint de chauffage (hors firmware)
+
+`tools/tester_blueprint_chauffage.py` simule `blueprints/automation/chauffage/agenda_piece.yaml`
+(D058, T24, T27) sur un thermostat fictif : 36 cas (radiateurs, clims, mode et consigne
+dans le titre, présence). À lancer après toute modification du blueprint, avant l'essai
+dans HA (cahier Z) ; `jinja2` et `pyyaml` viennent avec ESPHome :
+
+```powershell
+.venv\Scripts\python -I tools\tester_blueprint_chauffage.py blueprints\automation\chauffage\agenda_piece.yaml
+```
+
+Un cas ajouté au blueprint s'ajoute au simulateur dans le même commit (G13).
 
 ## Vérification du binaire exécuté
 
