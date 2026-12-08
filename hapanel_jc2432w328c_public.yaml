@@ -1,0 +1,25 @@
+# HAPanel : configuration publique de la carte Guition JC2432W328C (D041,
+# D062). Memes fonctions et meme acces que hapanel_public.yaml, autre fichier
+# materiel et manifeste de mise a jour propre a cette carte.
+#
+# version et git_sha sont injectes par tools/build.ps1 ou par la publication
+# GitHub (G5).
+substitutions:
+  node_name: hapanel
+  friendly_name: HAPanel
+  version: "0.0.0-non-injectee"
+  git_sha: "inconnu"
+  log_level: INFO
+  # Manifeste de cette carte : un module JC2432W328C ne recoit jamais
+  # le binaire d'une autre carte.
+  source_mise_a_jour: https://github.com/cnuma/HAPanel/releases/latest/download/manifest-jc2432w328c.json
+
+packages:
+  # Carte Guition JC2432W328C, 2,8" capacitive (cahier AC).
+  hardware: !include packages/hardware_jc2432w328c.yaml
+  application: !include packages/application.yaml
+  acces: !include packages/acces_public.yaml
+
+# Dossier de compilation propre : meme nom de noeud que les autres configurations.
+esphome:
+  build_path: build/hapanel_jc2432w328c_public

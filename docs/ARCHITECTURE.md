@@ -62,12 +62,15 @@ le tactile et le réseau (G1). Ces lambdas restent du C++, inséré tel quel dan
 | `packages/base.yaml` | 50 | Nœud, journaux, écriture des réglages, identité de build (puce : fichier matériel, D049) |
 | `packages/hardware.yaml` | 130 | Carte ESP32-2432S024C : puce, broches, bus, écran, tactile, sorties PWM, LDR (G2) |
 | `packages/hardware_2432s028.yaml` | 136 | Carte ESP32-2432S028 : mêmes `id`, rétroéclairage GPIO21, tactile résistif XPT2046 |
+| `packages/hardware_jc2432w328c.yaml` | 134 | Carte Guition JC2432W328C (2,8", capacitif) : brochage de la S024C, écran ST7789V (D062) |
 | `packages/hardware_jc4827w543.yaml` | 123 | Carte Guition JC4827W543 (4,3", ESP32-S3) : mêmes `id`, écran QSPI en paysage, tactile GT911, LED et LDR sans effet (D049, D053) |
 | `packages/format_portrait.yaml` | 162 | Positions, tailles et polices des pages en 240 × 320, incluses par les cartes en portrait (D053) |
 | `packages/format_paysage.yaml` | 161 | Les mêmes en 480 × 272, incluses par la Guition 4,3" (D053) |
 | `hapanel_2432s028_banc.yaml` | 38 | Banc sur carte ESP32-2432S028 |
 | `hapanel_2432s028_public.yaml` | 24 | Binaire public de la carte ESP32-2432S028 (D041) |
 | `hapanel_jc4827w543_public.yaml` | 24 | Binaire public de la carte Guition JC4827W543 (D049) |
+| `hapanel_jc2432w328c_banc.yaml` | 39 | Banc sur carte Guition JC2432W328C (D062) |
+| `hapanel_jc2432w328c_public.yaml` | 25 | Binaire public de la carte Guition JC2432W328C (D062), publié après le banc |
 | `packages/lvgl.yaml` | 465 | Polices communes, À propos (version, SHA, connexion, adresse IP, mémoire, bouton de recherche de mise à jour, D047), barre d'état en haut (titre, disquette, mise à jour, cadenas, alarme, Wi-Fi, HA, ☰, D036, D045, D057), bouton Alarmes d'À propos et bouton Accueil en bas, suivi de la connexion |
 | `packages/liaison_ha.yaml` | 516 | Action `maj_valeur`, valeurs reçues, effacement, péremption |
 | `packages/led_veille.yaml` | 370 | Veille, retour à l'accueil, LED, rétroéclairage, réglages du module (D027, D031) |
@@ -240,7 +243,9 @@ publié sans documentation vendeur et confirmé au banc (R6). L'ESP32-2432S028 a
 propre fichier matériel, avec les mêmes `id` : rétroéclairage GPIO21, tactile résistif
 XPT2046 sur un second bus SPI (`docs/technique/hardware_2432s028.md`, D041). La Guition
 JC4827W543 (4,3", ESP32-S3) aussi : écran QSPI en paysage, ni LED ni LDR
-(`docs/technique/hardware_jc4827w543.md`, D049).
+(`docs/technique/hardware_jc4827w543.md`, D049). La Guition JC2432W328C (2,8",
+capacitif) reprend le brochage de la S024C avec l'écran ST7789V de la S028
+(`docs/technique/hardware_jc2432w328c.md`, D062).
 
 Chaque fichier matériel inclut aussi un **fichier de format** (D053) : les pages ne
 contiennent aucune position en dur, elles lisent leurs positions, tailles et polices

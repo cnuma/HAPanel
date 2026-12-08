@@ -1,4 +1,4 @@
-# Configurations de tête : hapanel.yaml, hapanel_banc.yaml, hapanel_public.yaml, hapanel_2432s028_banc.yaml et hapanel_2432s028_public.yaml
+# Configurations de tête : hapanel.yaml, hapanel_banc.yaml, hapanel_public.yaml, hapanel_2432s028_banc.yaml, hapanel_2432s028_public.yaml, hapanel_jc2432w328c_banc.yaml et hapanel_jc2432w328c_public.yaml
 
 ## Rôle
 
@@ -14,10 +14,13 @@ substitutions communes.
 | `hapanel_2432s028_banc.yaml` | Banc sur carte ESP32-2432S028 | Une carte S028 de l'atelier |
 | `hapanel_2432s028_public.yaml` | Binaire public de la carte ESP32-2432S028 (D041) | Les modules S028 installés depuis GitHub |
 | `hapanel_jc4827w543_public.yaml` | Binaire public de la carte Guition JC4827W543, 4,3" (D049) | Les modules 4,3" installés depuis GitHub |
+| `hapanel_jc2432w328c_banc.yaml` | Banc sur carte Guition JC2432W328C, 2,8" capacitif (D062) | Une JC2432W328C de l'atelier |
+| `hapanel_jc2432w328c_public.yaml` | Binaire public de la carte Guition JC2432W328C (D062) | Les modules JC2432W328C, après publication |
 
 **Un fichier matériel par carte :** chaque point d'entrée inclut le sien
 (`hardware.yaml` pour l'ESP32-2432S024C, `hardware_2432s028.yaml` pour la S028,
-`hardware_jc4827w543.yaml` pour la Guition 4,3").
+`hardware_jc4827w543.yaml` pour la Guition 4,3", `hardware_jc2432w328c.yaml` pour la
+Guition 2,8").
 `application.yaml` ne contient aucune broche.
 
 Sans `hapanel.yaml`, il n'y a rien à compiler. `hapanel_banc.yaml` n'existe que pour
@@ -143,6 +146,22 @@ Binaire public de la carte ESP32-2432S028 (D041) : même contenu que
 | `esphome.build_path` | `build/hapanel_2432s028_public` | Dossier de compilation propre. |
 
 Publié par `.github/workflows/publication.yml` avec la configuration de la S024C.
+
+## hapanel_jc2432w328c_banc.yaml
+
+Banc sur carte Guition JC2432W328C (D062, cahier AC), sur le modèle de
+`hapanel_2432s028_banc.yaml` : `hardware: hardware_jc2432w328c.yaml`, `application` et
+`acces: acces_prive.yaml`, `log_level` à `DEBUG`, dossier `build/hapanel_jc2432w328c`,
+`debug` et capteurs `banc_memoire_libre`, `banc_plus_grand_bloc` (G6). Le journal
+`toucher x=… y=… brut x=… y=…` (`!extend tactile`) sert à vérifier l'orientation du
+tactile.
+
+## hapanel_jc2432w328c_public.yaml
+
+Binaire public de la carte Guition JC2432W328C (D062) : même contenu que
+`hapanel_2432s028_public.yaml`, avec `hardware_jc2432w328c.yaml`, le manifeste
+`manifest-jc2432w328c.json` et le dossier `build/hapanel_jc2432w328c_public`. Pas encore
+publié par `.github/workflows/publication.yml` : ajouté après validation au banc (D062).
 
 ## hapanel_jc4827w543_public.yaml
 

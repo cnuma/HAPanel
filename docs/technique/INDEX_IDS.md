@@ -27,10 +27,12 @@ Relancer le script après toute modification du YAML.
 | `alarmes_rafraichir` | script | packages/pages/alarmes.yaml | packages/led_veille.yaml, packages/lvgl.yaml, packages/pages/accueil.yaml, packages/pages/menu.yaml |
 | `apropos_ip` | text_sensor (ip_address) | packages/lvgl.yaml | — |
 | `apropos_maj_trouvee` | globals | packages/lvgl.yaml | packages/acces_public.yaml |
-| `banc_memoire_libre` | sensor (free) | hapanel_banc.yaml | hapanel_2432s028_banc.yaml |
-| `banc_memoire_libre` | sensor (free) | hapanel_2432s028_banc.yaml | hapanel_banc.yaml |
-| `banc_plus_grand_bloc` | sensor (block) | hapanel_banc.yaml | hapanel_2432s028_banc.yaml |
-| `banc_plus_grand_bloc` | sensor (block) | hapanel_2432s028_banc.yaml | hapanel_banc.yaml |
+| `banc_memoire_libre` | sensor (free) | hapanel_banc.yaml | hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml |
+| `banc_memoire_libre` | sensor (free) | hapanel_2432s028_banc.yaml | hapanel_banc.yaml, hapanel_jc2432w328c_banc.yaml |
+| `banc_memoire_libre` | sensor (free) | hapanel_jc2432w328c_banc.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml |
+| `banc_plus_grand_bloc` | sensor (block) | hapanel_banc.yaml | hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml |
+| `banc_plus_grand_bloc` | sensor (block) | hapanel_2432s028_banc.yaml | hapanel_banc.yaml, hapanel_jc2432w328c_banc.yaml |
+| `banc_plus_grand_bloc` | sensor (block) | hapanel_jc2432w328c_banc.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml |
 | `btn_acc_moins` | widget button | packages/pages/accueil.yaml | — |
 | `btn_acc_plus` | widget button | packages/pages/accueil.yaml | — |
 | `btn_acc_pre_boost` | widget button | packages/pages/accueil.yaml | — |
@@ -60,15 +62,18 @@ Relancer le script après toute modification du YAML.
 | `btn_sce_4` | widget button | packages/pages/scenarios.yaml | — |
 | `btn_sce_5` | widget button | packages/pages/scenarios.yaml | — |
 | `btn_sce_6` | widget button | packages/pages/scenarios.yaml | — |
-| `bus_i2c_tactile` | i2c | packages/hardware.yaml | packages/hardware_jc4827w543.yaml |
-| `bus_i2c_tactile` | i2c | packages/hardware_jc4827w543.yaml | packages/hardware.yaml |
-| `bus_spi_ecran` | spi | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml |
-| `bus_spi_ecran` | spi | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc4827w543.yaml |
-| `bus_spi_ecran` | spi | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml |
+| `bus_i2c_tactile` | i2c | packages/hardware.yaml | packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml |
+| `bus_i2c_tactile` | i2c | packages/hardware_jc2432w328c.yaml | packages/hardware.yaml, packages/hardware_jc4827w543.yaml |
+| `bus_i2c_tactile` | i2c | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_jc2432w328c.yaml |
+| `bus_spi_ecran` | spi | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml |
+| `bus_spi_ecran` | spi | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml |
+| `bus_spi_ecran` | spi | packages/hardware_jc2432w328c.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml |
+| `bus_spi_ecran` | spi | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml |
 | `bus_spi_tactile` | spi | packages/hardware_2432s028.yaml | — |
-| `ecran` | display (mipi_spi) | packages/hardware.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
-| `ecran` | display (mipi_spi) | packages/hardware_2432s028.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
-| `ecran` | display (mipi_spi) | packages/hardware_jc4827w543.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
+| `ecran` | display (mipi_spi) | packages/hardware.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
+| `ecran` | display (mipi_spi) | packages/hardware_2432s028.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
+| `ecran` | display (mipi_spi) | packages/hardware_jc2432w328c.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
+| `ecran` | display (mipi_spi) | packages/hardware_jc4827w543.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
 | `ecran_intensite` | number (template) | packages/led_veille.yaml | packages/liaison_ha.yaml, packages/pages/reglages.yaml |
 | `enregistrement_signaler` | script | packages/lvgl.yaml | packages/led_veille.yaml, packages/message_accueil.yaml, packages/verrou_enfants.yaml |
 | `ha_connecte_affiche` | globals | packages/lvgl.yaml | packages/led_veille.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/scenarios.yaml |
@@ -165,9 +170,10 @@ Relancer le script après toute modification du YAML.
 | `lbl_sce_6` | widget label | packages/pages/scenarios.yaml | — |
 | `lbl_sce_etat` | widget label | packages/pages/scenarios.yaml | — |
 | `ldr_obscurite` | globals | packages/led_veille.yaml | — |
-| `ldr_tension` | sensor (adc) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml |
-| `ldr_tension` | sensor (adc) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml |
-| `ldr_tension` | sensor (template) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/led_veille.yaml |
+| `ldr_tension` | sensor (adc) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml |
+| `ldr_tension` | sensor (adc) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml |
+| `ldr_tension` | sensor (adc) | packages/hardware_jc2432w328c.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml |
+| `ldr_tension` | sensor (template) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/led_veille.yaml |
 | `led_alerte` | globals | packages/led_veille.yaml | packages/liaison_ha.yaml, packages/pages/accueil.yaml |
 | `led_alerte_active` | switch (template) | packages/led_veille.yaml | packages/liaison_ha.yaml, packages/pages/alarmes.yaml, packages/pages/reglages.yaml |
 | `led_allumee` | globals | packages/led_veille.yaml | — |
@@ -277,9 +283,10 @@ Relancer le script après toute modification du YAML.
 | `retro_cible` | globals | packages/led_veille.yaml | — |
 | `retro_cible_calculer` | script | packages/led_veille.yaml | — |
 | `retro_niveau` | globals | packages/led_veille.yaml | — |
-| `retroeclairage` | light (monochromatic) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml |
-| `retroeclairage` | light (monochromatic) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml |
-| `retroeclairage` | light (monochromatic) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/led_veille.yaml |
+| `retroeclairage` | light (monochromatic) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml |
+| `retroeclairage` | light (monochromatic) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml |
+| `retroeclairage` | light (monochromatic) | packages/hardware_jc2432w328c.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml |
+| `retroeclairage` | light (monochromatic) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/led_veille.yaml |
 | `scenarios_indice` | globals | packages/pages/scenarios.yaml | — |
 | `scenarios_lancer` | script | packages/pages/scenarios.yaml | — |
 | `scenarios_rafraichir` | script | packages/pages/scenarios.yaml | packages/liaison_ha.yaml, packages/tactile_protege.yaml, packages/verrou_enfants.yaml |
@@ -289,23 +296,28 @@ Relancer le script après toute modification du YAML.
 | `sld_reg_ecran_intensite` | widget slider | packages/pages/reglages.yaml | — |
 | `sld_reg_led_intensite` | widget slider | packages/pages/reglages.yaml | — |
 | `sld_reg_message_intensite` | widget slider | packages/pages/reglages.yaml | — |
-| `sortie_led_bleu` | output (ledc) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
-| `sortie_led_bleu` | output (ledc) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
-| `sortie_led_bleu` | output (template) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
-| `sortie_led_rouge` | output (ledc) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/alarmes.yaml |
-| `sortie_led_rouge` | output (ledc) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/alarmes.yaml |
-| `sortie_led_rouge` | output (template) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/led_veille.yaml, packages/pages/alarmes.yaml |
-| `sortie_led_vert` | output (ledc) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
-| `sortie_led_vert` | output (ledc) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
-| `sortie_led_vert` | output (template) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
-| `sortie_retroeclairage` | output (ledc) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml |
-| `sortie_retroeclairage` | output (ledc) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc4827w543.yaml |
-| `sortie_retroeclairage` | output (ledc) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml |
+| `sortie_led_bleu` | output (ledc) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
+| `sortie_led_bleu` | output (ledc) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
+| `sortie_led_bleu` | output (ledc) | packages/hardware_jc2432w328c.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
+| `sortie_led_bleu` | output (template) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
+| `sortie_led_rouge` | output (ledc) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/alarmes.yaml |
+| `sortie_led_rouge` | output (ledc) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/alarmes.yaml |
+| `sortie_led_rouge` | output (ledc) | packages/hardware_jc2432w328c.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/alarmes.yaml |
+| `sortie_led_rouge` | output (template) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/led_veille.yaml, packages/pages/alarmes.yaml |
+| `sortie_led_vert` | output (ledc) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
+| `sortie_led_vert` | output (ledc) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
+| `sortie_led_vert` | output (ledc) | packages/hardware_jc2432w328c.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
+| `sortie_led_vert` | output (template) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/led_veille.yaml, packages/pages/accueil.yaml |
+| `sortie_retroeclairage` | output (ledc) | packages/hardware.yaml | packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml |
+| `sortie_retroeclairage` | output (ledc) | packages/hardware_2432s028.yaml | packages/hardware.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml |
+| `sortie_retroeclairage` | output (ledc) | packages/hardware_jc2432w328c.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml |
+| `sortie_retroeclairage` | output (ledc) | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml |
 | `sw_reg_led` | widget switch | packages/pages/reglages.yaml | — |
 | `sw_reg_led_alerte` | widget switch | packages/pages/reglages.yaml | — |
-| `tactile` | touchscreen (cst816) | packages/hardware.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/lvgl.yaml, packages/pages/accueil.yaml, packages/pages/alarmes.yaml |
-| `tactile` | touchscreen (xpt2046) | packages/hardware_2432s028.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, packages/hardware.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/lvgl.yaml, packages/pages/accueil.yaml, packages/pages/alarmes.yaml |
-| `tactile` | touchscreen (gt911) | packages/hardware_jc4827w543.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/led_veille.yaml, packages/lvgl.yaml, packages/pages/accueil.yaml, packages/pages/alarmes.yaml |
+| `tactile` | touchscreen (cst816) | packages/hardware.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/lvgl.yaml, packages/pages/accueil.yaml, packages/pages/alarmes.yaml |
+| `tactile` | touchscreen (xpt2046) | packages/hardware_2432s028.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/hardware.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/lvgl.yaml, packages/pages/accueil.yaml, packages/pages/alarmes.yaml |
+| `tactile` | touchscreen (cst816) | packages/hardware_jc2432w328c.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/lvgl.yaml, packages/pages/accueil.yaml, packages/pages/alarmes.yaml |
+| `tactile` | touchscreen (gt911) | packages/hardware_jc4827w543.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/led_veille.yaml, packages/lvgl.yaml, packages/pages/accueil.yaml, packages/pages/alarmes.yaml |
 | `veille_reveiller` | script | packages/led_veille.yaml | packages/message_accueil.yaml |
 | `verrou_appliquer` | script | packages/verrou_enfants.yaml | — |
 | `verrou_enfants` | switch (template) | packages/verrou_enfants.yaml | packages/acces_public.yaml, packages/application.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/pages/accueil.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml |

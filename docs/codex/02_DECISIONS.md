@@ -1754,3 +1754,30 @@ qui cite la précédente.
   Hors-gel, Boost », sections « Préréglages de l'appareil (noms) » et « Températures
   fixées ici ». Valeurs internes inchangées (`prereglage`, `consigne`) : les
   automatisations existantes ne sont pas touchées.
+
+## D062 — Carte Guition JC2432W328C, 2,8" capacitive (TODO T28)
+
+- Date : 8 décembre 2026 — Statut : demandé par le propriétaire le 8 décembre 2026
+  (« lance », HAP-R014) ; implémenté sur `feature/t28-jc2432w328c` (cahier AC), à
+  valider au banc.
+- Contexte : nouvelle carte du propriétaire, Guition JC2432W328C (SKU 10130001), écran
+  2,8" capacitif, LED RVB et LDR en face avant, module ESP-32S (puce lue sur COM8 :
+  ESP32-D0WD-V3, révision 3.1, 4 Mo de flash). Pas de documentation vendeur en main :
+  quatre sources publiques concordantes (atmyworkshop, F1ATB, SquachWatch-CYD,
+  pay191) donnent le brochage de la S024C, avec un écran ST7789V ; une cinquième
+  (stokemctoke, rétroéclairage GPIO21, ILI9341 2,4") décrit une autre carte, écartée.
+- Décision :
+  - un fichier matériel par carte (D041) : `packages/hardware_jc2432w328c.yaml`, copie
+    de `hardware.yaml` (S024C) aux mêmes `id`, seul `display_model` change :
+    `ESP32-2432S028-7789`, modèle ESPHome du ST7789V de la S028, déjà validé ;
+  - tactile : pilote `cst816`, qui reconnaît CST816 et CST820 (les sources divergent) ;
+    sans interruption, comme la S024C (D009) ;
+  - format portrait 240 × 320 (`format_portrait.yaml`, D053) : pages inchangées ;
+  - banc `hapanel_jc2432w328c_banc.yaml` et binaire public
+    `hapanel_jc2432w328c_public.yaml` (manifeste `manifest-jc2432w328c.json`) ; la
+    publication (workflow, page d'installation, guides) vient après le banc.
+- Options écartées : réutiliser le binaire de la S024C (écran ILI9341, couleurs et
+  initialisation fausses) ou celui de la S028 (rétroéclairage GPIO21 et tactile
+  résistif : écran noir, aucun toucher).
+- Conséquences : aucun changement des autres cartes ni des entités (G10) ; couleurs,
+  orientation du tactile, LED et LDR à confirmer au banc (cahier AC).
