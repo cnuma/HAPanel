@@ -1,4 +1,4 @@
-# Publication des binaires publics (D038, D039, D041, D049) : compile une
+# Publication des binaires publics (D038, D039, D041, D049, D062) : compile une
 # configuration publique par carte, sans aucun secret, et publie une Release
 # GitHub avec, pour chaque carte, le binaire complet (premiere installation), le
 # binaire de mise a jour et le manifeste lu par l'entite « Firmware » des modules.
@@ -58,7 +58,7 @@ jobs:
 
       - name: Compilation
         run: |
-          for c in hapanel_public.yaml hapanel_2432s028_public.yaml hapanel_jc4827w543_public.yaml; do
+          for c in hapanel_public.yaml hapanel_2432s028_public.yaml hapanel_jc4827w543_public.yaml hapanel_jc2432w328c_public.yaml; do
             esphome -s version "${{ steps.id.outputs.version }}"               -s git_sha "${{ steps.id.outputs.sha }}" compile "$c"
           done
 
@@ -114,6 +114,7 @@ jobs:
           publier hapanel_public 2432s024c manifest.json ESP32
           publier hapanel_2432s028_public 2432s028 manifest-2432s028.json ESP32
           publier hapanel_jc4827w543_public jc4827w543 manifest-jc4827w543.json ESP32-S3
+          publier hapanel_jc2432w328c_public jc2432w328c manifest-jc2432w328c.json ESP32
 
       - name: Release
         env:
@@ -126,7 +127,7 @@ jobs:
           fi
           gh release create "$GITHUB_REF_NAME" publication/* \
             --title "HAPanel ${{ steps.id.outputs.version }}" \
-            --notes "Binaires publics sans secret (D039, D041). Premiere installation : hapanel-2432s024c-factory.bin (ecran 2,4 pouces capacitif), hapanel-2432s028-factory.bin (2,8 pouces resistif) ou hapanel-jc4827w543-factory.bin (Guition 4,3 pouces, ESP32-S3). Mise a jour : depuis le module (Menu, Mise a jour) ou entite Firmware dans Home Assistant." \
+            --notes "Binaires publics sans secret (D039, D041). Premiere installation : hapanel-2432s024c-factory.bin (ecran 2,4 pouces capacitif), hapanel-2432s028-factory.bin (2,8 pouces resistif) hapanel-jc4827w543-factory.bin (Guition 4,3 pouces, ESP32-S3) ou hapanel-jc2432w328c-factory.bin (Guition 2,8 pouces capacitif). Mise a jour : depuis le module (Menu, Mise a jour) ou entite Firmware dans Home Assistant." \
             $statut
 
       - name: Page d'installation (D044)
