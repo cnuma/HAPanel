@@ -22,7 +22,7 @@ mètres au plus.
 |---|---|---|---|
 | D1 | Diode émettrice infrarouge, 5 mm | 940 nm, 100 mA en continu (TSAL6200, TSAL6100, SFH 4544 ou diode « IR 940 nm » générique) | **Pas** une diode réceptrice ni une LED visible. Patte longue : anode (+). |
 | Q1 | Transistor NPN, boîtier TO-92 | **2N4401** (conseillé), 2N2222A, PN2222A, S8050 ou BC337 ; BC547 possible | L'ordre des pattes **change d'un modèle à l'autre** : voir « Câblage ». BC547 : 100 mA au plus en continu, juste au-dessus des 80 mA du montage ; il convient, avec moins de marge. |
-| R1 | Résistance | 22 Ω, 1/4 W | Fixe le courant de la diode. |
+| R1 | Résistance | 33 Ω, 1/4 W (choix du propriétaire, 9 décembre 2026) | Fixe le courant de la diode : environ 50 mA, avec une large marge. 22 Ω pour porter plus loin (environ 80 mA), jamais sous 18 Ω. |
 | R2 | Résistance | 1 kΩ, 1/4 W | Limite le courant pris à la broche de l'ESP32. |
 | R3 | Résistance | 10 kΩ, 1/4 W | Garde la diode éteinte tant que l'ESP32 démarre. |
 | — | Fils et connecteur | Connecteur de la carte (souvent JST 1,25 mm) | Fils courts : quelques centimètres jusqu'à la diode ; la diode peut être déportée par un fil plus long. |
@@ -36,7 +36,7 @@ Le même schéma en texte :
 ```
  3,3 V ───────────────┐
                       │
-                     [R1] 22 Ω
+                     [R1] 33 Ω
                       │
                       ▼  D1, diode IR 940 nm (anode en haut)
                       │
@@ -56,7 +56,7 @@ dizaines de milliampères, une diode infrarouge en veut une centaine pour porter
 
 **Calcul :**
 
-- courant de la diode : (3,3 V − 1,35 V de la diode − 0,2 V de Q1) / 22 Ω ≈ **80 mA**
+- courant de la diode : (3,3 V − 1,35 V de la diode − 0,2 V de Q1) / 33 Ω ≈ **53 mA**
   en crête. L'émission est faite d'éclats à 38 kHz pendant environ 0,1 s par ordre : la
   diode, R1 et Q1 ne chauffent pas ;
 - courant de base : (3,3 V − 0,7 V) / 1 kΩ ≈ **2,6 mA**, sans danger pour la broche, et
@@ -64,8 +64,9 @@ dizaines de milliampères, une diode infrarouge en veut une centaine pour porter
 - R3 tire la base à la masse : pendant le démarrage, la broche flotte un instant, la
   diode ne doit pas s'allumer.
 
-**Portée :** environ 5 m face à la clim. Pour porter plus loin, ne pas baisser R1
-sous 18 Ω (diode à 100 mA) ; mieux vaut orienter la diode vers le récepteur de la clim.
+**Portée :** environ 4 m face à la clim avec 33 Ω, environ 5 m avec 22 Ω (80 mA). Ne
+pas descendre sous 18 Ω (diode à 100 mA en continu) ; orienter la diode vers le
+récepteur de la clim gagne davantage qu'une résistance plus faible.
 
 ## Câblage
 
@@ -129,7 +130,8 @@ du téléviseur : si la caméra principale ne montre rien, essayer la caméra av
 2. **AE2, au repos :** montage alimenté, extrémité libre de R2 en l'air : diode éteinte
    (aucune lueur à la caméra), tension aux bornes de R1 proche de 0 V.
 3. **AE3, allumé :** relier l'extrémité libre de R2 au 3,3 V, **10 s au plus** : lueur
-   à la caméra, tension aux bornes de R1 entre 1,5 et 2,0 V (70 à 90 mA).
+   à la caméra, tension aux bornes de R1 entre 1,5 et 2,0 V (45 à 60 mA avec 33 Ω ; 70 à 90 mA avec
+   22 Ω).
 4. **AE4, extinction :** retirer le fil : la diode s'éteint aussitôt.
 5. **AE5, échauffement :** juste après AE3, toucher R1 et Q1 : tièdes au plus.
 

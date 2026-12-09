@@ -1854,7 +1854,7 @@ qui cite la précédente.
   - **broche fixe par carte** (B1) : substitution `pin_ir` du fichier matériel, **GPIO22**
     sur les cartes ESP32 (S024C, S028, JC2432W328C), sortie sur un connecteur avec 3,3 V et
     GND ; la Guition 4,3" (ESP32-S3, sans GPIO22) n'en a pas pour l'instant ;
-  - **montage** : diode 940 nm commandée par un transistor NPN, environ 80 mA
+  - **montage** : diode 940 nm commandée par un transistor NPN (2N4401), environ 50 mA (R1 33 Ω)
     (`docs/INFRAROUGE.md`) ; porteuse à 50 % comme `clim-parents` ; émission non
     bloquante (G1) ;
   - **déploiement** : package `packages/infrarouge.yaml`, inclus d'abord par la seule

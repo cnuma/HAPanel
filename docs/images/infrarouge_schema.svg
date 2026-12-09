@@ -47,7 +47,7 @@
     <text x="20" y="252" font-size="12">GPIO de la carte</text>
     <text x="20" y="315" font-weight="bold">GND</text>
     <text x="20" y="332" font-size="12">connecteur de la carte</text>
-    <text x="430" y="92" font-weight="bold">R1 22 Ω</text>
+    <text x="430" y="92" font-weight="bold">R1 33 Ω</text>
     <text x="430" y="108" font-size="12">1/4 W (courant de la diode)</text>
     <text x="462" y="150" font-weight="bold">D1 diode IR 940 nm</text>
     <text x="462" y="166" font-size="12">patte longue (anode) en haut</text>
@@ -58,6 +58,6 @@
     <text x="318" y="276" font-weight="bold" text-anchor="end">R3 10 kΩ</text>
     <text x="318" y="292" font-size="12" text-anchor="end">tient Q1 bloqué</text>
     <text x="318" y="306" font-size="12" text-anchor="end">au démarrage</text>
-    <text x="20" y="366" font-size="12">Courant crête dans D1 : (3,3 − 1,35 − 0,2) / 22 ≈ 80 mA. Base : (3,3 − 0,7) / 1 000 ≈ 2,6 mA, sans danger pour la broche.</text>
+    <text x="20" y="366" font-size="12">Courant crête dans D1 : (3,3 − 1,35 − 0,2) / 33 ≈ 53 mA. Base : (3,3 − 0,7) / 1 000 ≈ 2,6 mA, sans danger pour la broche.</text>
   </g>
 </svg>
