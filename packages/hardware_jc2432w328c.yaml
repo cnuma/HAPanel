@@ -1,0 +1,134 @@
+# Materiel : Guition JC2432W328C (SKU 10130001), ecran 2,8" 240 x 320 capacitif,
+# module ESP-32S, LED RVB et LDR en face avant (D062, TODO T28). Seul fichier
+# qui declare broches et bus pour cette carte (invariant G2) ; memes id que
+# hardware.yaml (ESP32-2432S024C), le reste du panneau ne change pas.
+#
+# Brochage de la S024C (sources publiques concordantes, D062), avec l'ecran
+# ST7789V de la S028 (modele ESPHome dedie, memes CS et DC). Tactile CST816
+# ou CST820 selon les sources : le pilote cst816 reconnait les deux et donne
+# l'identifiant lu au demarrage. A confirmer au banc (cahier AC) : couleurs,
+# orientation du tactile, LED, LDR.
+substitutions:
+  display_model: ESP32-2432S028-7789
+  pin_spi_clk: GPIO14
+  pin_spi_mosi: GPIO13
+  pin_spi_miso: GPIO12
+  pin_ecran_cs: GPIO15
+  pin_ecran_dc: GPIO2
+  pin_retroeclairage: GPIO27
+  pin_i2c_sda: GPIO33
+  pin_i2c_scl: GPIO32
+  pin_tactile_int: GPIO21  # non utilisee (D009)
+  pin_tactile_rst: GPIO25
+  # LED RVB allumee a l'etat bas, confirmee au banc le 31 octobre 2026 (D017).
+  pin_led_rouge: GPIO4
+  pin_led_vert: GPIO16
+  pin_led_bleu: GPIO17
+  # LDR, confirmee au banc le 31 octobre 2026 : la tension monte dans le noir.
+  pin_ldr: GPIO34
+
+# Positions et tailles des pages pour cet ecran (D053).
+packages:
+  format: !include format_portrait.yaml
+
+# Puce de la carte (D049 : declaree ici, et non plus dans base.yaml).
+esp32:
+  board: esp32dev
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+    advanced:
+      # Puce du panneau en revision 3.1 : binaire plus petit (D011).
+      minimum_chip_revision: "3.1"
+
+spi:
+  id: bus_spi_ecran
+  clk_pin: ${pin_spi_clk}
+  mosi_pin: ${pin_spi_mosi}
+  # GPIO12 est une broche de demarrage : cablage d'origine de la carte.
+  miso_pin:
+    number: ${pin_spi_miso}
+    ignore_strapping_warning: true
+
+i2c:
+  id: bus_i2c_tactile
+  sda: ${pin_i2c_sda}
+  scl: ${pin_i2c_scl}
+  # 400 kHz (50 kHz par defaut) : lecture du tactile plus courte, toutes les 20 ms.
+  frequency: 400kHz
+
+output:
+  - platform: ledc
+    id: sortie_retroeclairage
+    pin: ${pin_retroeclairage}
+  - platform: ledc
+    id: sortie_led_rouge
+    pin:
+      number: ${pin_led_rouge}
+      inverted: true
+  - platform: ledc
+    id: sortie_led_vert
+    pin:
+      number: ${pin_led_vert}
+      inverted: true
+  - platform: ledc
+    id: sortie_led_bleu
+    pin:
+      number: ${pin_led_bleu}
+      inverted: true
+
+sensor:
+  # Interne (pas d'entite HA) ; signal instable, moyenne sur 5 s, publiee
+  # toutes les 2 s : l'ecran baisse vite quand on eteint la lumiere (D023,
+  # retour du proprietaire, 3 novembre 2026 ; 1 min auparavant).
+  - platform: adc
+    id: ldr_tension
+    pin: ${pin_ldr}
+    attenuation: 0db
+    samples: 8
+    update_interval: 1s
+    filters:
+      - sliding_window_moving_average:
+          window_size: 5
+          send_every: 2
+          send_first_at: 1
+    on_value:
+      - logger.log:
+          tag: hapanel.led
+          level: DEBUG
+          format: "LDR %.3f V"
+          args: [x]
+
+light:
+  - platform: monochromatic
+    id: retroeclairage
+    name: "Rétroéclairage"
+    output: sortie_retroeclairage
+    restore_mode: ALWAYS_ON
+    internal: true
+
+display:
+  - platform: mipi_spi
+    id: ecran
+    model: ${display_model}
+    spi_id: bus_spi_ecran
+    # Essai a 20 MHz le 4 novembre 2026 : la ligne parasite du haut de l'ecran
+    # (cahier I11) est bien plus frequente ; retour a 40 MHz.
+    data_rate: 40MHz
+    cs_pin:
+      number: ${pin_ecran_cs}
+      ignore_strapping_warning: true
+    dc_pin:
+      number: ${pin_ecran_dc}
+      ignore_strapping_warning: true
+
+touchscreen:
+  - platform: cst816
+    id: tactile
+    i2c_id: bus_i2c_tactile
+    display: ecran
+    # Lecture periodique : aucune interruption n'arrive sur pin_tactile_int,
+    # volontairement non declaree (D009). 20 ms au lieu de 50 ms : un toucher
+    # bref n'est plus manque (retour du proprietaire, 3 novembre 2026).
+    update_interval: 20ms
+    reset_pin: ${pin_tactile_rst}

@@ -54,6 +54,7 @@ Home Assistant qu'il lit et les actions qu'il déclenche.
 | Montage mural | À définir |
 | Autre carte | ESP32-2432S028 à deux prises USB (2,8", contrôleur ST7789V, tactile résistif XPT2046, rétroéclairage GPIO21) : `packages/hardware_2432s028.yaml`, validée au banc le 7 novembre 2026 (cahier K ; mémoire libre 153 Ko, plus grand bloc 96 Ko) ; binaire public `hapanel_2432s028_public.yaml` (D041), validé en `v0.9.0` le 7 novembre 2026 (cahier K12 à K15) |
 | Carte 4,3" | Guition JC4827W543C_I (ESP32-S3, 4 Mo de flash, 8 Mo de PSRAM, écran NV3041A 480 × 272 en QSPI, tactile GT911, rétroéclairage GPIO1, ni LED ni LDR), brochage validé par AquaLook le 27 août 2026 : `packages/hardware_jc4827w543.yaml`, binaire public `hapanel_jc4827w543_public.yaml` (D049) ; validée au banc le 9 novembre 2026 en portrait provisoire (cahier Q1 à Q9), en essai dans la maison depuis 0.11.0 ; pages en paysage 480 × 272, port USB à gauche (D053, format `packages/format_paysage.yaml`), à valider (cahier U) |
+| Carte 2,8" capacitive | Guition JC2432W328C, SKU 10130001 (module ESP-32S : ESP32-D0WD-V3 rev 3.1, 4 Mo de flash, lus le 8 décembre 2026), écran ST7789V 240 × 320, tactile capacitif I²C (CST816 ou CST820), LED RVB et LDR en face avant : brochage de la S024C, `packages/hardware_jc2432w328c.yaml` (D062), validée au banc les 8 et 9 décembre 2026 (cahier AC1 à AC9), en service dans HA ; binaire public `hapanel_jc2432w328c_public.yaml` à publier (AC10) |
 
 ## Environnement de développement
 

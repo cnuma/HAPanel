@@ -184,6 +184,12 @@ recopie aucun. Un piège qui ne vaut plus est barré, avec sa date.
   `main` entre-temps (T25 et D059 en double, renumérotés le 30 novembre 2026). Avant de
   numéroter, lire « prochain » dans le `docs/TODO.md` et la dernière décision de
   `origin/main`.
+- Page **Activité** (journal) de HA : seuls les changements d'**état** y figurent ; un
+  préréglage, une consigne ou le titre du prochain événement d'un calendrier sont des
+  attributs, jamais journalisés. Pour dater un changement de préréglage d'un thermostat
+  générique : **Historique** du `climate.…`, courbe de la température cible (T29, le
+  6 décembre 2026) ; pour la cause : **Traces** de l'automatisation (5 dernières
+  exécutions gardées).
 
 ## Binaire public et mises à jour (D039)
 
