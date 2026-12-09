@@ -510,6 +510,31 @@ attente : à la prochaine publication.
 | X12 | Verrouillé, message d'accueil (comme A1) : toucher l'écran | Le message se ferme | — | OK 11 nov. (propriétaire, 4,3") |
 | X13 | Pendant l'attente d'une consigne (− / + puis verrouiller dans les 2 s) | La consigne n'est pas envoyée, l'affichage revient à la valeur réelle | — | OK 11 nov. (propriétaire, 4,3") |
 
+## AD — Module : radiateur ou clim (D063, TODO T30)
+
+Banc : JC2432W328C, `.	oolsuild.ps1 run -Config hapanel_jc2432w328c_banc.yaml -Device <PORT_COM ou IP_PANNEAU>` ;
+blueprint `module.yaml` de la branche `feature/t30-clim-module` réimporté
+(`05_BUILD_AND_TEST.md`, « Blueprint importé depuis une branche »), automatisation du
+module sur la clim de la chambre de Charlotte, **Type d'appareil : Clim**. Firmware
+d'abord, blueprint ensuite.
+
+| N° | Action | Attendu | Bloque la fusion de | OK / KO |
+|---|---|---|---|---|
+| AD1 | Firmware flashé, blueprint encore en Radiateur (ou ancien blueprint) | Accueil comme avant : glissière Éteint / Chauffage, cinq préréglages ; la clim en froid donne « Chauffage : indisponible » (radiateur attendu) | `feature/t30-clim-module` | |
+| AD2 | Blueprint réimporté, Type d'appareil : Clim, enregistrer | En quelques secondes : glissière Arrêt / Chaud / Froid, pastille sur le mode réel ; journal `appareil clim`, `consigne_pas 1.0`, `prereglages none,boost,sleep` | `feature/t30-clim-module` | |
+| AD3 | Glisser de Arrêt à Chaud, puis de Chaud à Froid, puis de Froid à Arrêt | Chaque mode envoyé et confirmé (pastille orange) ; la clim suit ; dans HA, l'état change | `feature/t30-clim-module` | |
+| AD4 | Glisser d'Arrêt directement à Froid (toute la course) | Froid envoyé en une fois | `feature/t30-clim-module` | |
+| AD5 | Toucher sans glisser chaque position ; glisser de moins d'un tiers de position | Rien n'est envoyé (D059) | `feature/t30-clim-module` | |
+| AD6 | En Chaud puis en Froid : **+** et **−** | Pas de 1 °C, bornes 17 °C et la consigne maximale du blueprint (30 °C au plus) ; la clim suit | `feature/t30-clim-module` | |
+| AD7 | En Chaud puis en Froid : Manuel, Nuit, Boost | Trois boutons seulement (Nuit à la place d'Éco, icône lune) ; préréglage envoyé et entouré de blanc ; la clim suit | `feature/t30-clim-module` | |
+| AD8 | Arrêt | Préréglages et consigne masqués, LED éteinte | `feature/t30-clim-module` | |
+| AD9 | LED : Chaud, Froid, Boost | Couleur de Confort, bleu, rouge, en respiration | `feature/t30-clim-module` | |
+| AD10 | Dans HA, mettre la clim en déshumidification, puis en ventilation et en automatique (`heat_cool`) | « Clim : déshumidification » (puis ventilation, automatique) ; glissière grise sans pastille ; ni consigne ni préréglage actifs ; pas d'alarme ; retour en Chaud depuis HA : tout revient | `feature/t30-clim-module` | |
+| AD11 | Verrouillage enfants activé, puis HA déconnecté, puis redémarrage du module | Commandes grises ; écran « Pas de communication » ; après redémarrage, glissière à trois positions dès la réception des valeurs | `feature/t30-clim-module` | |
+| AD12 | Agenda de la pièce (`agenda_piece.yaml`, « Températures fixées ici ») : événement « Froid 24 » | La clim passe en froid à 24 °C ; le module l'affiche (complète Z26 à Z35) | — | |
+| AD13 | Module d'un radiateur (S024C ou 4,3"), nouveau firmware par la mise à jour de HA, blueprint réimporté en Radiateur | Aucun changement : glissière, préréglages, pas de 0,5 °C, LED (non-régression) | `feature/t30-clim-module` | |
+| AD14 | Page À propos après quelques minutes | Mémoire libre et plus grand bloc (G6), du même ordre qu'avant (146,8 Ko au démarrage) | `feature/t30-clim-module` | |
+
 ## AC — Carte Guition JC2432W328C, 2,8" capacitive (D062, TODO T28)
 
 Banc : `.\tools\build.ps1 run -Config hapanel_jc2432w328c_banc.yaml -Device <PORT_COM>`

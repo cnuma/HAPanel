@@ -71,11 +71,11 @@ le tactile et le réseau (G1). Ces lambdas restent du C++, inséré tel quel dan
 | `hapanel_jc4827w543_public.yaml` | 24 | Binaire public de la carte Guition JC4827W543 (D049) |
 | `hapanel_jc2432w328c_banc.yaml` | 39 | Banc sur carte Guition JC2432W328C (D062) |
 | `hapanel_jc2432w328c_public.yaml` | 25 | Binaire public de la carte Guition JC2432W328C (D062), publié après le banc |
-| `packages/lvgl.yaml` | 465 | Polices communes, À propos (version, SHA, connexion, adresse IP, mémoire, bouton de recherche de mise à jour, D047), barre d'état en haut (titre, disquette, mise à jour, cadenas, alarme, Wi-Fi, HA, ☰, D036, D045, D057), bouton Alarmes d'À propos et bouton Accueil en bas, suivi de la connexion |
-| `packages/liaison_ha.yaml` | 516 | Action `maj_valeur`, valeurs reçues, effacement, péremption |
+| `packages/lvgl.yaml` | 466 | Polices communes, À propos (version, SHA, connexion, adresse IP, mémoire, bouton de recherche de mise à jour, D047), barre d'état en haut (titre, disquette, mise à jour, cadenas, alarme, Wi-Fi, HA, ☰, D036, D045, D057), bouton Alarmes d'À propos et bouton Accueil en bas, suivi de la connexion |
+| `packages/liaison_ha.yaml` | 550 | Action `maj_valeur`, valeurs reçues, effacement, péremption |
 | `packages/led_veille.yaml` | 370 | Veille, retour à l'accueil, LED, rétroéclairage, réglages du module (D027, D031) |
 | `packages/message_accueil.yaml` | 165 | Action `message_accueil`, message plein écran, entité « Message d'accueil » |
-| `packages/pages/accueil.yaml` | 800 | Température, chauffage, commandes, couleur de la LED, causes des alarmes et thermostat en sécurité (D057) |
+| `packages/pages/accueil.yaml` | 918 | Température, chauffage ou clim (D063), commandes, couleur de la LED, causes des alarmes et thermostat en sécurité (D057) |
 | `packages/pages/meteo.yaml` | 200 | Conditions et prévisions |
 | `packages/pages/planning.yaml` | 379 | Résumé et frises |
 | `packages/pages/scenarios.yaml` | 373 | Boutons et lancement |
@@ -501,7 +501,8 @@ tampon de réception sans zéro terminal.
 |---|---|---|
 | `piece` | nom de la pièce (D040) | Écrit directement dans `lbl_acc_sejour`, sans état ni péremption |
 | `temperature*` | `temperature`, `temperature_exterieure` | `accueil_rafraichir` |
-| `chauffage_*`, `consigne_*` | mode, action, consigne, préréglage, verrou, bornes | `accueil_rafraichir` |
+| `chauffage_*`, `consigne_*` | mode, action, consigne, préréglage, verrou, bornes, pas de la consigne | `accueil_rafraichir` |
+| `appareil`, `prereglages` | radiateur ou clim ; préréglages d'une clim, séparés par des virgules (D063) | `accueil_rafraichir` (glissière à 2 ou 3 positions, boutons de préréglage) |
 | `meteo_*` | condition, température, `meteo_jN_*` (N de 1 à 3) | `meteo_rafraichir` |
 | `plan_*` | `plan_N_nom`, `plan_N_creneaux` (N de 1 à 4) | `planning_rafraichir` |
 | `scen_*` | `scen_N_nom`, `scen_N_icone`, `scen_N_couleur` (N de 1 à 6), `scen_resultat` | `scenarios_rafraichir` |
@@ -561,9 +562,9 @@ l'action, pas qu'elle a abouti (D024).
 
 | Commande | Valeur | Conditions vérifiées par le blueprint |
 |---|---|---|
-| `chauffage_mode` | `heat`, `off` | État différent, non verrouillé |
-| `chauffage_consigne` | Nombre | Chauffage allumé, non verrouillé, dans les bornes |
-| `chauffage_prereglage` | Préréglage | Connu du thermostat, chauffage allumé, non verrouillé |
+| `chauffage_mode` | `heat`, `off` ; clim : aussi `cool` (D063) | État différent et de la glissière, mode connu de l'appareil, non verrouillé |
+| `chauffage_consigne` | Nombre | Chauffage allumé (clim : chaud ou froid), non verrouillé, dans les bornes |
+| `chauffage_prereglage` | Préréglage | Connu du thermostat, chauffage allumé (clim : chaud ou froid), non verrouillé |
 | `scenario` | Numéro de 1 à 6 | Dans la liste, entité existante et non `unavailable` |
 
 **Verrouillage enfants (D056) :** l'entité `verrou_enfants` entre dans le calcul des

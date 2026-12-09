@@ -5,7 +5,8 @@
 # Cles de l'ecran d'accueil (D014, D016, D040) : piece, temperature,
 # temperature_exterieure, chauffage_mode, chauffage_action,
 # chauffage_consigne, chauffage_prereglage, chauffage_verrou, consigne_min,
-# consigne_max. Affichage :
+# consigne_max ; appareil (radiateur, clim), consigne_pas et prereglages
+# (liste separee par des virgules) pour une clim (D063). Affichage :
 # packages/pages/accueil.yaml (script accueil_rafraichir).
 #
 # Cles de l'ecran meteo (D019) : meteo_condition, meteo_temperature et, pour
@@ -59,7 +60,9 @@ globals:
   - id: liaison_chauffage_etat
     type: int
     initial_value: "0"
-  # -1 inconnu, 0 coupe (off), 1 allume (heat).
+  # -1 inconnu, 0 coupe (off), 1 chaud (heat), 2 froid (cool), 3 automatique
+  # (heat_cool, auto), 4 deshumidification (dry), 5 ventilation (fan_only) ;
+  # 2 a 5 ne sont commandes que pour une clim (D063).
   - id: liaison_chauffage_mode
     type: int
     initial_value: "-1"
@@ -84,6 +87,20 @@ globals:
   - id: liaison_consigne_max
     type: float
     initial_value: "NAN"
+  # Appareil commande (D063) : 0 radiateur (defaut, ancien blueprint), 1 clim.
+  # Reglage du blueprint, garde a la peremption et a la deconnexion.
+  - id: liaison_appareil
+    type: int
+    initial_value: "0"
+  # Pas de la consigne (target_temp_step) ; NAN : 0,5 °C.
+  - id: liaison_consigne_pas
+    type: float
+    initial_value: "NAN"
+  # Prereglages de l'appareil, noms du module separes par des virgules ; vide :
+  # non recus.
+  - id: liaison_prereglages
+    type: std::string
+    initial_value: '""'
   # Meteo (D019) : peremption sur le groupe, etat donne par meteo_condition.
   - id: liaison_meteo_ms
     type: uint32_t
@@ -305,7 +322,10 @@ api:
               id(liaison_exterieure_etat) = nombre ? 1 : 2;
               id(liaison_exterieure_ms) = nombre ? maintenant : 0;
             } else if (strcmp(k, "chauffage_mode") == 0) {
-              id(liaison_chauffage_mode) = strcmp(v, "heat") == 0 ? 1 : strcmp(v, "off") == 0 ? 0 : -1;
+              static const char *const modes[] = {"off", "heat", "cool", "heat_cool", "dry", "fan_only"};
+              int m = strcmp(v, "auto") == 0 ? 3 : -1;
+              for (int i = 0; i < 6; i++) if (strcmp(v, modes[i]) == 0) m = i;
+              id(liaison_chauffage_mode) = m;
             } else if (strcmp(k, "chauffage_action") == 0) {
               id(liaison_chauffage_action) = strcmp(v, "off") == 0 ? 0 : strcmp(v, "heating") == 0 ? 1
                   : strcmp(v, "idle") == 0 ? 2
@@ -321,6 +341,18 @@ api:
               id(liaison_consigne_min) = nombre ? f : NAN;
             } else if (strcmp(k, "consigne_max") == 0) {
               id(liaison_consigne_max) = nombre ? f : NAN;
+            } else if (strcmp(k, "appareil") == 0) {
+              if (strcmp(v, "clim") == 0) id(liaison_appareil) = 1;
+              else if (strcmp(v, "radiateur") == 0) id(liaison_appareil) = 0;
+              else {
+                ESP_LOGW("hapanel.liaison", "valeur inconnue : %s %s", k, v);
+                return;
+              }
+            } else if (strcmp(k, "consigne_pas") == 0) {
+              id(liaison_consigne_pas) = nombre && f >= 0.1f && f <= 5.0f ? f : NAN;
+            } else if (strcmp(k, "prereglages") == 0) {
+              bool inconnu = strcmp(v, "unavailable") == 0 || strcmp(v, "unknown") == 0;
+              id(liaison_prereglages) = inconnu ? "" : v;
             } else {
               ESP_LOGW("hapanel.liaison", "cle inconnue : %s", k);
               return;
@@ -424,6 +456,8 @@ script:
           id(liaison_chauffage_verrou) = -1;
           id(liaison_consigne_min) = NAN;
           id(liaison_consigne_max) = NAN;
+          id(liaison_consigne_pas) = NAN;
+          id(liaison_prereglages) = "";
 
 interval:
   - interval: 30s

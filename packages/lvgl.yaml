@@ -19,14 +19,15 @@ font:
   # fermeture du message d'accueil (close, D028), reglages (cog, D031),
   # reglage impose (lock, D031), enregistrement (content-save, D035),
   # mise a jour disponible (arrow-up-bold-circle, D045) ; lock sert aussi au
-  # verrouillage enfants (D056) ; alarmes (alert, D057).
+  # verrouillage enfants (D056) ; alarmes (alert, D057) ; Nuit d'une clim
+  # (weather-night, D063).
   - file:
       type: web
       url: https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/fonts/materialdesignicons-webfont.ttf
     id: police_icones
     size: 24
     bpp: 4
-    glyphs: ["\U000F02DC", "\U000F09DE", "\U000F0717", "\U000F032A", "\U000F04B9", "\U000F14DE", "\U000F05AA", "\U000F0319", "\U000F0595", "\U000F00F0", "\U000F0D19", "\U000F035C", "\U000F02FD", "\U000F0156", "\U000F0493", "\U000F033E", "\U000F0193", "\U000F005F", "\U000F0026"]
+    glyphs: ["\U000F02DC", "\U000F09DE", "\U000F0717", "\U000F032A", "\U000F04B9", "\U000F14DE", "\U000F05AA", "\U000F0319", "\U000F0595", "\U000F00F0", "\U000F0D19", "\U000F035C", "\U000F02FD", "\U000F0156", "\U000F0493", "\U000F033E", "\U000F0193", "\U000F005F", "\U000F0026", "\U000F0594"]
 
 # Adresse IP pour la page A propos, publiee par ESPHome a chaque changement
 # (connexion, perte du Wi-Fi). Interne : aucune entite de plus dans HA (G10).

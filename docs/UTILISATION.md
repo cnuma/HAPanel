@@ -38,9 +38,9 @@ peut légèrement différer.*
 | 2 | ☰ | Ouvre le Menu, la liste des pages. |
 | 3 | Température de la pièce | Affichage seul. |
 | 4 | Température extérieure | Affichage seul. |
-| 5 | Préréglages : Manuel, Hors-gel, Éco, Confort, Boost | Touchez une icône pour changer. Le préréglage actif est entouré de blanc. |
-| 6 | Consigne, avec **-** et **+** | Chaque toucher change de 0,5 °C. L'envoi part 2 secondes après le dernier toucher. |
-| 7 | Glissière Éteint / Chauffage | Faites glisser la pastille vers l'autre côté (un simple toucher ne change rien). |
+| 5 | Préréglages : Manuel, Hors-gel, Éco, Confort, Boost (clim : Manuel, Nuit, Boost) | Touchez une icône pour changer. Le préréglage actif est entouré de blanc. |
+| 6 | Consigne, avec **-** et **+** | Chaque toucher change de 0,5 °C (clim : son pas, souvent 1 °C). L'envoi part 2 secondes après le dernier toucher. |
+| 7 | Glissière Éteint / Chauffage (clim : Arrêt / Chaud / Froid) | Faites glisser la pastille vers la position voulue (un simple toucher ne change rien). |
 
 **Après une commande**, la valeur demandée reste en attente jusqu'à la confirmation
 de Home Assistant. Sans confirmation au bout de 10 secondes, l'écran revient à la
@@ -48,6 +48,12 @@ valeur réelle : la commande n'a pas abouti.
 
 **Quand le thermostat est verrouillé**, les réglages ne répondent plus et la
 pastille de la glissière devient grise.
+
+**Clim en automatique, déshumidification ou ventilation** (choisi dans Home
+Assistant) : le mode est écrit au-dessus des préréglages et la glissière est grise ;
+revenez en Chaud, Froid ou Arrêt depuis Home Assistant.
+
+![Accueil d'une clim, en froid, préréglage Nuit (maquette)](images/accueil_clim.png)
 
 ### Autres affichages de l'accueil
 

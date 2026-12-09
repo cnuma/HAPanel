@@ -20,7 +20,7 @@ INACTIF = "#424242"
 
 MDI = {
     "maison": "\U000F02DC", "manuel": "\U000F09DE", "horsgel": "\U000F0717", "eco": "\U000F032A",
-    "confort": "\U000F04B9", "boost": "\U000F14DE", "sans_wifi": "\U000F05AA", "sans_ha": "\U000F0319",
+    "confort": "\U000F04B9", "boost": "\U000F14DE", "nuit": "\U000F0594", "sans_wifi": "\U000F05AA", "sans_ha": "\U000F0319",
     "meteo": "\U000F0595", "planning": "\U000F00F0", "scenarios": "\U000F0D19", "menu": "\U000F035C",
     "info": "\U000F02FD", "soleil": "\U000F0599", "pluie": "\U000F0597", "nuage": "\U000F0590",
     "canape": "\U000F04B9", "depart": "\U000F0A48", "lune": "\U000F0594", "lumiere_eteinte": "\U000F0E4F",
@@ -177,6 +177,33 @@ def accueil():
                          (5, 232, ACC_PRE_Y + 20), (6, 76, milieu), (7, 120, ACC_GL_Y - 8)]:
         e.repere(numero, x, y)
     e.finir("accueil.png")
+    return e
+
+
+def accueil_clim():
+    """Clim (D063) : Manuel, Nuit (a la place d'Eco), Boost ; consigne au pas de
+    1 °C ; glissiere Arret / Chaud / Froid, en froid."""
+    e = Ecran(maison=False)
+    e.texte(12, ACC_PIECE_Y, "Chambre")
+    e.texte(120, ACC_TEMP_Y, "26,5 °C", BLANC, 48, 500, "ma")
+    e.texte(12, ACC_LIGNE_Y, "Extérieur 31,0 °C")
+    for nom, couleur, x in [("manuel", "#AB47BC", 12), ("nuit", "#7986CB", 100), ("boost", ROUGE, 188)]:
+        e.rect(x, ACC_PRE_Y, 40, 40, GRIS_FONCE, 8, BLANC if nom == "nuit" else None, 3 if nom == "nuit" else 0)
+        e.icone(nom, x + 20, ACC_PRE_Y + 20, 24, couleur)
+    milieu = ACC_BTN_Y + ACC_BTN_H // 2
+    e.bouton(12, ACC_BTN_Y, 56, ACC_BTN_H, "#1E88E5")
+    e.texte(40, milieu, "-", BLANC, 22, 500, "mm")
+    e.texte(120, milieu, "24,0 °C", BLANC, 22, 500, "mm")
+    e.bouton(172, ACC_BTN_Y, 56, ACC_BTN_H, "#E53935")
+    e.texte(200, milieu, "+", BLANC, 22, 500, "mm")
+    gl_milieu = ACC_GL_Y + ACC_GL_H // 2
+    e.rect(12, ACC_GL_Y, 216, ACC_GL_H, GRIS_FONCE, ACC_GL_H // 2)
+    e.rect(12 + 144, ACC_GL_Y, 72, ACC_GL_H, ORANGE, ACC_GL_H // 2)
+    for i, texte in enumerate(["Arrêt", "Chaud", "Froid"]):
+        e.texte(48 + 72 * i, gl_milieu, texte, BLANC if i == 2 else GRIS, 16, 400, "mm")
+    for numero, x, y in [(5, 232, ACC_PRE_Y + 20), (6, 76, milieu), (7, 120, ACC_GL_Y - 8)]:
+        e.repere(numero, x, y)
+    e.finir("accueil_clim.png")
     return e
 
 
@@ -434,6 +461,7 @@ def led():
 def main():
     SORTIE.mkdir(parents=True, exist_ok=True)
     accueil()
+    accueil_clim()
     cote_a_cote([accueil_eteint(), accueil_hs(True), accueil_hs(False)], "accueil_etats.png",
                 ["Chauffage éteint", "Home Assistant injoignable", "Wi-Fi coupé"])
     menu()

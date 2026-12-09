@@ -117,7 +117,8 @@ pour le même module exécuteraient chaque commande deux fois.
    | Thermomètre | Le capteur de température de la pièce |
    | Nom de la pièce | Facultatif : le texte au-dessus de la température, 14 caractères au plus. Vide : le nom de la pièce du thermomètre dans Home Assistant |
    | Thermomètre extérieur | Le capteur de température dehors |
-   | Thermostat | Le thermostat de la pièce |
+   | Thermostat | Le thermostat de la pièce, ou sa clim |
+   | Type d'appareil | **Radiateur** (par défaut) ou **Clim** : voir « Bon à savoir » ci-dessous |
    | Consigne minimale / maximale | Laissez 15 et 25 °C, sauf besoin particulier |
    | Météo | Votre entité météo |
    | Calendriers | 1 à 4 calendriers ; le premier est le principal |
@@ -145,6 +146,15 @@ l'affichage. Le module propose les préréglages Manuel, Hors-gel, Éco, Confort
 Boost ; si votre thermostat ne connaît pas l'un d'eux, il le refuse. Avec le
 Thermostat générique de Home Assistant, qui n'a ni Hors-gel ni Boost, le module
 utilise à leur place ses préréglages Absent et Activité ([`CHAUFFAGE.md`](CHAUFFAGE.md)).
+
+Une **clim** se règle avec **Type d'appareil : Clim**. La glissière devient Arrêt /
+Chaud / Froid, **+** et **−** suivent le pas de la clim (souvent 1 °C), et les
+préréglages deviennent Manuel, Nuit et Boost, seulement ceux que la clim connaît.
+Les modes automatique, déshumidification et ventilation s'affichent mais se
+choisissent dans Home Assistant. Mettez à jour le module avant de choisir Clim : un
+module plus ancien afficherait « indisponible » en froid. Une clim commandée par
+infrarouge sans récepteur ne sait pas ce que fait sa télécommande d'origine :
+n'utilisez plus celle-ci, sinon le module et Home Assistant affichent un état faux.
 
 ## 4. Choisir les scénarios
 
