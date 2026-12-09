@@ -518,15 +518,15 @@ avant de juger écran et toucher.
 
 | N° | Action | Attendu | Bloque la fusion de | OK / KO |
 |---|---|---|---|---|
-| AC1 | Premier flash USB, puis coupure d'alimentation ; journal du démarrage | Démarrage sans erreur ; ligne du tactile `cst816` avec l'identifiant de la puce (CST816 ou CST820) | `feature/t28-jc2432w328c` |OK 8 déc. (journal : CST820 à 0x15, démarrage sans erreur) |
-| AC2 | Écran d'accueil | Image entière, droite, en portrait, pas de bande brouillée ; bords noirs en haut et en bas comme les autres cartes 2432 | `feature/t28-jc2432w328c` |OK 8 déc. (propriétaire : droite, sans parasite) |
-| AC3 | Couleurs : préréglages Boost (rouge), Hors-gel (bleu), Éco (vert), textes blancs | Couleurs justes, ni inversées (rouge ↔ bleu) ni en négatif | `feature/t28-jc2432w328c` |OK 8 déc. (propriétaire) |
-| AC4 | Toucher les quatre coins et le centre ; lire `toucher x=… y=…` au journal | Coordonnées sous le doigt (0,0 en haut à gauche, 240,320 en bas à droite) ; boutons qui répondent au premier appui | `feature/t28-jc2432w328c` |OK 8 déc. (journal : coins 9,9 / 238,8 / 15,309 / 204,308, centre 119,158, sans transform) |
-| AC5 | Glissière Éteint / Chauffage, boutons − / + | Commandes fiables au doigt, comme la S024C | `feature/t28-jc2432w328c` |Glissière absente sans HA (8 déc.) ; OK 9 déc. (propriétaire, module relié à HA) |
-| AC6 | LED de face avant : préréglage Éco, puis Boost | Vert puis rouge, respiration (D017, D018) | `feature/t28-jc2432w328c` |OK 8 déc. (propriétaire) |
-| AC7 | Cacher puis éclairer la LDR ; journal `LDR … V` | La tension monte dans le noir ; intensité de la LED et rétroéclairage suivent (D023) | `feature/t28-jc2432w328c` |OK 8 déc. (propriétaire : la luminosité de l'écran suit le capteur) |
-| AC8 | Veille : 60 s sans toucher, puis un toucher | Écran éteint, rallumé au toucher sans commande envoyée (P4) | `feature/t28-jc2432w328c` | OK 9 déc. (propriétaire) |
-| AC9 | Page À propos après quelques minutes | Mémoire libre et plus grand bloc relevés (G6), du même ordre que la S024C | `feature/t28-jc2432w328c` | OK 9 déc. (propriétaire) |
+| AC1 | Premier flash USB, puis coupure d'alimentation ; journal du démarrage | Démarrage sans erreur ; ligne du tactile `cst816` avec l'identifiant de la puce (CST816 ou CST820) | `feature/t28-jc2432w328c` (fusionnée) |OK 8 déc. (journal : CST820 à 0x15, démarrage sans erreur) |
+| AC2 | Écran d'accueil | Image entière, droite, en portrait, pas de bande brouillée ; bords noirs en haut et en bas comme les autres cartes 2432 | `feature/t28-jc2432w328c` (fusionnée) |OK 8 déc. (propriétaire : droite, sans parasite) |
+| AC3 | Couleurs : préréglages Boost (rouge), Hors-gel (bleu), Éco (vert), textes blancs | Couleurs justes, ni inversées (rouge ↔ bleu) ni en négatif | `feature/t28-jc2432w328c` (fusionnée) |OK 8 déc. (propriétaire) |
+| AC4 | Toucher les quatre coins et le centre ; lire `toucher x=… y=…` au journal | Coordonnées sous le doigt (0,0 en haut à gauche, 240,320 en bas à droite) ; boutons qui répondent au premier appui | `feature/t28-jc2432w328c` (fusionnée) |OK 8 déc. (journal : coins 9,9 / 238,8 / 15,309 / 204,308, centre 119,158, sans transform) |
+| AC5 | Glissière Éteint / Chauffage, boutons − / + | Commandes fiables au doigt, comme la S024C | `feature/t28-jc2432w328c` (fusionnée) |Glissière absente sans HA (8 déc.) ; OK 9 déc. (propriétaire, module relié à HA) |
+| AC6 | LED de face avant : préréglage Éco, puis Boost | Vert puis rouge, respiration (D017, D018) | `feature/t28-jc2432w328c` (fusionnée) |OK 8 déc. (propriétaire) |
+| AC7 | Cacher puis éclairer la LDR ; journal `LDR … V` | La tension monte dans le noir ; intensité de la LED et rétroéclairage suivent (D023) | `feature/t28-jc2432w328c` (fusionnée) |OK 8 déc. (propriétaire : la luminosité de l'écran suit le capteur) |
+| AC8 | Veille : 60 s sans toucher, puis un toucher | Écran éteint, rallumé au toucher sans commande envoyée (P4) | `feature/t28-jc2432w328c` (fusionnée) | OK 9 déc. (propriétaire) |
+| AC9 | Page À propos après quelques minutes | Mémoire libre et plus grand bloc relevés (G6), du même ordre que la S024C | `feature/t28-jc2432w328c` (fusionnée) | OK 9 déc. (propriétaire) |
 | AC10 | Binaire public installé (après publication) | Module ajouté à HA, mise à jour depuis le module vers le manifeste `jc2432w328c` | — (à la publication) | |
 
 ## AB — Verrouillage enfants à deux choix dans le blueprint (D060, TODO T26)

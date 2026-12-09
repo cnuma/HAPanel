@@ -1758,8 +1758,9 @@ qui cite la précédente.
 ## D062 — Carte Guition JC2432W328C, 2,8" capacitive (TODO T28)
 
 - Date : 8 décembre 2026 — Statut : demandé par le propriétaire le 8 décembre 2026
-  (« lance », HAP-R014) ; implémenté sur `feature/t28-jc2432w328c` (cahier AC), à
-  valider au banc.
+  (« lance », HAP-R014) ; implémenté sur `feature/t28-jc2432w328c` (cahier AC), validé
+  au banc les 8 et 9 décembre 2026 (AC1 à AC9) et fusionné dans `main` le 9 décembre
+  2026 ; publication du binaire à faire (AC10).
 - Contexte : nouvelle carte du propriétaire, Guition JC2432W328C (SKU 10130001), écran
   2,8" capacitif, LED RVB et LDR en face avant, module ESP-32S (puce lue sur COM8 :
   ESP32-D0WD-V3, révision 3.1, 4 Mo de flash). Pas de documentation vendeur en main :
