@@ -21,7 +21,7 @@ aucun. Chaque ligne se coche **OK** ou **KO** ; en cas de KO, noter ce qui a ét
 
 | Date | Binaire | Partie | Résultat | Suite |
 |---|---|---|---|---|
-| 9 décembre 2026 | Public `hapanel_jc2432w328c_public.yaml`, `a8adf08`, Guition JC2432W328C (firmware sans infrarouge) | AE | **AE1 OK** (propriétaire) : GPIO22 libre, utilisable pour l'émetteur | AE2 à AE5 (montage sur table), câblage sur GPIO22, puis firmware de banc `9a1e77d` par USB (AE6) |
+| 9 décembre 2026 | Public `hapanel_jc2432w328c_public.yaml`, `a8adf08`, Guition JC2432W328C (firmware sans infrarouge) | AE | **AE1 OK** (propriétaire) : GPIO22 libre, utilisable pour l'émetteur. **AE2 à AE5 OK** (propriétaire) : montage sur table, R1 33 Ω, transistor 2N4401 | Câblage sur GPIO22, puis firmware de banc par USB (AE6) |
 | 9 décembre 2026 | Release `v0.15.0` (`eb17fad`), vérifiée par l'agent | Publication | Tâches « publier » et « page » réussies ; Release « Latest », 12 fichiers ; les quatre manifestes en 0.15.0 avec la ligne de nouveautés (`manifest-jc4827w543.json` en ESP32-S3, les autres en ESP32) ; page d'installation en 0.15.0 avec la JC2432W328C | Mise à jour des modules par HA (détection à 3 h) ; AC10, AD13 |
 | 9 décembre 2026 | Public `hapanel_jc2432w328c_public.yaml`, `a8adf08`, Guition JC2432W328C reliée à HA, clim de la chambre de Charlotte (infrarouge) | AD | **AD1 à AD11, AD14 OK** (propriétaire) ; mémoire libre 132 Ko, plus grand bloc 76 Ko : tous les tests qui bloquent la fusion de `feature/t30-clim-module` sont OK | Fusion dans `main` (accord du propriétaire) ; AD12 (agenda), AD13 (radiateur après publication) |
 | 9 décembre 2026 | Public `hapanel_jc2432w328c_public.yaml`, `e965929`, Guition JC2432W328C reliée à HA | AC | **AC5, AC8, AC9 OK** (propriétaire) : tous les tests qui bloquent la fusion de `feature/t28-jc2432w328c` sont OK | Fusion dans `main` (accord du propriétaire) ; publication du binaire, puis AC10 |
@@ -524,10 +524,10 @@ firmware (D064) : AE6 à AE15, après AE1 à AE5 ; guide de réglage dans HA :
 | N° | Action | Attendu | Bloque la fusion de | OK / KO |
 |---|---|---|---|---|
 | AE1 | Module alimenté, firmware actuel : 10 kΩ entre GPIO22 et GND sur le connecteur, mesurer GPIO22 | Proche de 0 V, ou entre 0,5 et 2,5 V : GPIO22 utilisable. Proche de 3,3 V : broche pilotée, ne pas brancher | `feature/t05-infrarouge` | OK 9 déc. (`a8adf08`, propriétaire) |
-| AE2 | Montage sous 3,3 V, extrémité libre de R2 en l'air | Diode éteinte à la caméra du téléphone ; tension aux bornes de R1 proche de 0 V | `feature/t05-infrarouge` | |
-| AE3 | Extrémité libre de R2 reliée au 3,3 V, 10 s au plus | Lueur à la caméra ; tension aux bornes de R1 entre 1,5 et 2,0 V | `feature/t05-infrarouge` | |
-| AE4 | Retirer le fil de AE3 | Diode éteinte aussitôt | `feature/t05-infrarouge` | |
-| AE5 | Juste après AE3, toucher R1 et Q1 | Tièdes au plus | `feature/t05-infrarouge` | |
+| AE2 | Montage sous 3,3 V, extrémité libre de R2 en l'air | Diode éteinte à la caméra du téléphone ; tension aux bornes de R1 proche de 0 V | `feature/t05-infrarouge` | OK 9 déc. (montage sur table, R1 33 Ω, 2N4401, propriétaire) |
+| AE3 | Extrémité libre de R2 reliée au 3,3 V, 10 s au plus | Lueur à la caméra ; tension aux bornes de R1 entre 1,5 et 2,0 V | `feature/t05-infrarouge` | OK 9 déc. (montage sur table, R1 33 Ω, 2N4401, propriétaire) |
+| AE4 | Retirer le fil de AE3 | Diode éteinte aussitôt | `feature/t05-infrarouge` | OK 9 déc. (montage sur table, R1 33 Ω, 2N4401, propriétaire) |
+| AE5 | Juste après AE3, toucher R1 et Q1 | Tièdes au plus | `feature/t05-infrarouge` | OK 9 déc. (montage sur table, R1 33 Ω, 2N4401, propriétaire) |
 | AE6 | Montage câblé sur GPIO22, puis `.\tools\build.ps1 run -Config hapanel_jc2432w328c_banc.yaml -Device <PORT_COM>` (USB), débrancher et rebrancher | Journal : version et SHA du commit, aucune erreur `remote_transmitter` ; écran, toucher, LED et accueil comme avant ; diode éteinte au démarrage (caméra) | `feature/t05-infrarouge` | |
 | AE7 | Dans HA, entités du module | 20 entités « Clim IR … », toutes désactivées ; aucune autre entité ajoutée ni renommée | `feature/t05-infrarouge` | |
 | AE8 | Activer « Clim IR Midea », la mettre en Froid 24 °C depuis HA | Lueur à la caméra ; la clim de la chambre de Charlotte bipe et passe en froid à 24 °C | `feature/t05-infrarouge` | |
