@@ -12,6 +12,8 @@ packages:
   hardware: !include packages/hardware_jc2432w328c.yaml
   application: !include packages/application.yaml
   acces: !include packages/acces_prive.yaml
+  # Emetteur infrarouge (D064, T05), au banc d'abord (cahier AE).
+  infrarouge: !include packages/infrarouge.yaml
 
 # Dossier de compilation propre a cette carte : .esphome/build/hapanel_jc2432w328c.
 esphome:

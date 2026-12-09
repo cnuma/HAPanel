@@ -1,9 +1,9 @@
 # Émetteur infrarouge d'un module (TODO T05)
 
-**État :** en préparation sur la branche `feature/t05-infrarouge`. Ce guide donne le
-montage électronique et ses essais sur table ; le firmware et le réglage dans Home
-Assistant viendront après la décision du propriétaire (D064, à rédiger). Rien de ce
-guide n'est encore dans `main`.
+**État :** au banc sur la branche `feature/t05-infrarouge` (D064), Guition JC2432W328C
+seulement. Ce guide donne le montage électronique, ses essais sur table, puis le
+firmware et le réglage dans Home Assistant. Rien de ce guide n'est encore dans `main`,
+ni dans les binaires publics.
 
 ## À quoi sert ce montage
 
@@ -99,8 +99,8 @@ connecteur qui porte aussi 3,3 V et GND.
 | ESP32-2432S028 | GPIO22 | Non câblée ; connecteur à repérer |
 | Guition JC4827W543 (4,3") | **Pas de GPIO22** : l'ESP32-S3 n'a pas de broche 22 | Autre broche à choisir, plus tard |
 
-La broche est fixée à la compilation, dans le fichier matériel de chaque carte (D041).
-Le choix par le blueprint, demandé par le propriétaire, est à trancher dans D064.
+La broche est fixée à la compilation, dans le fichier matériel de chaque carte
+(substitution `pin_ir`, D041, D064) : le blueprint ne la choisit pas.
 
 **Ne pas prendre GPIO21 :** interruption du tactile sur la S024C et la JC2432W328C,
 rétroéclairage sur la S028, ligne de l'écran sur la 4,3".
@@ -135,12 +135,63 @@ du téléviseur : si la caméra principale ne montre rien, essayer la caméra av
 
 Un essai raté : vérifier le sens de la diode, puis l'ordre des pattes de Q1.
 
-## Suite (firmware, Home Assistant)
+## Firmware
 
-Après la décision D064 : émetteur sur la broche de la carte, clim infrarouge exposée à
-HA, choix de cette clim dans le blueprint du module, puis retrait de l'émetteur
-séparé. Les essais avec le module s'ajouteront au cahier (AE6 et suivants).
+Le package `packages/infrarouge.yaml` (D064) déclare l'émetteur sur `pin_ir` et une clim
+par protocole infrarouge d'ESPHome, **toutes désactivées** dans Home Assistant :
+
+| Entité dans HA | Pour les clims |
+|---|---|
+| Clim IR Midea | Midea et les nombreuses marques qui en reprennent la télécommande |
+| Clim IR Coolix | Télécommandes « Coolix » (Midea, Kaysun, Electrolux, Beko…) |
+| Clim IR Ballu, Delonghi, Emmeti, Fujitsu, Gree, LG, Mitsubishi, Noblex, TCL, Toshiba, Whirlpool, Whynter, ZHLT01 | La marque du nom |
+| Clim IR Daikin, Daikin ARC, Daikin BRC | Daikin, selon le modèle de télécommande |
+| Clim IR Hitachi 344, Hitachi 424 | Hitachi, selon le modèle de télécommande |
+
+Toutes émettent par la même diode ; seule celle qui est activée et commandée émet.
+
+Au banc, seule la configuration `hapanel_jc2432w328c_banc.yaml` l'inclut. Premier
+téléversement **par USB** : le binaire public déjà installé n'accepte pas d'OTA depuis
+un PC. Après le flash, débrancher puis rebrancher le module avant de juger l'écran et
+le toucher ([05_BUILD_AND_TEST.md](codex/05_BUILD_AND_TEST.md)).
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+.\tools\build.ps1 run -Config hapanel_jc2432w328c_banc.yaml -Device <PORT_COM>
+```
+
+Si Home Assistant signale ensuite que le module demande une autre clé : **Paramètres ›
+Appareils et services › ESPHome**, le module, **Reconfigurer**, et saisir la clé de
+`secrets.yaml`.
+
+## Réglage dans Home Assistant
+
+1. **Activer la clim de votre protocole :** **Paramètres › Appareils et services ›
+   ESPHome**, ouvrir le module, puis la liste de ses entités ; afficher les entités
+   désactivées, ouvrir « Clim IR Midea » (ou celle de votre marque), roue dentée,
+   **Activé**, **Mettre à jour**. HA l'ajoute au bout de 30 s environ.
+2. **L'essayer seule :** ouvrir l'entité, choisir **Froid** et 24 °C. La diode émet (lueur
+   à la caméra du téléphone) et la clim répond par son bip. Sans réponse : rapprocher
+   le module ou orienter la diode ; toujours rien, désactiver l'entité et essayer un
+   autre protocole (Coolix pour une clim de type Midea).
+3. **La donner au module :** ouvrir l'automatisation du module (blueprint **HAPanel —
+   module**, [CONFIGURATION.md](CONFIGURATION.md) § 3), champ **Thermostat** : la clim
+   infrarouge du module ; **Type d'appareil : Clim** ; **Enregistrer**. L'accueil du
+   module affiche Arrêt / Chaud / Froid.
+4. **L'agenda de la pièce**, s'il commande cette clim ([CHAUFFAGE.md](CHAUFFAGE.md)) :
+   ouvrir son automatisation et remplacer l'ancienne clim par la clim infrarouge du
+   module.
+5. **Retirer l'ancien émetteur** une fois tout validé (cahier AE) : débrancher l'ESP-01
+   et supprimer son appareil dans HA. Deux émetteurs commandés par deux entités
+   différentes donneraient deux états différents dans HA.
+
+Une seule clim infrarouge active par module : laisser les autres désactivées (R15).
 
 Limite connue, traitée plus tard (R14, choix du propriétaire du 9 décembre 2026) : sans
 récepteur infrarouge, un réglage fait avec la télécommande d'origine n'est pas vu par
-HA ni par le module.
+HA ni par le module. Ne plus se servir de la télécommande d'origine.
+
+## Essais avec le module
+
+Codes AE6 et suivants du [cahier de tests](CAHIER_DE_TESTS.md), après AE1 à AE5 et le
+câblage du montage sur GPIO22.

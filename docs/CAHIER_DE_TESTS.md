@@ -517,7 +517,8 @@ attente : à la prochaine publication.
 Montage et essais sur table : [INFRAROUGE.md](INFRAROUGE.md), schéma et procédure de
 chaque essai. Sans module pour AE2 à AE5 (alimentation 3,3 V seule) ; broche GPIO22,
 carte d'essai Guition JC2432W328C (propriétaire, 9 décembre 2026). Les essais avec le
-firmware s'ajouteront à partir de AE6.
+firmware (D064) : AE6 à AE15, après AE1 à AE5 ; guide de réglage dans HA :
+[INFRAROUGE.md](INFRAROUGE.md).
 
 | N° | Action | Attendu | Bloque la fusion de | OK / KO |
 |---|---|---|---|---|
@@ -526,10 +527,20 @@ firmware s'ajouteront à partir de AE6.
 | AE3 | Extrémité libre de R2 reliée au 3,3 V, 10 s au plus | Lueur à la caméra ; tension aux bornes de R1 entre 1,5 et 2,0 V | `feature/t05-infrarouge` | |
 | AE4 | Retirer le fil de AE3 | Diode éteinte aussitôt | `feature/t05-infrarouge` | |
 | AE5 | Juste après AE3, toucher R1 et Q1 | Tièdes au plus | `feature/t05-infrarouge` | |
+| AE6 | Montage câblé sur GPIO22, puis `.\tools\build.ps1 run -Config hapanel_jc2432w328c_banc.yaml -Device <PORT_COM>` (USB), débrancher et rebrancher | Journal : version et SHA du commit, aucune erreur `remote_transmitter` ; écran, toucher, LED et accueil comme avant ; diode éteinte au démarrage (caméra) | `feature/t05-infrarouge` | |
+| AE7 | Dans HA, entités du module | 20 entités « Clim IR … », toutes désactivées ; aucune autre entité ajoutée ni renommée | `feature/t05-infrarouge` | |
+| AE8 | Activer « Clim IR Midea », la mettre en Froid 24 °C depuis HA | Lueur à la caméra ; la clim de la chambre de Charlotte bipe et passe en froid à 24 °C | `feature/t05-infrarouge` | |
+| AE9 | Depuis HA : Chaud, Arrêt, consigne +1, préréglages proposés par l'entité | La clim suit chaque ordre | `feature/t05-infrarouge` | |
+| AE10 | Automatisation du module : Thermostat « Clim IR Midea », Type d'appareil : Clim | Accueil Arrêt / Chaud / Froid ; glissière, + / − et préréglages du module commandent la clim (comme AD3 à AD6) | `feature/t05-infrarouge` | |
+| AE11 | Redémarrer le module (bouton de HA, puis coupure d'alimentation) | Aucune émission au démarrage (la clim ne bipe pas) ; l'entité garde son dernier état | `feature/t05-infrarouge` | |
+| AE12 | Portée : module à sa place définitive, ordre depuis l'accueil | La clim répond à chaque ordre ; noter la distance | `feature/t05-infrarouge` | |
+| AE13 | Mémoire libre (G6) : entités « Mémoire libre » et « Plus grand bloc libre » après 10 min | Relevé noté ; au moins 100 Ko libres et 60 Ko de plus grand bloc | `feature/t05-infrarouge` | |
+| AE14 | Agenda de la pièce (`agenda_piece.yaml`) pointé sur « Clim IR Midea » : événement « Froid 24 » | La clim passe en froid à 24 °C ; le module l'affiche | — | |
+| AE15 | ESP-01 `clim-parents` débranché, une journée d'usage | Module, HA et agenda commandent la clim sans lui | — | |
 
 ## AD — Module : radiateur ou clim (D063, TODO T30)
 
-Banc : JC2432W328C, `.	oolsuild.ps1 run -Config hapanel_jc2432w328c_banc.yaml -Device <PORT_COM ou IP_PANNEAU>` ;
+Banc : JC2432W328C, `.\tools\build.ps1 run -Config hapanel_jc2432w328c_banc.yaml -Device <PORT_COM ou IP_PANNEAU>` ;
 blueprint `module.yaml` de la branche `feature/t30-clim-module` réimporté
 (`05_BUILD_AND_TEST.md`, « Blueprint importé depuis une branche »), automatisation du
 module sur la clim de la chambre de Charlotte, **Type d'appareil : Clim**. Firmware

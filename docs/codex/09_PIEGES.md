@@ -105,6 +105,9 @@ recopie aucun. Un piège qui ne vaut plus est barré, avec sa date.
   journal de HA le prouve : « triggered by event 'esphome.hapanel_commande' » sur
   l'automatisation du module (heures de l'export en UTC). Changer l'alimentation ;
   verrouillage enfants en attendant.
+- **Nom d'entité avec « / » (9 décembre 2026, D064) :** ESPHome 2026.10 le remplace par
+  une barre de fraction et prévient ; ce sera une erreur en 2027.7. Pas de « / » dans
+  un `name`.
 
 ## LVGL
 
@@ -270,6 +273,11 @@ recopie aucun. Un piège qui ne vaut plus est barré, avec sa date.
 - `gh release view --json isLatest` : champ inconnu de `gh`. Pour savoir quelle
   Release est « Latest » : `gh api repos/cnuma/HAPanel/releases/latest -q .tag_name`
   (9 décembre 2026).
+- **Chemins Windows écrits par un script Python (9 décembre 2026) :** dans une chaîne
+  Python ordinaire, `\t` et `\b` de `.\tools\build.ps1` deviennent une tabulation et un
+  retour arrière : la commande du document est abîmée sans que rien ne le signale
+  (constaté dans le cahier AD et réparé). Chaînes brutes (`r"..."`) ou outil d'édition ;
+  chercher les caractères de contrôle avant de committer.
 
 ## Échanges avec le propriétaire
 

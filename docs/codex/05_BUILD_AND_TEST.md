@@ -30,7 +30,7 @@ par Git.
 | `hapanel_2432s028_public.yaml` | binaire public de la S028 (D041) |
 | `hapanel_jc4827w543_public.yaml` | binaire public de la Guition JC4827W543, 4,3", ESP32-S3 (D049) ; première installation par USB : `esphome upload … --device <PORT_COM>` |
 | `hapanel_2432s028_banc.yaml` | banc sur carte ESP32-2432S028 : `.\tools\build.ps1 run -Config hapanel_2432s028_banc.yaml -Device <PORT_COM>` |
-| `hapanel_jc2432w328c_banc.yaml` | banc sur carte Guition JC2432W328C, 2,8" capacitif (D062) : `.\tools\build.ps1 run -Config hapanel_jc2432w328c_banc.yaml -Device <PORT_COM>` |
+| `hapanel_jc2432w328c_banc.yaml` | banc sur carte Guition JC2432W328C, 2,8" capacitif (D062), avec l'émetteur infrarouge (D064, `docs/INFRAROUGE.md`) : `.\tools\build.ps1 run -Config hapanel_jc2432w328c_banc.yaml -Device <PORT_COM>` |
 | `hapanel_jc2432w328c_public.yaml` | binaire public de la Guition JC2432W328C (D062), publié après validation au banc |
 
 ## Port série et adresse
