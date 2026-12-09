@@ -263,6 +263,13 @@ recopie aucun. Un piège qui ne vaut plus est barré, avec sa date.
   préréglages gris sur tous les modules à thermostat générique. Avant d'importer
   d'une branche, y reporter les changements de blueprint des autres branches en
   cours.
+- Blueprint importé depuis une branche, puis branche supprimée après la fusion : HA
+  garde l'adresse de la branche et ne peut plus relire le blueprint. Le réimporter
+  depuis `main` (constaté pour l'agenda le 6 décembre, rappelé pour `module.yaml` le
+  9 décembre 2026).
+- `gh release view --json isLatest` : champ inconnu de `gh`. Pour savoir quelle
+  Release est « Latest » : `gh api repos/cnuma/HAPanel/releases/latest -q .tag_name`
+  (9 décembre 2026).
 
 ## Échanges avec le propriétaire
 
