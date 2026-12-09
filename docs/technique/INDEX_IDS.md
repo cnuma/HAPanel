@@ -11,6 +11,7 @@ Relancer le script après toute modification du YAML.
 | `accueil_envoyer_mode` | script | packages/pages/accueil.yaml | — |
 | `accueil_envoyer_prereglage` | script | packages/pages/accueil.yaml | — |
 | `accueil_glisse_actif` | globals | packages/pages/accueil.yaml | — |
+| `accueil_glisse_cible` | globals | packages/pages/accueil.yaml | — |
 | `accueil_glisse_depart` | globals | packages/pages/accueil.yaml | — |
 | `accueil_glisse_x0` | globals | packages/pages/accueil.yaml | — |
 | `accueil_heure` | script | packages/pages/accueil.yaml | packages/lvgl.yaml |
@@ -40,6 +41,7 @@ Relancer le script après toute modification du YAML.
 | `btn_acc_pre_eco` | widget button | packages/pages/accueil.yaml | — |
 | `btn_acc_pre_frost` | widget button | packages/pages/accueil.yaml | — |
 | `btn_acc_pre_none` | widget button | packages/pages/accueil.yaml | — |
+| `btn_acc_pre_sleep` | widget button | packages/pages/accueil.yaml | — |
 | `btn_alm_acquitter` | widget button | packages/pages/alarmes.yaml | — |
 | `btn_apropos_alarmes` | widget button | packages/lvgl.yaml | packages/pages/alarmes.yaml |
 | `btn_apropos_maj` | widget button | packages/lvgl.yaml | packages/acces_public.yaml, packages/verrou_enfants.yaml |
@@ -101,6 +103,7 @@ Relancer le script après toute modification du YAML.
 | `lbl_acc_hs_message` | widget label | packages/pages/accueil.yaml | — |
 | `lbl_acc_option_chauffage` | widget label | packages/pages/accueil.yaml | — |
 | `lbl_acc_option_eteint` | widget label | packages/pages/accueil.yaml | — |
+| `lbl_acc_option_froid` | widget label | packages/pages/accueil.yaml | — |
 | `lbl_acc_sejour` | widget label | packages/pages/accueil.yaml | packages/liaison_ha.yaml |
 | `lbl_acc_temperature` | widget label | packages/pages/accueil.yaml | — |
 | `lbl_acc_temperature_etat` | widget label | packages/pages/accueil.yaml | — |
@@ -182,6 +185,7 @@ Relancer le script après toute modification du YAML.
 | `led_mode` | select (template) | packages/led_veille.yaml | packages/liaison_ha.yaml, packages/pages/reglages.yaml |
 | `led_rouge` | globals | packages/led_veille.yaml | packages/pages/accueil.yaml |
 | `led_vert` | globals | packages/led_veille.yaml | packages/pages/accueil.yaml |
+| `liaison_appareil` | globals | packages/liaison_ha.yaml | packages/pages/accueil.yaml |
 | `liaison_chauffage_action` | globals | packages/liaison_ha.yaml | — |
 | `liaison_chauffage_consigne` | globals | packages/liaison_ha.yaml | packages/pages/accueil.yaml |
 | `liaison_chauffage_effacer` | script | packages/liaison_ha.yaml | — |
@@ -193,6 +197,7 @@ Relancer le script après toute modification du YAML.
 | `liaison_connectee` | script | packages/liaison_ha.yaml | packages/lvgl.yaml |
 | `liaison_consigne_max` | globals | packages/liaison_ha.yaml | packages/pages/accueil.yaml |
 | `liaison_consigne_min` | globals | packages/liaison_ha.yaml | packages/pages/accueil.yaml |
+| `liaison_consigne_pas` | globals | packages/liaison_ha.yaml | packages/pages/accueil.yaml |
 | `liaison_deconnectee` | script | packages/liaison_ha.yaml | packages/lvgl.yaml |
 | `liaison_exterieure` | globals | packages/liaison_ha.yaml | packages/pages/accueil.yaml |
 | `liaison_exterieure_etat` | globals | packages/liaison_ha.yaml | packages/pages/accueil.yaml, packages/pages/alarmes.yaml |
@@ -211,6 +216,7 @@ Relancer le script après toute modification du YAML.
 | `liaison_planning_etat` | globals | packages/liaison_ha.yaml | packages/pages/planning.yaml |
 | `liaison_planning_ms` | globals | packages/liaison_ha.yaml | — |
 | `liaison_planning_nom` | globals | packages/liaison_ha.yaml | packages/pages/planning.yaml |
+| `liaison_prereglages` | globals | packages/liaison_ha.yaml | packages/pages/accueil.yaml |
 | `liaison_scenarios_couleur` | globals | packages/liaison_ha.yaml | packages/pages/scenarios.yaml |
 | `liaison_scenarios_effacer` | script | packages/liaison_ha.yaml | — |
 | `liaison_scenarios_etat` | globals | packages/liaison_ha.yaml | packages/pages/scenarios.yaml |

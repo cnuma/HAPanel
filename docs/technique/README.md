@@ -19,11 +19,11 @@ ajouter une valeur, changer un écran. Il décrit chaque fichier YAML bloc par b
 | [hardware.md](hardware.md) | `packages/hardware.yaml` (ESP32-2432S024C) | Rédigée |
 | [hardware_2432s028.md](hardware_2432s028.md) | `packages/hardware_2432s028.yaml` (ESP32-2432S028, en essai) | Rédigée |
 | [hardware_jc2432w328c.md](hardware_jc2432w328c.md) | `packages/hardware_jc2432w328c.yaml` (Guition JC2432W328C, 2,8" capacitif, à valider) | Rédigée |
-| lvgl.md | `packages/lvgl.yaml` | À venir |
-| liaison_ha.md | `packages/liaison_ha.yaml` | À venir |
+| [lvgl.md](lvgl.md) | `packages/lvgl.yaml` (polices, barre d'état, page À propos, suivi de connexion) | Rédigée |
+| [liaison_ha.md](liaison_ha.md) | `packages/liaison_ha.yaml` (valeurs reçues de HA, états, péremption) | Rédigée |
 | led_veille.md | `packages/led_veille.yaml` | À venir |
 | message_accueil.md | `packages/message_accueil.yaml` | À venir |
-| pages/accueil.md, meteo.md, planning.md, scenarios.md, menu.md, reglages.md | `packages/pages/` | À venir |
+| pages/accueil.md, meteo.md, planning.md, scenarios.md, menu.md, reglages.md, alarmes.md | `packages/pages/` | À venir |
 | Blueprints | `blueprints/automation/hapanel/` | À venir |
 | [INDEX_IDS.md](INDEX_IDS.md) | Tous les `id`, générés | Généré |
 
