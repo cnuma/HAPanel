@@ -512,6 +512,21 @@ attente : à la prochaine publication.
 | X12 | Verrouillé, message d'accueil (comme A1) : toucher l'écran | Le message se ferme | — | OK 11 nov. (propriétaire, 4,3") |
 | X13 | Pendant l'attente d'une consigne (− / + puis verrouiller dans les 2 s) | La consigne n'est pas envoyée, l'affichage revient à la valeur réelle | — | OK 11 nov. (propriétaire, 4,3") |
 
+## AE — Émetteur infrarouge du module (TODO T05)
+
+Montage et essais sur table : [INFRAROUGE.md](INFRAROUGE.md), schéma et procédure de
+chaque essai. Sans module pour AE2 à AE5 (alimentation 3,3 V seule) ; broche d'essai
+GPIO21 sur la Guition JC2432W328C (propriétaire, 9 décembre 2026). Les essais avec le
+firmware s'ajouteront à partir de AE6.
+
+| N° | Action | Attendu | Bloque la fusion de | OK / KO |
+|---|---|---|---|---|
+| AE1 | Module alimenté, firmware actuel : 10 kΩ entre GPIO21 et GND, mesurer GPIO21, en touchant aussi l'écran | Proche de 0 V ou entre 0,5 et 2,5 V, stable : GPIO21 utilisable. Proche de 3,3 V ou variable au toucher : GPIO21 pilotée par le tactile, autre broche à choisir | `feature/t05-infrarouge` | |
+| AE2 | Montage sous 3,3 V, extrémité libre de R2 en l'air | Diode éteinte à la caméra du téléphone ; tension aux bornes de R1 proche de 0 V | `feature/t05-infrarouge` | |
+| AE3 | Extrémité libre de R2 reliée au 3,3 V, 10 s au plus | Lueur à la caméra ; tension aux bornes de R1 entre 1,5 et 2,0 V | `feature/t05-infrarouge` | |
+| AE4 | Retirer le fil de AE3 | Diode éteinte aussitôt | `feature/t05-infrarouge` | |
+| AE5 | Juste après AE3, toucher R1 et Q1 | Tièdes au plus | `feature/t05-infrarouge` | |
+
 ## AD — Module : radiateur ou clim (D063, TODO T30)
 
 Banc : JC2432W328C, `.	oolsuild.ps1 run -Config hapanel_jc2432w328c_banc.yaml -Device <PORT_COM ou IP_PANNEAU>` ;
