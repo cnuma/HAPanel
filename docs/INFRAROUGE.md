@@ -88,22 +88,22 @@ sous 18 Ω (diode à 100 mA) ; mieux vaut orienter la diode vers le récepteur d
 
 ## Broche de la carte
 
+**GPIO22 sur toutes les cartes ESP32** (choix du propriétaire du 9 décembre 2026) :
+aucun fichier matériel ne l'utilise, et les cartes de type 2432 la sortent sur un
+connecteur qui porte aussi 3,3 V et GND.
+
 | Carte | Broche | État |
 |---|---|---|
-| Guition JC2432W328C | **GPIO21, broche d'essai** (propriétaire, 9 décembre 2026) | À vérifier avant de souder (ci-dessous) |
-| ESP32-2432S024C | GPIO22, choisie le 3 novembre 2026, sur un connecteur qui porte aussi 3,3 V et GND | Non câblée |
-| ESP32-2432S028 | **Pas GPIO21** : c'est le rétroéclairage de cette carte | À choisir |
-| Guition JC4827W543 (4,3") | **Pas GPIO21** : ligne de données de l'écran | À choisir |
-
-**GPIO21 sur la JC2432W328C et la S024C :** la fiche de ces cartes la donne comme
-ligne d'interruption du tactile (`pin_tactile_int`). Le firmware ne s'en sert pas
-(aucune interruption n'arrive, D009), mais la piste peut encore relier la broche à la
-puce du tactile. Si c'est le cas, l'ESP32 et la puce du tactile pilotent le même fil
-et se contrarient. Avant de souder, faire l'essai AE1 du cahier. Si le doute reste,
-prendre une autre broche libre du connecteur (GPIO22 sur les cartes qui la sortent).
+| Guition JC2432W328C | GPIO22 | Carte d'essai ; connecteur à repérer sur la sérigraphie, puis AE1 |
+| ESP32-2432S024C | GPIO22, déjà retenue le 3 novembre 2026 | Non câblée |
+| ESP32-2432S028 | GPIO22 | Non câblée ; connecteur à repérer |
+| Guition JC4827W543 (4,3") | **Pas de GPIO22** : l'ESP32-S3 n'a pas de broche 22 | Autre broche à choisir, plus tard |
 
 La broche est fixée à la compilation, dans le fichier matériel de chaque carte (D041).
 Le choix par le blueprint, demandé par le propriétaire, est à trancher dans D064.
+
+**Ne pas prendre GPIO21 :** interruption du tactile sur la S024C et la JC2432W328C,
+rétroéclairage sur la S028, ligne de l'écran sur la 4,3".
 
 ## Essais sur table, sans module
 
@@ -116,15 +116,16 @@ montre en général comme une lueur violette. Essayer d'abord avec une télécom
 du téléviseur : si la caméra principale ne montre rien, essayer la caméra avant
 (selfie).
 
-1. **AE1, broche GPIO21 libre ?** Module alimenté avec son firmware actuel (qui ne
-   se sert pas de GPIO21). Brancher une résistance de 10 kΩ entre GPIO21 et GND sur le
-   connecteur, mesurer la tension entre GPIO21 et GND, en touchant aussi l'écran :
+1. **AE1, GPIO22 libre ?** Module alimenté avec son firmware actuel (qui ne se sert
+   pas de GPIO22). Brancher une résistance de 10 kΩ entre GPIO22 et GND sur le
+   connecteur, mesurer la tension entre GPIO22 et GND :
 
    | Tension | Signification | Suite |
    |---|---|---|
-   | Proche de 0 V, stable | Rien ne pilote la broche | GPIO21 utilisable |
-   | Entre 0,5 et 2,5 V, stable | Résistance de rappel sur la carte | Utilisable ; la diode peut s'allumer un instant au démarrage, sans danger |
-   | Proche de 3,3 V, ou qui change au toucher | La puce du tactile pilote la broche | **Ne pas utiliser GPIO21** : prendre une autre broche |
+   | Proche de 0 V | Rien ne pilote la broche | GPIO22 utilisable |
+   | Entre 0,5 et 2,5 V | Résistance de rappel sur la carte | Utilisable ; la diode peut s'allumer un instant au démarrage, sans danger |
+   | Proche de 3,3 V | Quelque chose pilote la broche | Ne pas brancher : me le signaler |
+
 2. **AE2, au repos :** montage alimenté, extrémité libre de R2 en l'air : diode éteinte
    (aucune lueur à la caméra), tension aux bornes de R1 proche de 0 V.
 3. **AE3, allumé :** relier l'extrémité libre de R2 au 3,3 V, **10 s au plus** : lueur

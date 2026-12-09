@@ -515,13 +515,13 @@ attente : à la prochaine publication.
 ## AE — Émetteur infrarouge du module (TODO T05)
 
 Montage et essais sur table : [INFRAROUGE.md](INFRAROUGE.md), schéma et procédure de
-chaque essai. Sans module pour AE2 à AE5 (alimentation 3,3 V seule) ; broche d'essai
-GPIO21 sur la Guition JC2432W328C (propriétaire, 9 décembre 2026). Les essais avec le
+chaque essai. Sans module pour AE2 à AE5 (alimentation 3,3 V seule) ; broche GPIO22,
+carte d'essai Guition JC2432W328C (propriétaire, 9 décembre 2026). Les essais avec le
 firmware s'ajouteront à partir de AE6.
 
 | N° | Action | Attendu | Bloque la fusion de | OK / KO |
 |---|---|---|---|---|
-| AE1 | Module alimenté, firmware actuel : 10 kΩ entre GPIO21 et GND, mesurer GPIO21, en touchant aussi l'écran | Proche de 0 V ou entre 0,5 et 2,5 V, stable : GPIO21 utilisable. Proche de 3,3 V ou variable au toucher : GPIO21 pilotée par le tactile, autre broche à choisir | `feature/t05-infrarouge` | |
+| AE1 | Module alimenté, firmware actuel : 10 kΩ entre GPIO22 et GND sur le connecteur, mesurer GPIO22 | Proche de 0 V, ou entre 0,5 et 2,5 V : GPIO22 utilisable. Proche de 3,3 V : broche pilotée, ne pas brancher | `feature/t05-infrarouge` | |
 | AE2 | Montage sous 3,3 V, extrémité libre de R2 en l'air | Diode éteinte à la caméra du téléphone ; tension aux bornes de R1 proche de 0 V | `feature/t05-infrarouge` | |
 | AE3 | Extrémité libre de R2 reliée au 3,3 V, 10 s au plus | Lueur à la caméra ; tension aux bornes de R1 entre 1,5 et 2,0 V | `feature/t05-infrarouge` | |
 | AE4 | Retirer le fil de AE3 | Diode éteinte aussitôt | `feature/t05-infrarouge` | |
