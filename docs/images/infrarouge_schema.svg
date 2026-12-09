@@ -52,7 +52,7 @@
     <text x="462" y="150" font-weight="bold">D1 diode IR 940 nm</text>
     <text x="462" y="166" font-size="12">patte longue (anode) en haut</text>
     <text x="440" y="236" font-weight="bold">Q1 transistor NPN</text>
-    <text x="440" y="252" font-size="12">2N2222A, PN2222A, S8050 ou BC337</text>
+    <text x="440" y="252" font-size="12">2N4401, 2N2222A, S8050, BC337 ou BC547</text>
     <text x="440" y="268" font-size="12">C en haut, B à gauche, E en bas</text>
     <text x="226" y="222" font-weight="bold">R2 1 kΩ</text>
     <text x="318" y="276" font-weight="bold" text-anchor="end">R3 10 kΩ</text>

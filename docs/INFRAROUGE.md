@@ -21,7 +21,7 @@ mètres au plus.
 | Repère | Composant | Valeur | Remarque |
 |---|---|---|---|
 | D1 | Diode émettrice infrarouge, 5 mm | 940 nm, 100 mA en continu (TSAL6200, TSAL6100, SFH 4544 ou diode « IR 940 nm » générique) | **Pas** une diode réceptrice ni une LED visible. Patte longue : anode (+). |
-| Q1 | Transistor NPN, boîtier TO-92 | 2N2222A, PN2222A, S8050 ou BC337 | L'ordre des pattes **change d'un modèle à l'autre** : voir « Câblage ». |
+| Q1 | Transistor NPN, boîtier TO-92 | **2N4401** (conseillé), 2N2222A, PN2222A, S8050 ou BC337 ; BC547 possible | L'ordre des pattes **change d'un modèle à l'autre** : voir « Câblage ». BC547 : 100 mA au plus en continu, juste au-dessus des 80 mA du montage ; il convient, avec moins de marge. |
 | R1 | Résistance | 22 Ω, 1/4 W | Fixe le courant de la diode. |
 | R2 | Résistance | 1 kΩ, 1/4 W | Limite le courant pris à la broche de l'ESP32. |
 | R3 | Résistance | 10 kΩ, 1/4 W | Garde la diode éteinte tant que l'ESP32 démarre. |
@@ -76,8 +76,8 @@ sous 18 Ω (diode à 100 mA) ; mieux vaut orienter la diode vers le récepteur d
 
    | Modèle | Gauche | Milieu | Droite |
    |---|---|---|---|
-   | PN2222A, S8050 | E | B | C |
-   | BC337 | C | B | E |
+   | 2N4401, PN2222A, S8050 | E | B | C |
+   | BC337, BC547 | C | B | E |
    | 2N2222A en boîtier plastique | selon le fabricant : vérifier | | |
 
    Un transistor monté à l'envers ne casse en général rien, mais la diode ne s'allume
