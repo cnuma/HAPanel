@@ -1782,3 +1782,46 @@ qui cite la précédente.
   résistif : écran noir, aucun toucher).
 - Conséquences : aucun changement des autres cartes ni des entités (G10) ; couleurs,
   orientation du tactile, LED et LDR à confirmer au banc (cahier AC).
+
+## D063 — Module HAPanel : radiateur ou clim (TODO T30)
+
+- Date : 9 décembre 2026 — Statut : demandé par le propriétaire le 9 décembre 2026
+  (« go D063 », HAP-R004) ; implémenté sur `feature/t30-clim-module` (cahier AD), validé
+  au banc le 9 décembre 2026 sur la JC2432W328C avec la clim de la chambre de Charlotte
+  (nœud ESPHome `clim-parents` réutilisé, `midea_ir`, sans récepteur infrarouge ; AD1 à
+  AD11, AD14) et fusionné dans `main` le 9 décembre 2026 ; déploiement sur les autres
+  cartes par la mise à jour de HA à la prochaine publication (AD13).
+- Contexte : le module ne commandait qu'un thermostat en `heat` / `off` (D014, D015) ;
+  une clim en froid s'y affichait « indisponible », commandes grisées (P4). L'agenda
+  gère déjà les clims (D061). Attributs de la clim de banc : `hvac_modes` off, heat_cool,
+  cool, heat, fan_only, dry ; `preset_modes` none, boost, sleep ; `target_temp_step` 1 ;
+  17 à 30 °C ; ventilateur et oscillation ; pas de `current_temperature`.
+- Décision :
+  - **type d'appareil par module** : champ « Type d'appareil » du blueprint `module.yaml`,
+    Radiateur (par défaut) ou Clim ; nouvelles clés `appareil`, `consigne_pas` et
+    `prereglages` (D012). Aucune clé ni entité renommée (G10) ; sans la clé, le module
+    reste en radiateur ; un ancien firmware ignore les clés nouvelles (« clé inconnue »
+    au journal) ;
+  - **glissière d'une clim** : trois positions Arrêt / Chaud / Froid, au glissement
+    d'au moins un tiers de la course (D059), vers la position la plus proche ; celle du
+    radiateur inchangée ; places calculées depuis `fmt_acc_gl_l` (les deux formats) ;
+  - **consigne et préréglages** : en chaud comme en froid, au pas de l'appareil
+    (`target_temp_step`, 0,5 °C pour un radiateur) ; boutons Manuel, Nuit (`sleep`,
+    nouveau bouton à la place d'Éco) et Boost, seulement ceux de l'appareil, aucun s'il
+    n'a ni Nuit ni Boost ; le blueprint refuse un mode absent de `hvac_modes` ;
+  - **automatique, déshumidification, ventilation** (posés par HA ou l'agenda) : écrits
+    sur la ligne d'état (« Clim : déshumidification »), glissière grise sans pastille,
+    ni consigne ni préréglage, pas d'alarme ; on en sort par HA (à revoir à l'usage) ;
+  - **LED d'une clim** : couleur du mode (Chaud comme Confort, Froid comme Hors-gel),
+    Boost rouge, éteinte hors chaud et froid ;
+  - **état supposé** : sans récepteur infrarouge, l'état de HA est le dernier ordre
+    envoyé ; le module l'affiche tel quel, sans pouvoir le savoir (R14).
+- Options écartées : binaire distinct pour les clims (un binaire par carte, D041) ;
+  ventilateur et oscillation sur l'écran (non demandés, « on verra à l'usage ») ; mode
+  automatique sur la glissière (rarement utile, place) ; détection du type par les
+  attributs (un radiateur peut avoir `cool`, le choix explicite est plus sûr).
+- Conséquences : firmware de toutes les cartes (`accueil.yaml`, `liaison_ha.yaml`,
+  icône Nuit dans `lvgl.yaml`) et blueprint à réimporter ; firmware d'abord, blueprint
+  ensuite ; déploiement par la mise à jour de HA après validation sur la JC2432W328C. La
+  consigne d'un radiateur n'est plus permise sur le module que chauffage allumé connu,
+  comme le blueprint l'exigeait déjà.

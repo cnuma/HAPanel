@@ -4,6 +4,10 @@
 # commandes par l'evenement esphome.hapanel_commande, traduit par le
 # blueprint blueprints/automation/hapanel/module.yaml.
 #
+# Radiateur ou clim, selon la cle appareil du blueprint (D063) : glissiere a
+# deux positions (Eteint, Chauffage) ou trois (Arret, Chaud, Froid) ;
+# prereglages Manuel, Hors-gel, Eco, Confort, Boost ou Manuel, Nuit, Boost.
+#
 # Ce package doit etre inclus avant packages/lvgl.yaml dans hapanel.yaml :
 # la premiere page est celle affichee au demarrage.
 substitutions:
@@ -26,7 +30,8 @@ globals:
   - id: accueil_consigne_cible
     type: float
     initial_value: "NAN"
-  # Mode envoye en attente de confirmation : -1 aucun, 0 coupe, 1 allume.
+  # Mode envoye en attente de confirmation : -1 aucun, 0 coupe, 1 chaud,
+  # 2 froid (codes de liaison_chauffage_mode).
   - id: accueil_mode_cible
     type: int
     initial_value: "-1"
@@ -38,7 +43,8 @@ globals:
     type: bool
     initial_value: "false"
   # Prereglage envoye en attente de confirmation, prereglage reel et
-  # autorisation : indice none, frost, eco, comfort, boost ; -1 aucun.
+  # autorisation : indice none, frost, eco, comfort, boost, sleep (clim,
+  # D063) ; -1 aucun.
   - id: accueil_prereglage_cible
     type: int
     initial_value: "-1"
@@ -59,6 +65,10 @@ globals:
   - id: accueil_glisse_depart
     type: int
     initial_value: "0"
+  # Mode choisi par le glissement, -1 aucun (D059, D063).
+  - id: accueil_glisse_cible
+    type: int
+    initial_value: "-1"
 
 time:
   - platform: homeassistant
@@ -262,6 +272,31 @@ lvgl:
               - script.execute:
                   id: accueil_envoyer_prereglage
                   indice: 4
+        # Nuit (sleep), clim seulement (D063) : a la place d'Eco, masque pour un
+        # radiateur.
+        - button:
+            id: btn_acc_pre_sleep
+            align: TOP_LEFT
+            x: ${fmt_acc_pre_eco_x}
+            y: ${fmt_acc_pre_y}
+            width: 40
+            height: 40
+            pad_all: 0
+            bg_color: 0x303030
+            border_color: 0xFF9800
+            border_width: 0
+            hidden: true
+            widgets:
+              - label:
+                  align: CENTER
+                  text_font: police_icones
+                  text: "\U000F0594"
+            state:
+              disabled: true
+            on_click:
+              - script.execute:
+                  id: accueil_envoyer_prereglage
+                  indice: 5
         - button:
             id: btn_acc_moins
             align: TOP_LEFT
@@ -308,8 +343,9 @@ lvgl:
                   id: accueil_regler_consigne
                   sens: 1
         # Glissiere du chauffage (D014, D016) : la pastille orange couvre le
-        # mode reel (Eteint a gauche, Chauffage a droite). Glisser le doigt d'au
-        # moins un tiers de la glissiere vers l'autre cote envoie l'autre mode ;
+        # mode reel (Eteint a gauche, Chauffage a droite ; clim : Arret, Chaud,
+        # Froid, D063). Glisser le doigt d'au moins un tiers de la course vers
+        # un autre mode l'envoie (la position la plus proche, une au moins) ;
         # un simple toucher ne fait rien (D059 : un toucher fantome ne coupe
         # plus le chauffage).
         - obj:
@@ -338,18 +374,32 @@ lvgl:
                   lv_point_t p;
                   lv_indev_get_point(lv_indev_active(), &p);
                   int x = id(accueil_glisse_depart) + p.x - id(accueil_glisse_x0);
-                  lv_obj_set_x(id(obj_acc_pastille), x < 0 ? 0 : x > ${fmt_acc_pastille_l} ? ${fmt_acc_pastille_l} : x);
+                  int fin = ${fmt_acc_gl_l} - lv_obj_get_width(id(obj_acc_pastille));
+                  lv_obj_set_x(id(obj_acc_pastille), x < 0 ? 0 : x > fin ? fin : x);
             on_release:
+              - lambda: |-
+                  id(accueil_glisse_cible) = -1;
+                  if (!id(accueil_glisse_actif)) return;
+                  id(accueil_glisse_actif) = false;
+                  // Positions : 2 (radiateur) ou 3 (clim), une par mode (D063).
+                  int n = id(liaison_appareil) == 1 ? 3 : 2;
+                  int pas = ${fmt_acc_gl_l} / n;
+                  int depart = (id(accueil_glisse_depart) + pas / 2) / pas;
+                  int dx = lv_obj_get_x(id(obj_acc_pastille)) - id(accueil_glisse_depart);
+                  if (abs(dx) < ${fmt_acc_gl_seuil}) return;
+                  int k = (abs(dx) + pas / 2) / pas;
+                  if (k < 1) k = 1;
+                  int cible = depart + (dx > 0 ? k : -k);
+                  if (cible < 0) cible = 0;
+                  if (cible > n - 1) cible = n - 1;
+                  if (cible != depart) id(accueil_glisse_cible) = cible;
               - if:
                   condition:
-                    lambda: |-
-                      if (!id(accueil_glisse_actif)) return false;
-                      id(accueil_glisse_actif) = false;
-                      return abs(lv_obj_get_x(id(obj_acc_pastille)) - id(accueil_glisse_depart)) >= ${fmt_acc_gl_seuil};
+                    lambda: return id(accueil_glisse_cible) != -1;
                   then:
                     - script.execute:
                         id: accueil_envoyer_mode
-                        mode_cible: !lambda "return id(accueil_glisse_depart) >= ${fmt_acc_gl_demi} ? 0 : 1;"
+                        mode_cible: !lambda return id(accueil_glisse_cible);
               - script.execute: accueil_rafraichir
             on_press_lost:
               - globals.set:
@@ -386,6 +436,16 @@ lvgl:
                   clickable: false
                   text_color: 0x9E9E9E
                   text: "Chauffage"
+              # Troisieme position d'une clim (D063) ; textes et places des
+              # options poses par accueil_rafraichir selon l'appareil.
+              - label:
+                  id: lbl_acc_option_froid
+                  align: CENTER
+                  text_font: ${fmt_acc_option_police}
+                  clickable: false
+                  hidden: true
+                  text_color: 0x9E9E9E
+                  text: "Froid"
         # HA deconnecte (D015) : icone et message selon la cause, a la place
         # de tout ce qui suit le bandeau.
         - label:
@@ -439,12 +499,25 @@ script:
           int ec = id(liaison_chauffage_etat);
           int mode = id(liaison_chauffage_mode);
           float consigne = id(liaison_chauffage_consigne);
+          // Radiateur ou clim (D063) : modes connus, modes de la glissiere
+          // (off, heat ; clim : off, heat, cool) et modes ou l'appareil
+          // chauffe ou refroidit (consigne et prereglages permis).
+          bool clim = id(liaison_appareil) == 1;
+          int n_pos = clim ? 3 : 2;
+          bool mode_connu = clim ? mode >= 0 && mode <= 5 : mode == 0 || mode == 1;
+          bool glissable = mode >= 0 && mode < n_pos;
+          bool actif = mode == 1 || (clim && mode == 2);
           // Ligne vide en fonctionnement normal (le mode est lu sur la
-          // glissiere) ; seul un etat anormal s'affiche, en orange (P3).
+          // glissiere) ; seul un etat anormal s'affiche, en orange (P3). Clim
+          // en automatique, deshumidification ou ventilation : mode ecrit ici,
+          // glissiere sans pastille (D063).
           const char *ligne = "";
-          if (ec == 0) ligne = "Chauffage : non reçu";
-          else if (ec == 3) ligne = "Chauffage : périmé";
-          else if (mode != 0 && mode != 1) ligne = "Chauffage : indisponible";
+          if (ec == 0) ligne = clim ? "Clim : non reçue" : "Chauffage : non reçu";
+          else if (ec == 3) ligne = clim ? "Clim : périmée" : "Chauffage : périmé";
+          else if (!mode_connu) ligne = clim ? "Clim : indisponible" : "Chauffage : indisponible";
+          else if (mode == 3) ligne = "Clim : automatique";
+          else if (mode == 4) ligne = "Clim : déshumidification";
+          else if (mode == 5) ligne = "Clim : ventilation";
           // Thermostat en securite (T21, D057) : preset « safety » de Versatile
           // Thermostat, mis seul quand un capteur ne repond plus ; prereglages
           // grises (inconnu, P4), cause expliquee ici et sur la page Alarmes.
@@ -466,11 +539,20 @@ script:
           else lv_obj_add_flag(id(lbl_acc_exterieur), LV_OBJ_FLAG_HIDDEN);
 
           // Prereglage reel : indice dans l'ordre des boutons, -1 inconnu
-          // ou absent de la liste.
-          static const char *const prereglages[] = {"none", "frost", "eco", "comfort", "boost"};
+          // ou absent de la liste. Boutons d'un radiateur : les cinq premiers ;
+          // d'une clim : Manuel, Nuit, Boost, ceux de l'appareil, aucun s'il n'a
+          // ni Nuit ni Boost (D063).
+          static const char *const prereglages[] = {"none", "frost", "eco", "comfort", "boost", "sleep"};
+          const std::string liste = "," + id(liaison_prereglages) + ",";
+          bool pre_visible[6];
+          for (int i = 0; i < 6; i++)
+            pre_visible[i] = clim ? (i == 0 || i == 4 || i == 5) &&
+                                        liste.find(std::string(",") + prereglages[i] + ",") != std::string::npos
+                                  : i < 5;
+          if (clim && !pre_visible[4] && !pre_visible[5]) pre_visible[0] = false;
           const std::string &p = id(liaison_chauffage_prereglage);
           int pre = -1;
-          for (int i = 0; ec == 1 && i < 5; i++) if (p == prereglages[i]) pre = i;
+          for (int i = 0; ec == 1 && i < 6; i++) if (pre_visible[i] && p == prereglages[i]) pre = i;
           id(accueil_prereglage_actuel) = pre;
           if (id(accueil_prereglage_cible) != -1 && pre == id(accueil_prereglage_cible))
             id(accueil_prereglage_cible) = -1;
@@ -490,12 +572,13 @@ script:
           // tactile instable (D059) : etat affiche, commandes grisees.
           bool commun = ha && ec == 1 && id(liaison_chauffage_verrou) == 0 && !id(verrou_enfants).state &&
                         !hapanel::tactile_coupe();
-          bool cons_ok = commun && !eteint && !isnan(consigne) && !isnan(id(liaison_consigne_min)) &&
+          // Consigne et prereglage : chauffage allume (choix du proprietaire),
+          // ou clim en chaud ou en froid (D063), comme le blueprint.
+          bool cons_ok = commun && !eteint && actif && !isnan(consigne) && !isnan(id(liaison_consigne_min)) &&
                          !isnan(id(liaison_consigne_max)) &&
                          id(liaison_consigne_min) <= id(liaison_consigne_max);
-          bool mode_ok = commun && (mode == 0 || mode == 1) && id(accueil_mode_cible) == -1;
-          // Prereglage : chauffage allume seulement (choix du proprietaire).
-          bool pre_ok = commun && !eteint && mode == 1 && pre != -1 && id(accueil_prereglage_cible) == -1;
+          bool mode_ok = commun && glissable && id(accueil_mode_cible) == -1;
+          bool pre_ok = commun && !eteint && actif && pre != -1 && id(accueil_prereglage_cible) == -1;
           id(accueil_consigne_permise) = cons_ok;
           id(accueil_mode_permis) = mode_ok;
           id(accueil_prereglage_permis) = pre_ok;
@@ -504,11 +587,14 @@ script:
           // violet, Hors-gel bleu, Eco vert, Confort orange, Boost rouge), grise
           // si interdit ; bord blanc sur le reel, gris sur celui en attente de
           // confirmation.
-          static const uint32_t pre_couleurs[] = {0xAB47BC, 0x42A5F5, 0x66BB6A, 0xFF9800, 0xF44336};
+          // Nuit d'une clim : bleu nuit (D063).
+          static const uint32_t pre_couleurs[] = {0xAB47BC, 0x42A5F5, 0x66BB6A, 0xFF9800, 0xF44336, 0x7986CB};
           lv_obj_t *pre_boutons[] = {id(btn_acc_pre_none), id(btn_acc_pre_frost), id(btn_acc_pre_eco),
-                                     id(btn_acc_pre_comfort), id(btn_acc_pre_boost)};
+                                     id(btn_acc_pre_comfort), id(btn_acc_pre_boost), id(btn_acc_pre_sleep)};
           int pre_cible = id(accueil_prereglage_cible);
-          for (int i = 0; i < 5; i++) {
+          for (int i = 0; i < 6; i++) {
+            if (ha && !eteint && pre_visible[i]) lv_obj_remove_flag(pre_boutons[i], LV_OBJ_FLAG_HIDDEN);
+            else lv_obj_add_flag(pre_boutons[i], LV_OBJ_FLAG_HIDDEN);
             bool marque = pre_cible != -1 ? i == pre_cible : i == pre;
             lv_obj_set_style_border_width(pre_boutons[i], marque ? 3 : 0, 0);
             lv_obj_set_style_border_color(pre_boutons[i], lv_color_hex(pre_cible != -1 ? 0x757575 : 0xFFFFFF), 0);
@@ -536,22 +622,43 @@ script:
           // pas de pastille = mode inconnu (P3).
           if (!mode_ok) id(accueil_glisse_actif) = false;
           bool attente = id(accueil_mode_cible) != -1;
-          int pos = attente ? id(accueil_mode_cible) : (ec == 1 && (mode == 0 || mode == 1)) ? mode : -1;
+          int pos = attente ? id(accueil_mode_cible) : (ec == 1 && glissable) ? mode : -1;
           lv_obj_t *pastille = id(obj_acc_pastille);
+          lv_obj_t *options[] = {id(lbl_acc_option_eteint), id(lbl_acc_option_chauffage), id(lbl_acc_option_froid)};
+          int pas = ${fmt_acc_gl_l} / n_pos;
+          // Textes, places et largeur de la pastille : poses au changement
+          // d'appareil seulement (D063).
+          static int positions = 2;
+          if (positions != n_pos) {
+            positions = n_pos;
+            lv_obj_set_width(pastille, pas);
+            if (clim) {
+              lv_label_set_text(options[0], "Arrêt");
+              lv_label_set_text(options[1], "Chaud");
+              lv_obj_set_x(options[0], -pas);
+              lv_obj_set_x(options[1], 0);
+              lv_obj_set_x(options[2], pas);
+              lv_obj_remove_flag(options[2], LV_OBJ_FLAG_HIDDEN);
+            } else {
+              lv_label_set_text(options[0], "Éteint");
+              lv_label_set_text(options[1], "Chauffage");
+              lv_obj_set_x(options[0], ${fmt_acc_option_eteint_x});
+              lv_obj_set_x(options[1], ${fmt_acc_option_chauffage_x});
+              lv_obj_add_flag(options[2], LV_OBJ_FLAG_HIDDEN);
+            }
+          }
           if (!id(accueil_glisse_actif)) {
             if (pos < 0) {
               lv_obj_add_flag(pastille, LV_OBJ_FLAG_HIDDEN);
             } else {
               lv_obj_remove_flag(pastille, LV_OBJ_FLAG_HIDDEN);
-              lv_obj_set_x(pastille, pos == 1 ? ${fmt_acc_pastille_l} : 0);
+              lv_obj_set_x(pastille, pos * pas);
             }
           }
           lv_obj_set_style_bg_color(pastille,
               lv_color_hex(attente ? 0x7A4A00 : mode_ok ? 0xFF9800 : 0x616161), 0);
-          lv_obj_set_style_text_color(id(lbl_acc_option_eteint),
-              lv_color_hex(pos == 0 ? 0xFFFFFF : 0x9E9E9E), 0);
-          lv_obj_set_style_text_color(id(lbl_acc_option_chauffage),
-              lv_color_hex(pos == 1 ? 0xFFFFFF : 0x9E9E9E), 0);
+          for (int i = 0; i < 3; i++)
+            lv_obj_set_style_text_color(options[i], lv_color_hex(pos == i ? 0xFFFFFF : 0x9E9E9E), 0);
 
           lv_obj_t *boutons[] = {id(btn_acc_moins), id(btn_acc_plus)};
           for (int i = 0; i < 2; i++) {
@@ -566,9 +673,8 @@ script:
             if (ha) lv_obj_remove_flag(w, LV_OBJ_FLAG_HIDDEN);
             else lv_obj_add_flag(w, LV_OBJ_FLAG_HIDDEN);
           }
-          lv_obj_t *reglages[] = {id(btn_acc_pre_none), id(btn_acc_pre_frost), id(btn_acc_pre_eco),
-                                  id(btn_acc_pre_comfort), id(btn_acc_pre_boost), id(btn_acc_moins),
-                                  id(lbl_acc_consigne), id(btn_acc_plus)};
+          // Boutons de prereglage : masques plus haut, selon l'appareil.
+          lv_obj_t *reglages[] = {id(btn_acc_moins), id(lbl_acc_consigne), id(btn_acc_plus)};
           for (auto *w : reglages) {
             if (ha && !eteint) lv_obj_remove_flag(w, LV_OBJ_FLAG_HIDDEN);
             else lv_obj_add_flag(w, LV_OBJ_FLAG_HIDDEN);
@@ -597,7 +703,7 @@ script:
           } else {
             if (et != 1) alarmes |= 1u << 1;
             if (ee != 1) alarmes |= 1u << 2;
-            if (ec != 1 || (mode != 0 && mode != 1)) alarmes |= 1u << 3;
+            if (ec != 1 || !mode_connu) alarmes |= 1u << 3;
             else if (securite) alarmes |= 1u << 4;
           }
           // Commandes coupees (D059), avec ou sans HA.
@@ -611,8 +717,12 @@ script:
             // Manuel, Hors-gel, Eco, Confort, Boost, puis prereglage inconnu.
             static const float led_couleurs[][3] = {{1.0f, 0.0f, 1.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f},
                                                     {0.30f, 1.0f, 0.0f}, {1.0f, 0.0f, 0.0f}, {0.10f, 1.0f, 0.20f}};
-            const float *l = led_couleurs[pre != -1 ? pre : 5];
-            bool allumee = mode == 1;
+            // Clim (D063) : couleur du mode, Chaud comme Confort, Froid comme
+            // Hors-gel ; Boost rouge.
+            int c = pre >= 0 && pre < 5 ? pre : 5;
+            if (clim) c = pre == 4 ? 4 : mode == 2 ? 1 : 3;
+            const float *l = led_couleurs[c];
+            bool allumee = actif;
             // Appliquee avec la respiration par packages/led_veille.yaml (D018).
             id(led_rouge) = allumee ? l[0] : 0.0f;
             id(led_vert) = allumee ? l[1] : 0.0f;
@@ -621,8 +731,9 @@ script:
       # Page, tuile et bouton des alarmes (D057).
       - script.execute: alarmes_rafraichir
 
-  # Un appui sur - ou + : consigne au pas de 0,5 °C dans les bornes, envoyee
-  # apres accueil_envoi_consigne sans nouvel appui.
+  # Un appui sur - ou + : consigne au pas de l'appareil (0,5 °C sans pas recu,
+  # 1 °C pour la clim de banc, D063) dans les bornes, envoyee apres
+  # accueil_envoi_consigne sans nouvel appui.
   - id: accueil_regler_consigne
     parameters:
       sens: int
@@ -633,9 +744,11 @@ script:
               if (!id(accueil_consigne_permise)) return false;
               float depart = isnan(id(accueil_consigne_cible))
                   ? id(liaison_chauffage_consigne) : id(accueil_consigne_cible);
-              // Premier pas : demi-degre suivant (20,3 donne 20,5 ou 20,0).
-              float c = sens > 0 ? floorf(depart * 2.0f + 0.001f) / 2.0f + 0.5f
-                                 : ceilf(depart * 2.0f - 0.001f) / 2.0f - 0.5f;
+              // Premier pas : multiple du pas suivant (pas de 0,5 : 20,3 donne
+              // 20,5 ou 20,0).
+              float s = isnan(id(liaison_consigne_pas)) ? 0.5f : id(liaison_consigne_pas);
+              float c = sens > 0 ? floorf(depart / s + 0.001f) * s + s
+                                 : ceilf(depart / s - 0.001f) * s - s;
               if (c > id(liaison_consigne_max)) c = id(liaison_consigne_max);
               if (c < id(liaison_consigne_min)) c = id(liaison_consigne_min);
               if (fabsf(c - depart) < 0.05f) return false;
@@ -697,7 +810,10 @@ script:
       - if:
           condition:
             lambda: |-
-              return id(accueil_mode_permis) && id(liaison_chauffage_mode) == 1 - mode_cible &&
+              // Modes de la glissiere : off, heat ; clim : off, heat, cool (D063).
+              int n = id(liaison_appareil) == 1 ? 3 : 2;
+              return id(accueil_mode_permis) && mode_cible >= 0 && mode_cible < n &&
+                     id(liaison_chauffage_mode) != mode_cible &&
                      hapanel::tactile_autoriser("mode", ${tactile_max_commandes}, ${tactile_fenetre_ms});
           then:
             - globals.set:
@@ -708,12 +824,14 @@ script:
                 event: esphome.hapanel_commande
                 data:
                   commande: chauffage_mode
-                  valeur: !lambda 'return mode_cible ? std::string("heat") : std::string("off");'
+                  valeur: !lambda |-
+                    static const char *const n[] = {"off", "heat", "cool"};
+                    return std::string(n[mode_cible]);
             - logger.log:
                 tag: hapanel.accueil
                 level: INFO
-                format: "mode envoye %s"
-                args: ["mode_cible ? \"heat\" : \"off\""]
+                format: "mode envoye %d"
+                args: ["mode_cible"]
             - delay: ${accueil_attente_confirmation}
             - if:
                 condition:
@@ -748,7 +866,7 @@ script:
                 data:
                   commande: chauffage_prereglage
                   valeur: !lambda |-
-                    static const char *const n[] = {"none", "frost", "eco", "comfort", "boost"};
+                    static const char *const n[] = {"none", "frost", "eco", "comfort", "boost", "sleep"};
                     return std::string(n[indice]);
             - logger.log:
                 tag: hapanel.accueil

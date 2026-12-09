@@ -14,11 +14,12 @@ blueprint:
     Exécute les commandes du panneau (allumer, couper, consigne, préréglage)
     seulement si elles viennent de ce panneau, si le thermostat est disponible
     et non verrouillé et si la consigne est dans les bornes ; consigne et
-    préréglage exigent un chauffage allumé. Le module n'a pas besoin d'être
+    préréglage exigent un chauffage allumé. Une clim se commande en Arrêt, Chaud
+    et Froid, consigne et préréglages en chaud comme en froid. Le module n'a pas besoin d'être
     autorisé à effectuer des actions Home Assistant. Avec le Thermostat
     générique de Home Assistant, ses préréglages Absent et Activité tiennent
     lieu de Hors-gel et de Boost.
-    Décisions D014, D015, D019, D020, D021, D024, D026, D028, D031, D042, D054, D056, D058 et D060 du dépôt
+    Décisions D014, D015, D019, D020, D021, D024, D026, D028, D031, D042, D054, D056, D058, D060 et D063 du dépôt
     cnuma/HAPanel.
   domain: automation
   source_url: https://github.com/cnuma/HAPanel/blob/main/blueprints/automation/hapanel/module.yaml
@@ -55,11 +56,29 @@ blueprint:
             - domain: sensor
     thermostat:
       name: Thermostat
-      description: Thermostat commandé (modes heat et off).
+      description: >-
+        Thermostat ou clim commandé : modes heat et off pour un radiateur ; off,
+        heat et cool pour une clim.
       selector:
         entity:
           filter:
             - domain: climate
+    appareil:
+      name: Type d'appareil
+      description: >-
+        Radiateur : glissière Éteint / Chauffage, préréglages Manuel, Hors-gel,
+        Éco, Confort et Boost. Clim : glissière Arrêt / Chaud / Froid, consigne
+        au pas de la clim, préréglages Manuel, Nuit et Boost s'il en a. Les modes
+        automatique, déshumidification et ventilation sont affichés, pas
+        commandés.
+      default: radiateur
+      selector:
+        select:
+          options:
+            - label: Radiateur
+              value: radiateur
+            - label: Clim
+              value: clim
     consigne_min:
       name: Consigne minimale
       description: Le panneau ne descend pas la consigne en dessous.
@@ -488,6 +507,7 @@ variables:
   nom_piece: !input nom_piece
   thermometre_exterieur: !input thermometre_exterieur
   thermostat: !input thermostat
+  appareil: !input appareil
   consigne_min: !input consigne_min
   consigne_max: !input consigne_max
   meteo: !input meteo
@@ -628,6 +648,11 @@ actions:
       depuis_ha:
         away: frost
         activity: boost
+      # Modes commandés par la glissière et modes où consigne et préréglage
+      # sont permis (D015) ; clim : chaud et froid (D063).
+      modes_glissiere: "{{ ['off', 'heat', 'cool'] if appareil == 'clim' else ['off', 'heat'] }}"
+      modes_actifs: "{{ ['heat', 'cool'] if appareil == 'clim' else ['heat'] }}"
+      modes_appareil: "{{ (state_attr(thermostat, 'hvac_modes') or []) | map('string') | list }}"
       # Bornes du blueprint, resserrées à celles du thermostat.
       borne_min: >-
         {{ [consigne_min | float, state_attr(thermostat, 'min_temp') | float(consigne_min)] | max }}
@@ -685,20 +710,22 @@ actions:
               - conditions:
                   - condition: template
                     value_template: >-
-                      {{ commande == 'chauffage_mode' and valeur in ['heat', 'off']
-                         and etat in ['heat', 'off'] and etat != valeur and not verrou }}
+                      {{ commande == 'chauffage_mode' and valeur in modes_glissiere
+                         and valeur in modes_appareil
+                         and etat in modes_glissiere and etat != valeur and not verrou }}
                 sequence:
                   - action: climate.set_hvac_mode
                     target:
                       entity_id: "{{ thermostat }}"
                     data:
                       hvac_mode: "{{ valeur }}"
-              # Consigne : chauffage allumé seulement (D015).
+              # Consigne : chauffage allumé seulement (D015), clim en chaud ou
+              # en froid (D063).
               - conditions:
                   - condition: template
                     value_template: >-
                       {{ commande == 'chauffage_consigne' and valeur is number
-                         and etat == 'heat' and not verrou
+                         and etat in modes_actifs and not verrou
                          and borne_min <= valeur | float <= borne_max }}
                 sequence:
                   - action: climate.set_temperature
@@ -713,7 +740,7 @@ actions:
                     value_template: >-
                       {{ commande == 'chauffage_prereglage'
                          and prereglage_ha in prereglages
-                         and etat == 'heat' and not verrou }}
+                         and etat in modes_actifs and not verrou }}
                 sequence:
                   - action: climate.set_preset_mode
                     target:
@@ -851,6 +878,10 @@ actions:
               for_each:
                 # 14 caractères au plus : le panneau lit 31 octets (accents
                 # sur 2 octets).
+                # Type d'appareil d'abord (D063) : le module lit les modes de
+                # la clim quel que soit l'ordre, mais l'écran est juste aussitôt.
+                - cle: appareil
+                  valeur: "{{ appareil }}"
                 - cle: piece
                   valeur: >-
                     {{ (nom_piece | trim or area_name(thermometre) or 'Intérieur')[:14] }}
@@ -882,6 +913,25 @@ actions:
                   valeur: "{{ borne_min }}"
                 - cle: consigne_max
                   valeur: "{{ borne_max }}"
+                # Pas de la consigne : 0,5 °C pour un radiateur, celui de
+                # l'appareil pour une clim (D063).
+                - cle: consigne_pas
+                  valeur: >-
+                    {{ (state_attr(thermostat, 'target_temp_step') | float(0.5))
+                       if appareil == 'clim' else 0.5 }}
+                # Préréglages d'une clim connus du module (Manuel, Boost, Nuit),
+                # séparés par des virgules : il n'affiche que ceux-là (D063).
+                # Liste courte : le module lit 31 caractères au plus.
+                - cle: prereglages
+                  valeur: >-
+                    {% set ns = namespace(l=[]) %}
+                    {% for p in prereglages | map('string') %}
+                      {% set m = depuis_ha[p] if p in depuis_ha and depuis_ha[p] not in prereglages else p %}
+                      {% if m in ['none', 'boost', 'sleep'] and m not in ns.l %}
+                        {% set ns.l = ns.l + [m] %}
+                      {% endif %}
+                    {% endfor %}
+                    {{ ns.l | join(',') if disponible else 'unavailable' }}
               sequence:
                 - action: "{{ action_maj }}"
                   data:
