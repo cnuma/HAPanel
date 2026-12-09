@@ -146,10 +146,25 @@
 
   <section class="carte">
     <div class="infos">
+      <h2>Guition JC2432W328C</h2>
+      <ul>
+        <li>Écran 2,8 pouces, tactile capacitif ; puce ESP32</li>
+        <li>Une prise USB-C ; LED et capteur de lumière en façade</li>
+      </ul>
+    </div>
+    <esp-web-install-button manifest="jc2432w328c/manifest.json">
+      <button class="installer" slot="activate">Installer</button>
+      <span slot="unsupported" class="impossible">Navigateur non compatible : ouvrez cette page dans Chrome ou Edge, sur un ordinateur.</span>
+      <span slot="not-allowed" class="impossible">Installation impossible depuis cette adresse.</span>
+    </esp-web-install-button>
+  </section>
+
+  <section class="carte">
+    <div class="infos">
       <h2>Guition JC4827W543 <span class="essai">en essai</span></h2>
       <ul>
         <li>Écran 4,3 pouces, tactile capacitif ; puce ESP32-S3</li>
-        <li>Pages en portrait au centre de l'écran, bande noire en bas ; pas de LED</li>
+        <li>Pages en paysage, prise USB à gauche ; pas de LED</li>
       </ul>
     </div>
     <esp-web-install-button manifest="jc4827w543/manifest.json">

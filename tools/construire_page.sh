@@ -53,6 +53,7 @@ done <<'CARTES'
 2432s024c manifest.json
 2432s028 manifest-2432s028.json
 jc4827w543 manifest-jc4827w543.json
+jc2432w328c manifest-jc2432w328c.json
 CARTES
 
 sed "s/@VERSION@/$version/g" "$racine/page/index.html" > "$site/index.html"

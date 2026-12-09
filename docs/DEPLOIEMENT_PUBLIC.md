@@ -35,14 +35,15 @@ de test de l'atelier.
    | ESP32-2432S024C (2,4", capacitif) | `hapanel_public.yaml` | `hapanel-2432s024c-factory.bin` | `hapanel-2432s024c-ota.bin` | `manifest.json` |
    | ESP32-2432S028, deux prises USB (2,8", résistif) | `hapanel_2432s028_public.yaml` | `hapanel-2432s028-factory.bin` | `hapanel-2432s028-ota.bin` | `manifest-2432s028.json` |
    | Guition JC4827W543 (4,3", ESP32-S3, D049) | `hapanel_jc4827w543_public.yaml` | `hapanel-jc4827w543-factory.bin` | `hapanel-jc4827w543-ota.bin` | `manifest-jc4827w543.json` |
+   | Guition JC2432W328C (2,8", capacitif, D062), depuis 0.15.0 | `hapanel_jc2432w328c_public.yaml` | `hapanel-jc2432w328c-factory.bin` | `hapanel-jc2432w328c-ota.bin` | `manifest-jc2432w328c.json` |
 
    Le manifeste de la S024C garde le nom `manifest.json` : son adresse est compilée
    dans les modules déjà installés. Jusqu'à `v0.8.1` incluse, la Release ne contenait
    que la S024C, sous les noms `hapanel-factory.bin` et `hapanel-ota.bin`.
-4. Vérifier la Release : les neuf fichiers sont présents ; une version finale est
+4. Vérifier la Release : les douze fichiers sont présents ; une version finale est
    marquée **Latest**, une version `-dev` (ou `-beta`, `-rc`) est une **préversion**,
    jamais « Latest » : ni HA ni les modules ne la voient (D055) ;
-   `manifest-jc4827w543.json` porte `"chipFamily": "ESP32-S3"`, les deux
+   `manifest-jc4827w543.json` porte `"chipFamily": "ESP32-S3"`, les trois
    autres `"ESP32"` (D049).
 5. Version finale seulement (`0.12.0`, sans suffixe) : la tâche « page » publie la
    page d'installation par carte (D044). Vérifier que <https://cnuma.github.io/HAPanel/>

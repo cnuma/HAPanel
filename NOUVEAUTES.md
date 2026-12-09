@@ -9,9 +9,9 @@ l'affiche sous « Installer la version X ? », et Home Assistant dans la fenêtr
 La ligne s'écrit dans le même commit que la fonction qu'elle décrit ; la version
 proposée pour la prochaine publication est confirmée à la fusion.
 
-## 0.15.0-dev
+## 0.15.0
 
-Commandes protégées des touchers fantômes : glissière du chauffage par glissement seulement, blocage et alarme « Tactile instable » au-delà de 6 commandes par minute.
+Le module commande aussi une clim (Arrêt, Chaud, Froid) ; glissière par glissement ; carte Guition JC2432W328C.
 
 ## 0.14.0
 
