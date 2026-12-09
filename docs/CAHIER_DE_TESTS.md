@@ -21,6 +21,7 @@ aucun. Chaque ligne se coche **OK** ou **KO** ; en cas de KO, noter ce qui a ét
 
 | Date | Binaire | Partie | Résultat | Suite |
 |---|---|---|---|---|
+| 9 décembre 2026 | Release `v0.15.0` (`eb17fad`), vérifiée par l'agent | Publication | Tâches « publier » et « page » réussies ; Release « Latest », 12 fichiers ; les quatre manifestes en 0.15.0 avec la ligne de nouveautés (`manifest-jc4827w543.json` en ESP32-S3, les autres en ESP32) ; page d'installation en 0.15.0 avec la JC2432W328C | Mise à jour des modules par HA (détection à 3 h) ; AC10, AD13 |
 | 9 décembre 2026 | Public `hapanel_jc2432w328c_public.yaml`, `a8adf08`, Guition JC2432W328C reliée à HA, clim de la chambre de Charlotte (infrarouge) | AD | **AD1 à AD11, AD14 OK** (propriétaire) ; mémoire libre 132 Ko, plus grand bloc 76 Ko : tous les tests qui bloquent la fusion de `feature/t30-clim-module` sont OK | Fusion dans `main` (accord du propriétaire) ; AD12 (agenda), AD13 (radiateur après publication) |
 | 9 décembre 2026 | Public `hapanel_jc2432w328c_public.yaml`, `e965929`, Guition JC2432W328C reliée à HA | AC | **AC5, AC8, AC9 OK** (propriétaire) : tous les tests qui bloquent la fusion de `feature/t28-jc2432w328c` sont OK | Fusion dans `main` (accord du propriétaire) ; publication du binaire, puis AC10 |
 | 8 décembre 2026 | Banc `hapanel_jc2432w328c_banc.yaml`, `e965929`, Guition JC2432W328C | AC | **AC1 à AC4, AC6, AC7 OK** (propriétaire et journal) ; mémoire libre au démarrage 146,8 Ko | AC5 (module relié à HA), AC8, AC9 ; AC10 à la publication |
@@ -553,7 +554,7 @@ avant de juger écran et toucher.
 | AC7 | Cacher puis éclairer la LDR ; journal `LDR … V` | La tension monte dans le noir ; intensité de la LED et rétroéclairage suivent (D023) | `feature/t28-jc2432w328c` (fusionnée) |OK 8 déc. (propriétaire : la luminosité de l'écran suit le capteur) |
 | AC8 | Veille : 60 s sans toucher, puis un toucher | Écran éteint, rallumé au toucher sans commande envoyée (P4) | `feature/t28-jc2432w328c` (fusionnée) | OK 9 déc. (propriétaire) |
 | AC9 | Page À propos après quelques minutes | Mémoire libre et plus grand bloc relevés (G6), du même ordre que la S024C | `feature/t28-jc2432w328c` (fusionnée) | OK 9 déc. (propriétaire) |
-| AC10 | Binaire public installé (après publication) | Module ajouté à HA, mise à jour depuis le module vers le manifeste `jc2432w328c` | — (à la publication) | |
+| AC10 | Binaire public installé (après publication) | Module ajouté à HA, mise à jour depuis le module vers le manifeste `jc2432w328c` | — (à la publication, `v0.15.0` publiée le 9 déc.) | |
 
 ## AB — Verrouillage enfants à deux choix dans le blueprint (D060, TODO T26)
 

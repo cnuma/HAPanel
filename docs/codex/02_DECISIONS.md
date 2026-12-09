@@ -1760,7 +1760,8 @@ qui cite la précédente.
 - Date : 8 décembre 2026 — Statut : demandé par le propriétaire le 8 décembre 2026
   (« lance », HAP-R014) ; implémenté sur `feature/t28-jc2432w328c` (cahier AC), validé
   au banc les 8 et 9 décembre 2026 (AC1 à AC9) et fusionné dans `main` le 9 décembre
-  2026 ; publication du binaire à faire (AC10).
+  2026 ; publié en 0.15.0 le 9 décembre 2026 (Release et page d'installation) ; AC10 à
+  la première mise à jour.
 - Contexte : nouvelle carte du propriétaire, Guition JC2432W328C (SKU 10130001), écran
   2,8" capacitif, LED RVB et LDR en face avant, module ESP-32S (puce lue sur COM8 :
   ESP32-D0WD-V3, révision 3.1, 4 Mo de flash). Pas de documentation vendeur en main :
@@ -1789,8 +1790,8 @@ qui cite la précédente.
   (« go D063 », HAP-R004) ; implémenté sur `feature/t30-clim-module` (cahier AD), validé
   au banc le 9 décembre 2026 sur la JC2432W328C avec la clim de la chambre de Charlotte
   (nœud ESPHome `clim-parents` réutilisé, `midea_ir`, sans récepteur infrarouge ; AD1 à
-  AD11, AD14) et fusionné dans `main` le 9 décembre 2026 ; déploiement sur les autres
-  cartes par la mise à jour de HA à la prochaine publication (AD13).
+  AD11, AD14) et fusionné dans `main` le 9 décembre 2026 ; publié en 0.15.0 le
+  9 décembre 2026 pour toutes les cartes (mise à jour par HA ; AD13).
 - Contexte : le module ne commandait qu'un thermostat en `heat` / `off` (D014, D015) ;
   une clim en froid s'y affichait « indisponible », commandes grisées (P4). L'agenda
   gère déjà les clims (D061). Attributs de la clim de banc : `hvac_modes` off, heat_cool,
