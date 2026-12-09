@@ -1786,9 +1786,11 @@ qui cite la précédente.
 ## D063 — Module HAPanel : radiateur ou clim (TODO T30)
 
 - Date : 9 décembre 2026 — Statut : demandé par le propriétaire le 9 décembre 2026
-  (« go D063 », HAP-R004) ; implémenté sur `feature/t30-clim-module` (cahier AD), à
-  valider au banc sur la JC2432W328C avec la clim de la chambre de Charlotte (nœud
-  ESPHome `clim-parents` réutilisé, `midea_ir`, sans récepteur infrarouge).
+  (« go D063 », HAP-R004) ; implémenté sur `feature/t30-clim-module` (cahier AD), validé
+  au banc le 9 décembre 2026 sur la JC2432W328C avec la clim de la chambre de Charlotte
+  (nœud ESPHome `clim-parents` réutilisé, `midea_ir`, sans récepteur infrarouge ; AD1 à
+  AD11, AD14) et fusionné dans `main` le 9 décembre 2026 ; déploiement sur les autres
+  cartes par la mise à jour de HA à la prochaine publication (AD13).
 - Contexte : le module ne commandait qu'un thermostat en `heat` / `off` (D014, D015) ;
   une clim en froid s'y affichait « indisponible », commandes grisées (P4). L'agenda
   gère déjà les clims (D061). Attributs de la clim de banc : `hvac_modes` off, heat_cool,
