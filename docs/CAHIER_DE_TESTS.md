@@ -21,6 +21,7 @@ aucun. Chaque ligne se coche **OK** ou **KO** ; en cas de KO, noter ce qui a ét
 
 | Date | Binaire | Partie | Résultat | Suite |
 |---|---|---|---|---|
+| 9 décembre 2026 | Public `hapanel_jc2432w328c_public.yaml`, `e965929`, Guition JC2432W328C reliée à HA | AC | **AC5, AC8, AC9 OK** (propriétaire) : tous les tests qui bloquent la fusion de `feature/t28-jc2432w328c` sont OK | Fusion dans `main` (accord du propriétaire) ; publication du binaire, puis AC10 |
 | 8 décembre 2026 | Banc `hapanel_jc2432w328c_banc.yaml`, `e965929`, Guition JC2432W328C | AC | **AC1 à AC4, AC6, AC7 OK** (propriétaire et journal) ; mémoire libre au démarrage 146,8 Ko | AC5 (module relié à HA), AC8, AC9 ; AC10 à la publication |
 | 6 décembre 2026 | Fusion de `feature/chauffage-agenda` dans `main` | Z | **Z14, Z15, Z17 à Z35 reportés** (accord du propriétaire) : fusion demandée avant les essais | Essais à faire depuis `main`, blueprint importé de nouveau par le lien de `main` (`CHAUFFAGE.md` § 4) |
 | 25 novembre 2026 | Branche `feature/chauffage-agenda` | Z | **Z16 sans objet** (accord du propriétaire) : plus aucun module sur Versatile Thermostat depuis sa désinstallation (Z13) | Restent Z14, Z15, Z17 à Z35 |
@@ -521,11 +522,11 @@ avant de juger écran et toucher.
 | AC2 | Écran d'accueil | Image entière, droite, en portrait, pas de bande brouillée ; bords noirs en haut et en bas comme les autres cartes 2432 | `feature/t28-jc2432w328c` |OK 8 déc. (propriétaire : droite, sans parasite) |
 | AC3 | Couleurs : préréglages Boost (rouge), Hors-gel (bleu), Éco (vert), textes blancs | Couleurs justes, ni inversées (rouge ↔ bleu) ni en négatif | `feature/t28-jc2432w328c` |OK 8 déc. (propriétaire) |
 | AC4 | Toucher les quatre coins et le centre ; lire `toucher x=… y=…` au journal | Coordonnées sous le doigt (0,0 en haut à gauche, 240,320 en bas à droite) ; boutons qui répondent au premier appui | `feature/t28-jc2432w328c` |OK 8 déc. (journal : coins 9,9 / 238,8 / 15,309 / 204,308, centre 119,158, sans transform) |
-| AC5 | Glissière Éteint / Chauffage, boutons − / + | Commandes fiables au doigt, comme la S024C | `feature/t28-jc2432w328c` |Glissière absente sans HA : à refaire module relié à HA |
+| AC5 | Glissière Éteint / Chauffage, boutons − / + | Commandes fiables au doigt, comme la S024C | `feature/t28-jc2432w328c` |Glissière absente sans HA (8 déc.) ; OK 9 déc. (propriétaire, module relié à HA) |
 | AC6 | LED de face avant : préréglage Éco, puis Boost | Vert puis rouge, respiration (D017, D018) | `feature/t28-jc2432w328c` |OK 8 déc. (propriétaire) |
 | AC7 | Cacher puis éclairer la LDR ; journal `LDR … V` | La tension monte dans le noir ; intensité de la LED et rétroéclairage suivent (D023) | `feature/t28-jc2432w328c` |OK 8 déc. (propriétaire : la luminosité de l'écran suit le capteur) |
-| AC8 | Veille : 60 s sans toucher, puis un toucher | Écran éteint, rallumé au toucher sans commande envoyée (P4) | `feature/t28-jc2432w328c` | |
-| AC9 | Page À propos après quelques minutes | Mémoire libre et plus grand bloc relevés (G6), du même ordre que la S024C | `feature/t28-jc2432w328c` | |
+| AC8 | Veille : 60 s sans toucher, puis un toucher | Écran éteint, rallumé au toucher sans commande envoyée (P4) | `feature/t28-jc2432w328c` | OK 9 déc. (propriétaire) |
+| AC9 | Page À propos après quelques minutes | Mémoire libre et plus grand bloc relevés (G6), du même ordre que la S024C | `feature/t28-jc2432w328c` | OK 9 déc. (propriétaire) |
 | AC10 | Binaire public installé (après publication) | Module ajouté à HA, mise à jour depuis le module vers le manifeste `jc2432w328c` | — (à la publication) | |
 
 ## AB — Verrouillage enfants à deux choix dans le blueprint (D060, TODO T26)
