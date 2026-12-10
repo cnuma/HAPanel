@@ -1,7 +1,7 @@
 # Émetteur infrarouge d'un module (TODO T05)
 
 **État :** au banc sur la branche `feature/t05-infrarouge` (D064), Guition JC2432W328C
-seulement ; la clim est commandée par le module (essais AE7 à AE12 et AE15 réussis le
+seulement ; la clim est commandée par le module (essais AE1 à AE13 et AE15 réussis le
 10 décembre 2026). Ce guide donne le montage électronique, ses essais sur table, puis le
 firmware et le réglage dans Home Assistant. Rien de ce guide n'est encore dans `main`,
 ni dans les binaires publics.
