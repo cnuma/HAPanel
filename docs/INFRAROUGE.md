@@ -1,7 +1,8 @@
 # Émetteur infrarouge d'un module (TODO T05)
 
 **État :** au banc sur la branche `feature/t05-infrarouge` (D064), Guition JC2432W328C
-seulement. Ce guide donne le montage électronique, ses essais sur table, puis le
+seulement ; la clim est commandée par le module (essais AE7 à AE12 et AE15 réussis le
+10 décembre 2026). Ce guide donne le montage électronique, ses essais sur table, puis le
 firmware et le réglage dans Home Assistant. Rien de ce guide n'est encore dans `main`,
 ni dans les binaires publics.
 
@@ -168,10 +169,20 @@ Appareils et services › ESPHome**, le module, **Reconfigurer**, et saisir la c
 
 ## Réglage dans Home Assistant
 
-1. **Activer la clim de votre protocole :** **Paramètres › Appareils et services ›
-   ESPHome**, ouvrir le module, puis la liste de ses entités ; afficher les entités
-   désactivées, ouvrir « Clim IR Midea » (ou celle de votre marque), roue dentée,
-   **Activé**, **Mettre à jour**. HA l'ajoute au bout de 30 s environ.
+1. **Activer la clim de votre protocole.** Les 20 entités « Clim IR … » arrivent
+   désactivées. Deux façons d'en activer une :
+   - **Depuis la page du module :** **Paramètres › Appareils et services**, ouvrir
+     **ESPHome**, puis l'appareil du module (par exemple **HAPanel a0ce48**). Dans la
+     carte **Contrôles**, cliquer tout en bas sur la ligne « **+20 entités
+     désactivées** ». Cliquer sur « Clim IR Midea » (ou celle de votre marque), puis
+     sur la **roue dentée** en haut à droite de la fenêtre ; activer l'interrupteur
+     **Activé**, puis **Mettre à jour**.
+   - **Depuis la liste des entités :** **Paramètres › Appareils et services**, onglet
+     **Entités** ; dans les filtres, afficher les entités désactivées ; rechercher
+     « Clim IR Midea », cocher sa ligne, puis **Activer la sélection**.
+
+   HA prévient que l'activation prend 30 s environ : attendre, puis recharger la page.
+   La clim apparaît dans **Contrôles**.
 2. **L'essayer seule :** ouvrir l'entité, choisir **Froid** et 24 °C. La diode émet (lueur
    à la caméra du téléphone) et la clim répond par son bip. Sans réponse : rapprocher
    le module ou orienter la diode ; toujours rien, désactiver l'entité et essayer un
