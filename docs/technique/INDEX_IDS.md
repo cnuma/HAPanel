@@ -72,11 +72,32 @@ Relancer le script après toute modification du YAML.
 | `bus_spi_ecran` | spi | packages/hardware_jc2432w328c.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml |
 | `bus_spi_ecran` | spi | packages/hardware_jc4827w543.yaml | packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml |
 | `bus_spi_tactile` | spi | packages/hardware_2432s028.yaml | — |
+| `clim_ir_ballu` | climate (ballu) | packages/infrarouge.yaml | — |
+| `clim_ir_coolix` | climate (coolix) | packages/infrarouge.yaml | — |
+| `clim_ir_daikin` | climate (daikin) | packages/infrarouge.yaml | — |
+| `clim_ir_daikin_arc` | climate (daikin_arc) | packages/infrarouge.yaml | — |
+| `clim_ir_daikin_brc` | climate (daikin_brc) | packages/infrarouge.yaml | — |
+| `clim_ir_delonghi` | climate (delonghi) | packages/infrarouge.yaml | — |
+| `clim_ir_emmeti` | climate (emmeti) | packages/infrarouge.yaml | — |
+| `clim_ir_fujitsu` | climate (fujitsu_general) | packages/infrarouge.yaml | — |
+| `clim_ir_gree` | climate (gree) | packages/infrarouge.yaml | — |
+| `clim_ir_hitachi_344` | climate (hitachi_ac344) | packages/infrarouge.yaml | — |
+| `clim_ir_hitachi_424` | climate (hitachi_ac424) | packages/infrarouge.yaml | — |
+| `clim_ir_lg` | climate (climate_ir_lg) | packages/infrarouge.yaml | — |
+| `clim_ir_midea` | climate (midea_ir) | packages/infrarouge.yaml | — |
+| `clim_ir_mitsubishi` | climate (mitsubishi) | packages/infrarouge.yaml | — |
+| `clim_ir_noblex` | climate (noblex) | packages/infrarouge.yaml | — |
+| `clim_ir_tcl112` | climate (tcl112) | packages/infrarouge.yaml | — |
+| `clim_ir_toshiba` | climate (toshiba) | packages/infrarouge.yaml | — |
+| `clim_ir_whirlpool` | climate (whirlpool) | packages/infrarouge.yaml | — |
+| `clim_ir_whynter` | climate (whynter) | packages/infrarouge.yaml | — |
+| `clim_ir_zhlt01` | climate (zhlt01) | packages/infrarouge.yaml | — |
 | `ecran` | display (mipi_spi) | packages/hardware.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
 | `ecran` | display (mipi_spi) | packages/hardware_2432s028.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware.yaml, packages/hardware_jc2432w328c.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
 | `ecran` | display (mipi_spi) | packages/hardware_jc2432w328c.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc4827w543.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
 | `ecran` | display (mipi_spi) | packages/hardware_jc4827w543.yaml | hapanel_banc.yaml, hapanel_2432s028_banc.yaml, hapanel_jc2432w328c_banc.yaml, packages/acces_prive.yaml, packages/acces_public.yaml, packages/hardware.yaml, packages/hardware_2432s028.yaml, packages/hardware_jc2432w328c.yaml, packages/led_veille.yaml, packages/liaison_ha.yaml, packages/lvgl.yaml, packages/message_accueil.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/reglages.yaml, packages/pages/scenarios.yaml, packages/verrou_enfants.yaml |
 | `ecran_intensite` | number (template) | packages/led_veille.yaml | packages/liaison_ha.yaml, packages/pages/reglages.yaml |
+| `emetteur_ir` | remote_transmitter | packages/infrarouge.yaml | — |
 | `enregistrement_signaler` | script | packages/lvgl.yaml | packages/led_veille.yaml, packages/message_accueil.yaml, packages/verrou_enfants.yaml |
 | `ha_connecte_affiche` | globals | packages/lvgl.yaml | packages/led_veille.yaml, packages/pages/accueil.yaml, packages/pages/meteo.yaml, packages/pages/planning.yaml, packages/pages/scenarios.yaml |
 | `heure_ha` | time (homeassistant) | packages/pages/accueil.yaml | packages/acces_public.yaml, packages/pages/planning.yaml |

@@ -154,7 +154,9 @@ Banc sur carte Guition JC2432W328C (D062, cahier AC), sur le modèle de
 `acces: acces_prive.yaml`, `log_level` à `DEBUG`, dossier `build/hapanel_jc2432w328c`,
 `debug` et capteurs `banc_memoire_libre`, `banc_plus_grand_bloc` (G6). Le journal
 `toucher x=… y=… brut x=… y=…` (`!extend tactile`) sert à vérifier l'orientation du
-tactile.
+tactile. Le package `infrarouge: infrarouge.yaml` ajoute l'émetteur infrarouge (D064,
+cahier AE, [infrarouge.md](infrarouge.md)), au banc seulement tant qu'il n'est pas
+validé.
 
 ## hapanel_jc2432w328c_public.yaml
 

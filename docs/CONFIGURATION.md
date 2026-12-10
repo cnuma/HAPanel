@@ -156,6 +156,10 @@ module plus ancien afficherait « indisponible » en froid. Une clim commandée 
 infrarouge sans récepteur ne sait pas ce que fait sa télécommande d'origine :
 n'utilisez plus celle-ci, sinon le module et Home Assistant affichent un état faux.
 
+Un module peut aussi **émettre lui-même** les ordres infrarouges vers la clim de la
+pièce, avec une diode branchée sur la carte : montage et réglage dans
+[`INFRAROUGE.md`](INFRAROUGE.md) (en essai).
+
 ## 4. Choisir les scénarios
 
 ![Formulaire des scénarios](images/formulaire_blueprint.png)

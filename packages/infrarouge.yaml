@@ -1,0 +1,122 @@
+# Emetteur infrarouge du module (D064, TODO T05) : le module relaie Home
+# Assistant vers la clim de la piece (P1, D007). Montage : docs/INFRAROUGE.md.
+#
+# Une clim par protocole d'ESPHome, desactivee par defaut dans HA : le
+# proprietaire active celle de sa clim et la choisit comme thermostat dans le
+# blueprint module.yaml (Type d'appareil : Clim). Les autres n'emettent jamais.
+# Broche : pin_ir, dans le fichier materiel de la carte (D041, GPIO22 sur les
+# cartes ESP32). Sans recepteur infrarouge : l'etat est le dernier ordre (R14).
+#
+# Noms des entites et id stables (G10) : ne pas les renommer.
+remote_transmitter:
+  - id: emetteur_ir
+    pin: ${pin_ir}
+    # Porteuse a 50 %, comme l'emetteur clim-parents valide avec la clim de banc.
+    carrier_duty_percent: 50%
+    # Emission en tache de fond : la boucle principale n attend pas la fin de
+    # la trame (G1).
+    non_blocking: true
+
+climate:
+  - platform: midea_ir
+    id: clim_ir_midea
+    name: "Clim IR Midea"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: coolix
+    id: clim_ir_coolix
+    name: "Clim IR Coolix"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: ballu
+    id: clim_ir_ballu
+    name: "Clim IR Ballu"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: climate_ir_lg
+    id: clim_ir_lg
+    name: "Clim IR LG"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: daikin
+    id: clim_ir_daikin
+    name: "Clim IR Daikin"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: daikin_arc
+    id: clim_ir_daikin_arc
+    name: "Clim IR Daikin ARC"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: daikin_brc
+    id: clim_ir_daikin_brc
+    name: "Clim IR Daikin BRC"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: delonghi
+    id: clim_ir_delonghi
+    name: "Clim IR Delonghi"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: emmeti
+    id: clim_ir_emmeti
+    name: "Clim IR Emmeti"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: fujitsu_general
+    id: clim_ir_fujitsu
+    name: "Clim IR Fujitsu"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  # Gree : modele obligatoire ; « generic » couvre la plupart des telecommandes.
+  - platform: gree
+    id: clim_ir_gree
+    name: "Clim IR Gree"
+    model: generic
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: hitachi_ac344
+    id: clim_ir_hitachi_344
+    name: "Clim IR Hitachi 344"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: hitachi_ac424
+    id: clim_ir_hitachi_424
+    name: "Clim IR Hitachi 424"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: mitsubishi
+    id: clim_ir_mitsubishi
+    name: "Clim IR Mitsubishi"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: noblex
+    id: clim_ir_noblex
+    name: "Clim IR Noblex"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: tcl112
+    id: clim_ir_tcl112
+    name: "Clim IR TCL"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: toshiba
+    id: clim_ir_toshiba
+    name: "Clim IR Toshiba"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: whirlpool
+    id: clim_ir_whirlpool
+    name: "Clim IR Whirlpool"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: whynter
+    id: clim_ir_whynter
+    name: "Clim IR Whynter"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true
+  - platform: zhlt01
+    id: clim_ir_zhlt01
+    name: "Clim IR ZHLT01"
+    transmitter_id: emetteur_ir
+    disabled_by_default: true

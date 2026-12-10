@@ -1826,3 +1826,49 @@ qui cite la précédente.
   ensuite ; déploiement par la mise à jour de HA après validation sur la JC2432W328C. La
   consigne d'un radiateur n'est plus permise sur le module que chauffage allumé connu,
   comme le blueprint l'exigeait déjà.
+
+## D064 — Émetteur infrarouge sur le module (TODO T05)
+
+- Date : 9 décembre 2026 — Statut : choisi par le propriétaire le 9 décembre 2026
+  (HAP-R007 à HAP-R009 : option A, P1, GPIO22) ; implémenté au banc sur
+  `feature/t05-infrarouge` (cahier AE), à valider sur la Guition JC2432W328C.
+- Contexte : la clim de la chambre de Charlotte est commandée par un émetteur séparé
+  (ESP-01, nœud `clim-parents`, `midea_ir`) ; le module de la pièce la commande déjà par
+  HA (D063). Le propriétaire veut mettre la diode infrarouge sur le module lui-même, et
+  garder ouvert le choix du protocole et de la broche, si possible dans le blueprint.
+  ESPHome fixe à la compilation la broche et le protocole d'un émetteur (D041).
+- Décision :
+  - **le module relaie HA** (option A) : il expose à HA des entités `climate`
+    infrarouges ; l'écran commande la clim par le blueprint `module.yaml` comme tout
+    thermostat, HA commande l'entité, le module émet. Aucune commande directe de l'écran
+    vers la diode (P1, D007) ; l'agenda (D061) et les automatisations commandent la même
+    entité ;
+  - **protocole choisi dans HA** (P1) : le binaire contient une entité par protocole
+    infrarouge d'ESPHome compatible ESP-IDF (20 : Midea, Coolix, Ballu, LG, Daikin, Daikin
+    ARC, Daikin BRC, Delonghi, Emmeti, Fujitsu, Gree modèle `generic`, Hitachi 344 et 424,
+    Mitsubishi, Noblex, TCL, Toshiba, Whirlpool, Whynter, ZHLT01), toutes **désactivées
+    par défaut** (`disabled_by_default`). Le propriétaire active celle de sa clim et la
+    choisit comme thermostat du blueprint, Type d'appareil : Clim. Le blueprint ne
+    change pas : il accepte déjà tout thermostat. `heatpumpir` est exclu (Arduino
+    seulement, D008) ;
+  - **broche fixe par carte** (B1) : substitution `pin_ir` du fichier matériel, **GPIO22**
+    sur les cartes ESP32 (S024C, S028, JC2432W328C), sortie sur un connecteur avec 3,3 V et
+    GND ; la Guition 4,3" (ESP32-S3, sans GPIO22) n'en a pas pour l'instant ;
+  - **montage** : diode 940 nm commandée par un transistor NPN (2N4401), environ 50 mA (R1 33 Ω)
+    (`docs/INFRAROUGE.md`) ; porteuse à 50 % comme `clim-parents` ; émission non
+    bloquante (G1) ;
+  - **déploiement** : package `packages/infrarouge.yaml`, inclus d'abord par la seule
+    configuration de banc de la JC2432W328C ; après validation (cahier AE), inclus par
+    les binaires publics des cartes ESP32 et publié ; retrait de `clim-parents` par le
+    propriétaire ensuite.
+- Options écartées : écran qui commande la diode sans HA (option B : viole P1, deux
+  chemins de commande) ; Midea seul (P2 : nouveau firmware pour tout autre protocole) ;
+  broche choisie par le blueprint dans une liste fermée (B2 : signal redirigé à
+  l'exécution, hors d'ESPHome, fragile à chaque version, nouvelle surface) ; numéro de
+  broche libre (un mauvais choix piloterait l'écran ou la flash) ; GPIO21 (interruption
+  du tactile sur S024C et JC2432W328C, rétroéclairage sur S028, écran sur la 4,3").
+- Conséquences : flash +57,8 Ko (+3,1 points) et RAM statique +3 Ko au banc de la
+  JC2432W328C (mesure du 9 décembre 2026, 65,2 % à 68,3 % de flash) ; 20 entités de plus
+  par module dans HA, désactivées ; nouvelle surface (R15) ; état supposé sans récepteur
+  (R14, traité plus tard au choix du propriétaire) ; une entité active garde son dernier
+  état en flash à chaque ordre (`climate_ir`), à l'initiative de l'utilisateur (G3).
