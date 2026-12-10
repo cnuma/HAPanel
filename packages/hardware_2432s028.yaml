@@ -26,6 +26,9 @@ substitutions:
   pin_led_vert: GPIO16
   pin_led_bleu: GPIO17
   pin_ldr: GPIO34
+  # Emetteur infrarouge (D064, T05) : connecteur de la carte, avec 3,3 V et
+  # GND ; montage docs/INFRAROUGE.md.
+  pin_ir: GPIO22
 
 # Puce de la carte (D049 : declaree ici, et non plus dans base.yaml).
 esp32:

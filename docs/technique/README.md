@@ -21,7 +21,7 @@ ajouter une valeur, changer un écran. Il décrit chaque fichier YAML bloc par b
 | [hardware_jc2432w328c.md](hardware_jc2432w328c.md) | `packages/hardware_jc2432w328c.yaml` (Guition JC2432W328C, 2,8" capacitif, à valider) | Rédigée |
 | [lvgl.md](lvgl.md) | `packages/lvgl.yaml` (polices, barre d'état, page À propos, suivi de connexion) | Rédigée |
 | [liaison_ha.md](liaison_ha.md) | `packages/liaison_ha.yaml` (valeurs reçues de HA, états, péremption) | Rédigée |
-| [infrarouge.md](infrarouge.md) | `packages/infrarouge.yaml` (émetteur infrarouge, D064, au banc) | Rédigée |
+| [infrarouge.md](infrarouge.md) | `packages/infrarouge.yaml` (émetteur infrarouge, D064) | Rédigée |
 | led_veille.md | `packages/led_veille.yaml` | À venir |
 | message_accueil.md | `packages/message_accueil.yaml` | À venir |
 | pages/accueil.md, meteo.md, planning.md, scenarios.md, menu.md, reglages.md, alarmes.md | `packages/pages/` | À venir |

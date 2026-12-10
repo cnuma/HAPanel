@@ -158,7 +158,7 @@ n'utilisez plus celle-ci, sinon le module et Home Assistant affichent un état f
 
 Un module peut aussi **émettre lui-même** les ordres infrarouges vers la clim de la
 pièce, avec une diode branchée sur la carte : montage et réglage dans
-[`INFRAROUGE.md`](INFRAROUGE.md) (en essai).
+[`INFRAROUGE.md`](INFRAROUGE.md) (dans la prochaine version publiée).
 
 ## 4. Choisir les scénarios
 

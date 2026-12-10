@@ -1,10 +1,10 @@
 # Émetteur infrarouge d'un module (TODO T05)
 
-**État :** au banc sur la branche `feature/t05-infrarouge` (D064), Guition JC2432W328C
-seulement ; la clim est commandée par le module (essais AE1 à AE13 et AE15 réussis le
-10 décembre 2026). Ce guide donne le montage électronique, ses essais sur table, puis le
-firmware et le réglage dans Home Assistant. Rien de ce guide n'est encore dans `main`,
-ni dans les binaires publics.
+**État :** validé au banc sur la Guition JC2432W328C (essais AE1 à AE13 et AE15 réussis
+le 10 décembre 2026, D064), puis ajouté à tous les binaires sur la branche
+`feature/t05-infrarouge-public` (essais AE16 à AE20) : pas encore dans les binaires
+publiés. Ce guide donne le montage électronique, ses essais sur table, puis le firmware
+et le réglage dans Home Assistant.
 
 ## À quoi sert ce montage
 
@@ -96,10 +96,13 @@ connecteur qui porte aussi 3,3 V et GND.
 
 | Carte | Broche | État |
 |---|---|---|
-| Guition JC2432W328C | GPIO22 | Carte d'essai ; connecteur à repérer sur la sérigraphie, puis AE1 |
-| ESP32-2432S024C | GPIO22, déjà retenue le 3 novembre 2026 | Non câblée |
-| ESP32-2432S028 | GPIO22 | Non câblée ; connecteur à repérer |
-| Guition JC4827W543 (4,3") | **Pas de GPIO22** : l'ESP32-S3 n'a pas de broche 22 | Autre broche à choisir, plus tard |
+| Guition JC2432W328C | GPIO22 | Validée (AE1 à AE13, 10 décembre 2026) |
+| ESP32-2432S024C | GPIO22, déjà retenue le 3 novembre 2026 | Non câblée ; AE1 sur cette carte avant le montage (AE16) |
+| ESP32-2432S028 | GPIO22 | Non câblée ; connecteur à repérer, puis AE1 (AE17) |
+| Guition JC4827W543 (4,3") | **GPIO17**, sortie sur un connecteur de la carte (propriétaire, 10 décembre 2026) ; GPIO18 en repli. L'ESP32-S3 n'a pas de GPIO22 | Non câblée ; AE1 sur GPIO17 avant le montage (AE18) |
+
+Sur la 4,3", la mesure AE1 se fait sur GPIO17 au lieu de GPIO22. Si GPIO17 est pilotée
+(proche de 3,3 V), me le signaler : le binaire passera sur GPIO18.
 
 La broche est fixée à la compilation, dans le fichier matériel de chaque carte
 (substitution `pin_ir`, D041, D064) : le blueprint ne la choisit pas.
@@ -153,10 +156,14 @@ par protocole infrarouge d'ESPHome, **toutes désactivées** dans Home Assistant
 
 Toutes émettent par la même diode ; seule celle qui est activée et commandée émet.
 
-Au banc, seule la configuration `hapanel_jc2432w328c_banc.yaml` l'inclut. Premier
-téléversement **par USB** : le binaire public déjà installé n'accepte pas d'OTA depuis
-un PC. Après le flash, débrancher puis rebrancher le module avant de juger l'écran et
-le toucher ([05_BUILD_AND_TEST.md](codex/05_BUILD_AND_TEST.md)).
+`packages/application.yaml` l'inclut : toutes les configurations le contiennent, binaires
+publics compris, avec la broche de leur carte. Un module sans montage a les mêmes 20
+entités désactivées ; tant qu'aucune n'est activée, la broche reste à l'état bas.
+
+Une fois publié, le binaire arrive par la mise à jour habituelle de Home Assistant.
+Avant, au banc : premier téléversement **par USB**, car le binaire public déjà installé
+n'accepte pas d'OTA depuis un PC. Après le flash, débrancher puis rebrancher le module
+avant de juger l'écran et le toucher ([05_BUILD_AND_TEST.md](codex/05_BUILD_AND_TEST.md)).
 
 ```powershell
 .\.venv\Scripts\Activate.ps1

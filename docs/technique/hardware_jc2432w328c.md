@@ -44,7 +44,7 @@ révision 3.1, 4 Mo de flash. Le brochage vient de sources publiques concordante
 | | `pin_tactile_int` | `GPIO21`, non utilisée (D009) |
 | | `pin_led_rouge`, `pin_led_vert`, `pin_led_bleu` | `GPIO4`, `GPIO16`, `GPIO17` |
 | | `pin_ldr` | `GPIO34` |
-| | `pin_ir` | `GPIO22` : émetteur infrarouge (D064), lu seulement par `infrarouge.yaml` |
+| | `pin_ir` | `GPIO22` : émetteur infrarouge (D064), lu par `infrarouge.yaml` |
 | `spi`, `i2c` | `bus_spi_ecran`, `bus_i2c_tactile` | Bus de l'écran et du tactile |
 | `output` | `sortie_retroeclairage`, `sortie_led_rouge`, `sortie_led_vert`, `sortie_led_bleu` | PWM `ledc`, LED inversées |
 | `sensor` | `ldr_tension` | ADC, 0 dB |

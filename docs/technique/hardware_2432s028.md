@@ -49,6 +49,7 @@ boutons sont fiables. Binaire public `hapanel-2432s028-factory.bin` publié à p
 | `pin_tactile_irq` | `GPIO36` | Signal « dalle appuyée » du XPT2046. |
 | `pin_led_rouge`, `pin_led_vert`, `pin_led_bleu` | `GPIO4`, `GPIO16`, `GPIO17` | LED RVB, supposée allumée à l'état bas comme sur la S024C. |
 | `pin_ldr` | `GPIO34` | LDR. |
+| `pin_ir` | `GPIO22` | Émetteur infrarouge (D064), lu par `infrarouge.yaml`. |
 
 ### Bloc `packages` : le format de l'écran (D053)
 

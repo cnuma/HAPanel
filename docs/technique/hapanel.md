@@ -28,7 +28,7 @@ le banc : il n'est jamais flashé sur un module de la maison.
 
 ## Dépendances
 
-- **Utilise :** un fichier matériel, `packages/application.yaml`, qui inclut les 11
+- **Utilise :** un fichier matériel, `packages/application.yaml`, qui inclut les
   fichiers de fonctions, et un fichier d'accès : `acces_prive.yaml` (lit `secrets.yaml`) pour `hapanel.yaml`,
   `acces_public.yaml` pour `hapanel_public.yaml`.
 - **Fournit :** les substitutions ci-dessous à tous les packages.
@@ -64,11 +64,13 @@ substitution déclarée ici **prime** sur la même substitution d'un package.
 |---|---|---|
 | 1 | `base` | |
 | 2 | `accueil` | **Première page déclarée : c'est l'écran affiché au démarrage.** Doit rester avant `lvgl`. |
-| 3 à 7 | `meteo`, `planning`, `scenarios`, `menu`, `reglages` | Leur ordre est celui des pages dans LVGL. |
-| 8 | `lvgl` | Déclare la page À propos et la barre de navigation (`top_layer`). |
-| 9 | `liaison_ha` | |
-| 10 | `led_veille` | |
-| 11 | `message_accueil` | **Après `lvgl`** : son calque est ajouté après la barre de navigation dans `top_layer`, donc dessiné par-dessus. |
+| 3 à 8 | `meteo`, `planning`, `scenarios`, `menu`, `reglages`, `alarmes` | Leur ordre est celui des pages dans LVGL. |
+| 9 | `lvgl` | Déclare la page À propos et la barre de navigation (`top_layer`). |
+| 10 | `liaison_ha` | |
+| 11 | `led_veille` | |
+| 12, 13 | `tactile_protege`, `verrou_enfants` | Après les pages, qu'ils rafraîchissent (D056, D059). |
+| 14 | `message_accueil` | **Après `lvgl`** : son calque est ajouté après la barre de navigation dans `top_layer`, donc dessiné par-dessus. |
+| 15 | `infrarouge` | Émetteur infrarouge et 20 climatisations désactivées (D064) ; lit `pin_ir` du fichier matériel. |
 
 ## hapanel_public.yaml
 
@@ -154,9 +156,8 @@ Banc sur carte Guition JC2432W328C (D062, cahier AC), sur le modèle de
 `acces: acces_prive.yaml`, `log_level` à `DEBUG`, dossier `build/hapanel_jc2432w328c`,
 `debug` et capteurs `banc_memoire_libre`, `banc_plus_grand_bloc` (G6). Le journal
 `toucher x=… y=… brut x=… y=…` (`!extend tactile`) sert à vérifier l'orientation du
-tactile. Le package `infrarouge: infrarouge.yaml` ajoute l'émetteur infrarouge (D064,
-cahier AE, [infrarouge.md](infrarouge.md)), au banc seulement tant qu'il n'est pas
-validé.
+tactile. L'émetteur infrarouge (D064, [infrarouge.md](infrarouge.md)) vient de
+`application.yaml`, comme pour les autres configurations.
 
 ## hapanel_jc2432w328c_public.yaml
 

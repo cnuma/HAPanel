@@ -24,3 +24,6 @@ packages:
   verrou_enfants: !include verrou_enfants.yaml
   # Apres lvgl : le message se dessine par-dessus la barre de navigation.
   message_accueil: !include message_accueil.yaml
+  # Emetteur infrarouge (D064, T05) : 20 climatisations desactivees dans HA,
+  # broche pin_ir du fichier materiel de la carte.
+  infrarouge: !include infrarouge.yaml

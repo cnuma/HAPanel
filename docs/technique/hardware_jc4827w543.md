@@ -50,6 +50,7 @@ Jusqu'à 0.11.2, il était tourné en portrait, pages de 240 × 320 centrées (D
 | `pin_retroeclairage` | `GPIO1` | Rétroéclairage, variable. |
 | `pin_i2c_sda`, `pin_i2c_scl` | `GPIO8`, `GPIO4` | Bus I²C du tactile. |
 | `pin_tactile_int`, `pin_tactile_rst` | `GPIO3`, `GPIO38` | Interruption et remise à zéro du GT911. GPIO3 est une broche de démarrage (`ignore_strapping_warning`). |
+| `pin_ir` | `GPIO17` | Émetteur infrarouge (D064), lu par `infrarouge.yaml` : sortie sur un connecteur (propriétaire, 10 décembre 2026), GPIO18 en repli ; pas de GPIO22 sur l'ESP32-S3. |
 
 ### Bloc `packages` : le format de l'écran (D053)
 

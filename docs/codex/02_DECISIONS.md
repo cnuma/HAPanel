@@ -1830,8 +1830,10 @@ qui cite la précédente.
 ## D064 — Émetteur infrarouge sur le module (TODO T05)
 
 - Date : 9 décembre 2026 — Statut : choisi par le propriétaire le 9 décembre 2026
-  (HAP-R007 à HAP-R009 : option A, P1, GPIO22) ; implémenté au banc sur
-  `feature/t05-infrarouge` (cahier AE), à valider sur la Guition JC2432W328C.
+  (HAP-R007 à HAP-R009 : option A, P1, GPIO22) ; validé au banc de la Guition
+  JC2432W328C le 10 décembre 2026 (cahier AE1 à AE13, AE15) et fusionné ; inclus dans
+  toutes les configurations sur `feature/t05-infrarouge-public` (cahier AE16 à AE20),
+  GPIO17 sur la Guition 4,3" (propriétaire, 10 décembre 2026).
 - Contexte : la clim de la chambre de Charlotte est commandée par un émetteur séparé
   (ESP-01, nœud `clim-parents`, `midea_ir`) ; le module de la pièce la commande déjà par
   HA (D063). Le propriétaire veut mettre la diode infrarouge sur le module lui-même, et
@@ -1853,14 +1855,15 @@ qui cite la précédente.
     seulement, D008) ;
   - **broche fixe par carte** (B1) : substitution `pin_ir` du fichier matériel, **GPIO22**
     sur les cartes ESP32 (S024C, S028, JC2432W328C), sortie sur un connecteur avec 3,3 V et
-    GND ; la Guition 4,3" (ESP32-S3, sans GPIO22) n'en a pas pour l'instant ;
+    GND ; **GPIO17** sur la Guition 4,3" (ESP32-S3, sans GPIO22), sortie sur un
+    connecteur de la carte, GPIO18 en repli (propriétaire, 10 décembre 2026) ;
   - **montage** : diode 940 nm commandée par un transistor NPN (2N4401), environ 50 mA (R1 33 Ω)
     (`docs/INFRAROUGE.md`) ; porteuse à 50 % comme `clim-parents` ; émission non
     bloquante (G1) ;
   - **déploiement** : package `packages/infrarouge.yaml`, inclus d'abord par la seule
     configuration de banc de la JC2432W328C ; après validation (cahier AE), inclus par
-    les binaires publics des cartes ESP32 et publié ; retrait de `clim-parents` par le
-    propriétaire ensuite.
+    `packages/application.yaml`, donc par tous les binaires (publics des quatre cartes,
+    atelier), puis publié ; retrait de `clim-parents` par le propriétaire ensuite.
 - Options écartées : écran qui commande la diode sans HA (option B : viole P1, deux
   chemins de commande) ; Midea seul (P2 : nouveau firmware pour tout autre protocole) ;
   broche choisie par le blueprint dans une liste fermée (B2 : signal redirigé à
@@ -1868,7 +1871,9 @@ qui cite la précédente.
   broche libre (un mauvais choix piloterait l'écran ou la flash) ; GPIO21 (interruption
   du tactile sur S024C et JC2432W328C, rétroéclairage sur S028, écran sur la 4,3").
 - Conséquences : flash +57,8 Ko (+3,1 points) et RAM statique +3 Ko au banc de la
-  JC2432W328C (mesure du 9 décembre 2026, 65,2 % à 68,3 % de flash) ; 20 entités de plus
+  JC2432W328C (mesure du 9 décembre 2026, 65,2 % à 68,3 % de flash) ; binaires publics le
+  10 décembre 2026 : S024C 79,4 %, S028 78,6 %, JC2432W328C 79,4 % (76,4 % avant), 4,3"
+  80,0 % (76,7 % avant), RAM 36,0 % (38,5 % sur la 4,3") : il reste 20 % de flash ; 20 entités de plus
   par module dans HA, désactivées ; nouvelle surface (R15) ; état supposé sans récepteur
   (R14, traité plus tard au choix du propriétaire) ; une entité active garde son dernier
   état en flash à chaque ordre (`climate_ir`), à l'initiative de l'utilisateur (G3).

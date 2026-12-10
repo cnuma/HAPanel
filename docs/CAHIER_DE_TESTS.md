@@ -519,7 +519,8 @@ attente : à la prochaine publication.
 Montage et essais sur table : [INFRAROUGE.md](INFRAROUGE.md), schéma et procédure de
 chaque essai. Sans module pour AE2 à AE5 (alimentation 3,3 V seule) ; broche GPIO22,
 carte d'essai Guition JC2432W328C (propriétaire, 9 décembre 2026). Les essais avec le
-firmware (D064) : AE6 à AE15, après AE1 à AE5 ; guide de réglage dans HA :
+firmware (D064) : AE6 à AE15, après AE1 à AE5 ; binaires publics des autres cartes :
+AE16 à AE20 ; guide de réglage dans HA :
 [INFRAROUGE.md](INFRAROUGE.md).
 
 | N° | Action | Attendu | Bloque la fusion de | OK / KO |
@@ -539,6 +540,11 @@ firmware (D064) : AE6 à AE15, après AE1 à AE5 ; guide de réglage dans HA :
 | AE13 | Mémoire libre (G6) : entités « Mémoire libre » et « Plus grand bloc libre » après 10 min | Relevé noté ; au moins 100 Ko libres et 60 Ko de plus grand bloc | `feature/t05-infrarouge` | OK 10 déc. (`9a1e77d`, propriétaire) : 132 Ko libres, plus grand bloc 80 Ko |
 | AE14 | Agenda de la pièce (`agenda_piece.yaml`) pointé sur « Clim IR Midea » : événement « Froid 24 » | La clim passe en froid à 24 °C ; le module l'affiche | — | |
 | AE15 | ESP-01 `clim-parents` débranché, une journée d'usage | Module, HA et agenda commandent la clim sans lui | — | OK 10 déc. (`9a1e77d`, propriétaire) |
+| AE16 | ESP32-2432S024C : AE1 sur GPIO22, puis binaire public de la branche par USB (`hapanel_public.yaml`), montage câblé, refaire AE6 à AE8 | Comme AE1, AE6 à AE8 | `feature/t05-infrarouge-public` | |
+| AE17 | ESP32-2432S028 : même suite avec `hapanel_2432s028_public.yaml` | Comme AE16 | `feature/t05-infrarouge-public` | |
+| AE18 | Guition JC4827W543 (4,3") : AE1 sur **GPIO17**, puis même suite avec `hapanel_jc4827w543_public.yaml` | Comme AE16. GPIO17 proche de 3,3 V à AE1 : ne pas câbler, passer sur GPIO18 | `feature/t05-infrarouge-public` | |
+| AE19 | Module **sans** montage, binaire public de la branche : une journée d'usage, puis mémoire libre (G6) | Rien ne change à l'écran ni dans HA, sauf 20 entités « Clim IR … » désactivées ; S024C : au moins 100 Ko libres et 60 Ko de plus grand bloc | `feature/t05-infrarouge-public` | |
+| AE20 | Après publication : mise à jour d'un module par l'entité Firmware de HA | Nouvelle version installée ; clim infrarouge active conservée, si le module en a une | — | |
 
 ## AD — Module : radiateur ou clim (D063, TODO T30)
 

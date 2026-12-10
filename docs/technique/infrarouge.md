@@ -15,10 +15,9 @@ d'une autre intégration par le blueprint (D063).
 ## Dépendances
 
 - **Utilise :** la substitution `pin_ir` du fichier matériel de la carte (GPIO22 sur
-  les cartes ESP32, D064) ; aucun autre fichier du panneau.
-- **Inclus par :** `hapanel_jc2432w328c_banc.yaml` seulement, tant que le cahier AE
-  n'est pas validé. Une configuration qui l'inclut doit avoir `pin_ir` dans son fichier
-  matériel, sinon la compilation échoue.
+  les cartes ESP32, GPIO17 sur la Guition 4,3", D064) ; aucun autre fichier du panneau.
+- **Inclus par :** `packages/application.yaml`, donc par toutes les configurations. Chaque
+  fichier matériel doit avoir `pin_ir`, sinon la compilation échoue.
 - **Fournit :** l'émetteur `emetteur_ir` et vingt entités `climate` dans HA. Aucun
   autre fichier ne les lit.
 
@@ -79,7 +78,7 @@ Chaque entité :
 |---|---|
 | Ajouter un protocole | Une entrée de plus, sur le modèle des autres (`id` `clim_ir_…`, nom « Clim IR … », `transmitter_id`, `disabled_by_default`) ; compiler et noter le coût en flash (G6) ; compléter le tableau ci-dessus et celui de [INFRAROUGE.md](../INFRAROUGE.md). |
 | Retirer un protocole | Seulement s'il n'est actif sur aucun module : l'entité disparaîtrait de HA et le blueprint perdrait son thermostat (G10). Décision à inscrire. |
-| Inclure l'émetteur dans une carte | Ajouter `pin_ir` à son fichier matériel (une broche libre, sortie sur un connecteur, jamais une broche de démarrage), puis `infrarouge: !include packages/infrarouge.yaml` à sa configuration. Pas de GPIO22 sur l'ESP32-S3 (Guition 4,3"). |
+| Ajouter une carte | Son fichier matériel doit déclarer `pin_ir` : une broche libre, sortie sur un connecteur, jamais une broche de démarrage. Pas de GPIO22 sur l'ESP32-S3 (Guition 4,3" : GPIO17). |
 | Changer le modèle Gree, Toshiba ou Mitsubishi | Clé `model` de l'entrée (valeurs dans la documentation d'ESPHome) ; un seul modèle par protocole tant qu'il n'y a qu'une entrée. |
 
 **Pièges :**
@@ -88,7 +87,8 @@ Chaque entité :
 - Deux entités actives commandent la même diode : HA aurait deux états pour une seule
   clim. N'en activer qu'une.
 - Coût mesuré le 9 décembre 2026 au banc de la JC2432W328C : flash +57,8 Ko (+3,1
-  points), RAM statique +3 Ko (D064).
+  points), RAM statique +3 Ko (D064). Binaires publics du 10 décembre 2026 : flash 78,6 à
+  80,0 %, il reste 20 % (G6).
 
-**Contrôle après modification :** `.\tools\build.ps1 config -Config
-hapanel_jc2432w328c_banc.yaml`, puis `compile` ; sur le module : cahier AE6 à AE11.
+**Contrôle après modification :** `.\tools\build.ps1 config` puis `compile` pour chaque
+configuration publique ; sur le module : cahier AE6 à AE11.

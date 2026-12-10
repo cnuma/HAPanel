@@ -50,6 +50,7 @@ tableau.
 | `pin_led_vert` | `GPIO16` | LED verte, allumée à l'état bas. |
 | `pin_led_bleu` | `GPIO17` | LED bleue, allumée à l'état bas. |
 | `pin_ldr` | `GPIO34` | LDR : la tension **monte** quand la pièce s'assombrit. |
+| `pin_ir` | `GPIO22` | Émetteur infrarouge (D064), lu par `infrarouge.yaml` ; montage `docs/INFRAROUGE.md`. |
 
 ### Bloc `esp32` : la puce (D049)
 

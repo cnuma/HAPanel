@@ -27,7 +27,7 @@ substitutions:
   # LDR, confirmee au banc le 31 octobre 2026 : la tension monte dans le noir.
   pin_ldr: GPIO34
   # Emetteur infrarouge (D064, T05) : connecteur de la carte, avec 3,3 V et
-  # GND ; montage docs/INFRAROUGE.md. Lue seulement si infrarouge.yaml est inclus.
+  # GND ; montage docs/INFRAROUGE.md.
   pin_ir: GPIO22
 
 # Positions et tailles des pages pour cet ecran (D053).

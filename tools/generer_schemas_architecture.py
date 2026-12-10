@@ -419,6 +419,7 @@ def yaml_matrice():
                       ("liaison_ha", VERT, B_VERT), ("led_veille", VERT, B_VERT),
                       ("verrou_enfants", VERT, B_VERT),
                       ("message_accueil", ORANGE, B_ORANGE),
+                      ("infrarouge", VERT, B_VERT),
                       ("acces_prive", ROUGE, B_ROUGE), ("acces_public", VIOLET, B_VIOLET)]
     lignes, autres = [], []
     for chemin, fond, bord in roles_fichiers:

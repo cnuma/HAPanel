@@ -23,6 +23,10 @@ substitutions:
   pin_i2c_scl: GPIO4
   pin_tactile_int: GPIO3
   pin_tactile_rst: GPIO38
+  # Emetteur infrarouge (D064, T05) : GPIO17, sortie sur un connecteur de la
+  # carte (proprietaire, 10 decembre 2026 ; GPIO18 en repli) ; pas de GPIO22
+  # sur l'ESP32-S3. A confirmer par la mesure AE1 sur cette carte.
+  pin_ir: GPIO17
 
 # Positions et tailles des pages pour cet ecran (D053).
 packages:
