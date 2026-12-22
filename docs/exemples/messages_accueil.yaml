@@ -1,18 +1,32 @@
-# Script Home Assistant : remplit la liste « Messages d'accueil » (D028).
+# Script Home Assistant : complète la liste « Messages d'accueil » (D028).
 #
 # 1. Créer la liste (intégration « Liste de tâches locale »), puis vérifier que
-#    son entité est bien todo.messages_d_accueil ; sinon, corriger entity_id
+#    son entité est bien todo.messages_d_accueil ; sinon, corriger « liste »
 #    plus bas.
 # 2. Paramètres › Automatisations et scènes › Scripts › Créer un script ›
 #    menu ⋮ › Modifier en YAML : remplacer tout le contenu par ce fichier.
-# 3. Enregistrer, puis Exécuter une seule fois : chaque exécution ajoute de
-#    nouveau tous les messages. Le script peut ensuite être supprimé.
+# 3. Enregistrer, puis Exécuter. Seuls les messages absents de la liste sont
+#    ajoutés : ni doublon, ni changement aux messages déjà présents, cochés
+#    compris. Un message d'ici supprimé ou reformulé dans la liste est ajouté de
+#    nouveau : le cocher pour l'écarter. Le script peut ensuite être supprimé.
 #
 # « tags » devient la description de la tâche : saison (printemps, été,
 # automne, hiver) et moment (matin, après-midi, soir, nuit). Vide : toujours.
+# 100 messages, 60 caractères au plus chacun (écran de 2,4").
 alias: HAPanel — importer les messages d'accueil
 mode: single
+variables:
+  liste: todo.messages_d_accueil
 sequence:
+  # Liste absente ou indisponible : le script s'arrête ici, sans rien ajouter.
+  - action: todo.get_items
+    target:
+      entity_id: "{{ liste }}"
+    data:
+      status:
+        - needs_action
+        - completed
+    response_variable: reponse
   - repeat:
       for_each:
         # Toute l'année, à toute heure.
@@ -21,37 +35,117 @@ sequence:
         - { texte: "Bon retour à la maison !", tags: "" }
         - { texte: "Pose tes affaires, tu es chez toi.", tags: "" }
         - { texte: "La maison t'attendait.", tags: "" }
+        - { texte: "Te voilà ! La maison est plus gaie.", tags: "" }
+        - { texte: "Quel plaisir de te revoir ! Signé : la maison.", tags: "" }
+        - { texte: "Te voilà à bon port !", tags: "" }
+        - { texte: "Ici, tu peux souffler.", tags: "" }
+        - { texte: "Chaussures, manteau, canapé : dans cet ordre.", tags: "" }
+        - { texte: "Mission accomplie, repos bien mérité.", tags: "" }
+        - { texte: "Rien à signaler, tout va bien ici.", tags: "" }
+        - { texte: "La maison a été sage en ton absence.", tags: "" }
+        - { texte: "Le canapé a demandé de tes nouvelles.", tags: "" }
+        - { texte: "Laisse tes soucis sur le paillasson.", tags: "" }
+        - { texte: "Les clés à leur place, et tout ira bien.", tags: "" }
+        - { texte: "Home sweet home !", tags: "" }
+        - { texte: "Alors, cette sortie ? Raconte !", tags: "" }
+        - { texte: "On n'est jamais mieux que chez soi.", tags: "" }
+        - { texte: "Mode maison activé.", tags: "" }
         # Selon le moment.
         - { texte: "Bonjour ! Belle journée qui commence.", tags: "matin" }
         - { texte: "Déjà de retour ? Bonne fin de matinée !", tags: "matin" }
+        - { texte: "Bonjour ! Un petit café ?", tags: "matin" }
+        - { texte: "Bonjour ! Il reste du pain pour des tartines ?", tags: "matin" }
+        - { texte: "Coucou ! La matinée est encore longue.", tags: "matin" }
+        - { texte: "Déjà une sortie ce matin ? Quel courage !", tags: "matin" }
+        - { texte: "Bon retour ! Les croissants sont avec toi ?", tags: "matin" }
+        - { texte: "Une bonne chose de faite ce matin !", tags: "matin" }
+        - { texte: "Bonjour ! Que du bon pour aujourd'hui.", tags: "matin" }
         - { texte: "Bon après-midi ! Une petite pause s'impose ?", tags: "après-midi" }
         - { texte: "Le goûter n'attend que toi.", tags: "après-midi" }
+        - { texte: "Bon après-midi ! On souffle cinq minutes ?", tags: "après-midi" }
+        - { texte: "Une petite sieste ? Personne ne dira rien.", tags: "après-midi" }
+        - { texte: "L'après-midi est à toi.", tags: "après-midi" }
+        - { texte: "Un café, un thé, et c'est reparti !", tags: "après-midi" }
+        - { texte: "Tu es de retour ? La suite peut attendre.", tags: "après-midi" }
+        - { texte: "Pause goûter autorisée.", tags: "après-midi" }
+        - { texte: "Bon retour ! Un peu de musique ?", tags: "après-midi" }
         - { texte: "Bonsoir ! La journée est finie, place au repos.", tags: "soir" }
         - { texte: "Bonsoir ! Qu'est-ce qu'on mange ce soir ?", tags: "soir" }
         - { texte: "Bonne soirée à la maison !", tags: "soir" }
+        - { texte: "Bonsoir ! Ta journée s'est bien passée ?", tags: "soir" }
+        - { texte: "Fini de courir, bonne soirée !", tags: "soir" }
+        - { texte: "Bonsoir ! Ce soir, film ou lecture ?", tags: "soir" }
+        - { texte: "Bonsoir ! Qui met la table ?", tags: "soir" }
+        - { texte: "La journée est derrière toi, détends-toi.", tags: "soir" }
+        - { texte: "Bonsoir ! Le canapé est libre.", tags: "soir" }
+        - { texte: "Bonsoir ! On se retrouve autour de la table ?", tags: "soir" }
         - { texte: "Il se fait tard : bonne nuit !", tags: "nuit" }
+        - { texte: "Chut, la maison dort déjà.", tags: "nuit" }
+        - { texte: "Une tisane, et au lit ?", tags: "nuit" }
+        - { texte: "Il est tard, file au lit !", tags: "nuit" }
+        - { texte: "Pense à fermer la porte à clé. Bonne nuit !", tags: "nuit" }
+        - { texte: "Pense à éteindre la lumière. Bonne nuit !", tags: "nuit" }
         # Printemps.
         - { texte: "Le printemps est là, bienvenue !", tags: "printemps" }
+        - { texte: "Ça sent le printemps, bon retour !", tags: "printemps" }
+        - { texte: "Les bourgeons s'ouvrent, la porte aussi.", tags: "printemps" }
         - { texte: "Bonjour ! Les oiseaux chantent ce matin.", tags: "printemps matin" }
+        - { texte: "Bonjour ! On ouvre les fenêtres ?", tags: "printemps matin" }
+        - { texte: "Bonjour ! Un matin à prendre l'air.", tags: "printemps matin" }
+        - { texte: "Un tour au jardin ou un goûter ?", tags: "printemps après-midi" }
+        - { texte: "Le soleil de printemps donne des envies de balade.", tags: "printemps après-midi" }
         - { texte: "Les jours rallongent, profite de la soirée !", tags: "printemps soir" }
+        - { texte: "Bonsoir ! Encore un peu de lumière à savourer.", tags: "printemps soir" }
+        - { texte: "Bonsoir ! Des asperges au menu ?", tags: "printemps soir" }
         # Été.
         - { texte: "Bienvenue au frais !", tags: "été" }
+        - { texte: "Ouf, un peu d'ombre !", tags: "été" }
+        - { texte: "Chapeau, lunettes, et un grand verre d'eau !", tags: "été" }
         - { texte: "Bonjour ! Pense à fermer les volets avant la chaleur.", tags: "été matin" }
+        - { texte: "Bonjour ! Profite de la fraîcheur du matin.", tags: "été matin" }
+        - { texte: "Bonjour ! Il y a du melon pour ce midi ?", tags: "été matin" }
         - { texte: "Un verre bien frais pour se désaltérer ?", tags: "été après-midi" }
+        - { texte: "Volets fermés, sieste conseillée.", tags: "été après-midi" }
+        - { texte: "Une glace ? C'est la saison.", tags: "été après-midi" }
         - { texte: "Belle soirée d'été, profite de la douceur !", tags: "été soir" }
+        - { texte: "Bonsoir ! On dîne dehors ?", tags: "été soir" }
+        - { texte: "Bonsoir ! On ouvre pour rafraîchir la maison ?", tags: "été soir" }
         # Automne.
         - { texte: "Les feuilles tombent, la maison t'attend.", tags: "automne" }
+        - { texte: "Un plaid, un livre, et l'automne est parfait.", tags: "automne" }
+        - { texte: "Essuie tes pieds, gare aux feuilles mortes !", tags: "automne" }
+        - { texte: "Bonjour ! Un matin à boisson chaude.", tags: "automne matin" }
+        - { texte: "Bonjour ! Les couleurs d'automne sont de sortie.", tags: "automne matin" }
         - { texte: "Un thé bien chaud pour se réchauffer ?", tags: "automne après-midi" }
+        - { texte: "Des châtaignes pour le goûter ?", tags: "automne après-midi" }
+        - { texte: "Un gâteau aux pommes, ça te dit ?", tags: "automne après-midi" }
         - { texte: "Bonsoir ! Une bonne soupe pour ce soir ?", tags: "automne soir" }
+        - { texte: "Bonsoir ! La nuit tombe tôt, la maison t'éclaire.", tags: "automne soir" }
+        - { texte: "Bonsoir ! Un gratin pour ce soir ?", tags: "automne soir" }
         # Hiver.
         - { texte: "Il fait froid dehors, ici il fait bon.", tags: "hiver" }
         - { texte: "Bienvenue au chaud !", tags: "hiver" }
+        - { texte: "Bonnet, écharpe, gants : tout au vestiaire !", tags: "hiver" }
+        - { texte: "Vite, ferme la porte, on garde la chaleur !", tags: "hiver" }
+        - { texte: "Bonjour ! De quoi se réchauffer les mains ?", tags: "hiver matin" }
+        - { texte: "Bonjour ! Le froid pique, le café réchauffe.", tags: "hiver matin" }
         - { texte: "Un chocolat chaud pour se réchauffer ?", tags: "hiver après-midi" }
+        - { texte: "Un thé, un plaid, et l'hiver peut attendre.", tags: "hiver après-midi" }
+        - { texte: "Des crêpes pour le goûter ?", tags: "hiver après-midi" }
         - { texte: "Bonsoir ! Une soirée au coin du feu ?", tags: "hiver soir" }
+        - { texte: "Bonsoir ! Raclette ou soupe ?", tags: "hiver soir" }
+        - { texte: "Bonsoir ! Ce soir, plaid obligatoire.", tags: "hiver soir" }
       sequence:
-        - action: todo.add_item
-          target:
-            entity_id: todo.messages_d_accueil
-          data:
-            item: "{{ repeat.item.texte }}"
-            description: "{{ repeat.item.tags }}"
+        - if:
+            - condition: template
+              value_template: >-
+                {{ repeat.item.texte | lower | trim not in
+                   (reponse[liste]['items'] | map(attribute='summary')
+                    | map('lower') | map('trim') | list) }}
+          then:
+            - action: todo.add_item
+              target:
+                entity_id: "{{ liste }}"
+              data:
+                item: "{{ repeat.item.texte }}"
+                description: "{{ repeat.item.tags }}"
