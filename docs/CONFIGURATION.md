@@ -266,17 +266,33 @@ Sans liste, le module affiche « Bonjour » ou « Bonsoir, bienvenue à la maiso
    `todo.messages_d_accueil`.
 3. Remplir la liste :
    - **d'un coup :** le script
-     [exemples/messages_accueil.yaml](exemples/messages_accueil.yaml) ajoute
-     27 messages. **Paramètres › Automatisations et scènes › Scripts › Créer un
+     [exemples/messages_accueil.yaml](exemples/messages_accueil.yaml) contient
+     100 messages. **Paramètres › Automatisations et scènes › Scripts › Créer un
      script**, menu **⋮ › Modifier en YAML**, remplacer tout le contenu par le
-     fichier, enregistrer, puis **Exécuter** une seule fois : chaque exécution
-     ajoute de nouveau les 27 messages. Supprimer ensuite le script. Si l'entité de
-     l'étape 2 est différente, corriger `entity_id` dans le script avant de
+     fichier, enregistrer, puis **Exécuter**. Seuls les messages absents de la liste
+     sont ajoutés : une liste déjà remplie est complétée sans doublon, et vos propres
+     messages restent. Un message du script supprimé ou reformulé dans la liste serait
+     ajouté de nouveau : cochez-le plutôt. Supprimer ensuite le script. Si l'entité de
+     l'étape 2 est différente, corriger `liste` au début du script avant de
      l'exécuter ;
    - **à la main :** **Listes de tâches** dans la barre latérale, la liste, puis
      **Ajouter une tâche**.
 4. Pour des messages uniques, créer de la même façon une seconde liste, par exemple
    « Messages uniques ».
+
+**Extraire la liste existante.** **Outils de développement › Actions**, mode YAML,
+coller puis **Exécuter l'action** ; la réponse, à copier, donne tous les messages avec
+leur description et leur état (`completed` : coché) :
+
+```yaml
+action: todo.get_items
+target:
+  entity_id: todo.messages_d_accueil
+data:
+  status:
+    - needs_action
+    - completed
+```
 
 **Écrire les messages.** Chaque tâche non cochée est un message. Dans sa description,
 des mots le réservent à une saison (printemps, été, automne, hiver) ou à un moment

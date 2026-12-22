@@ -180,6 +180,8 @@ Chaque déclenchement : noter le message affiché. En cas d'absence, ouvrir les
 | B17 | Section Message d'accueil de l'atelier : désactiver **Météo sous le message** ; attendre 1 min, ouvrir | Message sans ligne météo | `feature/accueil-blueprint-module` (fusionnée) | OK 7 nov. |
 | B18 | Changer la plage (« jusqu'à » une heure déjà passée) ; attendre 1 min, ouvrir | Pas de message ; la trace montre la condition d'horaire | `feature/accueil-blueprint-module` (fusionnée) | OK 7 nov. |
 | B19 | **Fin des tests :** remettre la plage, la météo, l'entité « Message d'accueil » de la cuisine et la période à 30 min sur les deux modules | Réglages de tous les jours rétablis | `feature/accueil-blueprint-module` (fusionnée) | OK 7 nov. |
+| B20 | Liste déjà remplie : noter son nombre de tâches, puis exécuter le nouveau script `docs/exemples/messages_accueil.yaml` (`CONFIGURATION.md` § 6) | Messages manquants ajoutés, aucun doublon ; 100 tâches si la liste était celle des 27 d'origine ; messages personnels et cochés inchangés | `docs/messages-accueil-v2` | |
+| B21 | Exécuter le script une seconde fois | Aucune tâche ajoutée | `docs/messages-accueil-v2` | |
 
 ## C — Réglages de la LED par module (D027) et bouton Accueil (D025)
 
