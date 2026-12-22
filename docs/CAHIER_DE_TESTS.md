@@ -250,7 +250,7 @@ mesure suivante).
 | G1 | Passage à minuit, écran Planning ouvert | Le planning bascule sur le nouveau jour | — | |
 | G2 | Changement d'heure (28 mars 2027) | Planning et heures justes | — | |
 | G3 | 3 ou 4 calendriers dans le blueprint « module » | Tous affichés sur la page Planning | — | OK 4 nov. |
-| G4 | Message d'accueil en hiver (à partir du 21 décembre) | Messages « hiver » tirés | — | |
+| G4 | Message d'accueil en hiver (à partir du 21 décembre) | Messages « hiver » tirés | — | OK 22 déc. (propriétaire) |
 
 ## H — Page Réglages, menu et tactile
 
