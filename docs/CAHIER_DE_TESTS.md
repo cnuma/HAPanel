@@ -82,7 +82,7 @@ aucun. Chaque ligne se coche **OK** ou **KO** ; en cas de KO, noter ce qui a ét
 | Partie | Sujet | Bloque la fusion de |
 |---|---|---|
 | A | Message d'accueil, côté module (D028) | `feature/message-accueil` (fusionnée) |
-| B | Message d'accueil, côté blueprint (D028) ; réglé dans le blueprint du module (D042, B10 à B19) | `feature/message-accueil` (fusionnée) ; B10 à B19 : `feature/accueil-blueprint-module` (fusionnée) |
+| B | Message d'accueil, côté blueprint (D028) ; réglé dans le blueprint du module (D042, B10 à B19) | `feature/message-accueil` (fusionnée) ; B10 à B19 : `feature/accueil-blueprint-module` (fusionnée) ; B20, B21 : `docs/messages-accueil-v2` (fusionnée) |
 | C | Réglages de la LED par module (D027) et bouton Accueil (D025) | `feature/reglages-ecran` (fusionnée ; C2 seulement) |
 | D | Icônes et couleurs des scénarios (D026) | — |
 | E | LED selon la lumière (D018) et rétroéclairage (D023) | — |
@@ -180,8 +180,8 @@ Chaque déclenchement : noter le message affiché. En cas d'absence, ouvrir les
 | B17 | Section Message d'accueil de l'atelier : désactiver **Météo sous le message** ; attendre 1 min, ouvrir | Message sans ligne météo | `feature/accueil-blueprint-module` (fusionnée) | OK 7 nov. |
 | B18 | Changer la plage (« jusqu'à » une heure déjà passée) ; attendre 1 min, ouvrir | Pas de message ; la trace montre la condition d'horaire | `feature/accueil-blueprint-module` (fusionnée) | OK 7 nov. |
 | B19 | **Fin des tests :** remettre la plage, la météo, l'entité « Message d'accueil » de la cuisine et la période à 30 min sur les deux modules | Réglages de tous les jours rétablis | `feature/accueil-blueprint-module` (fusionnée) | OK 7 nov. |
-| B20 | Liste déjà remplie : noter son nombre de tâches, puis exécuter le nouveau script `docs/exemples/messages_accueil.yaml` (`CONFIGURATION.md` § 6) | Messages manquants ajoutés, aucun doublon ; 100 tâches si la liste était celle des 27 d'origine ; messages personnels et cochés inchangés | `docs/messages-accueil-v2` | |
-| B21 | Exécuter le script une seconde fois | Aucune tâche ajoutée | `docs/messages-accueil-v2` | |
+| B20 | Liste déjà remplie : noter son nombre de tâches, puis exécuter le nouveau script `docs/exemples/messages_accueil.yaml` (`CONFIGURATION.md` § 6) | Messages manquants ajoutés, aucun doublon ; 100 tâches si la liste était celle des 27 d'origine ; messages personnels et cochés inchangés | `docs/messages-accueil-v2` (fusionnée) | OK 22 déc. (propriétaire) |
+| B21 | Exécuter le script une seconde fois | Aucune tâche ajoutée | `docs/messages-accueil-v2` (fusionnée) | OK 22 déc. (propriétaire) |
 
 ## C — Réglages de la LED par module (D027) et bouton Accueil (D025)
 

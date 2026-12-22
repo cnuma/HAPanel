@@ -292,3 +292,11 @@ Liste unique du reste à faire (G14).
       à faire.
 - Fusionnés dans `main` le 9 décembre 2026 ; `VERSION` 0.15.0, publiée le 9 décembre
   2026 (Release `v0.15.0`, avec T25 et T26).
+
+### P22 — Messages d'accueil complétés (22 décembre 2026)
+
+- [x] Script `docs/exemples/messages_accueil.yaml` : 100 messages au lieu de 27,
+      import sans doublon ; extraction de la liste décrite dans `CONFIGURATION.md` § 6.
+      Cahier B20, B21 et G4 OK.
+- Fusionné dans `main` le 22 décembre 2026 ; `VERSION` inchangée (firmware et
+  blueprints inchangés).
